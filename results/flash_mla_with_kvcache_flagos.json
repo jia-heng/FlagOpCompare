@@ -1,0 +1,162 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-20T06:50:03.997480",
+    "provider": "flagos",
+    "num_operators": 1,
+    "num_workloads": 4
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.10.0+cu128",
+    "cuda_version": "12.8",
+    "gpu_name": "NVIDIA H20",
+    "gpu_count": 8,
+    "gpu_memory_gb": 95.1
+  },
+  "results": [
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "b4_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "head_dim_k": 576,
+        "head_dim_v": 512,
+        "block_size": 64,
+        "b": 4,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4295,
+          "std_ms": 0.003,
+          "min_ms": 0.4259,
+          "max_ms": 0.4499
+        },
+        "throughput": {
+          "gflops": 10650.34,
+          "bandwidth_gb_s": 46.55
+        },
+        "theory": {
+          "flops": 4573888512,
+          "bytes": 19989520,
+          "arithmetic_intensity": 228.81
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "b16_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "head_dim_k": 576,
+        "head_dim_v": 512,
+        "block_size": 64,
+        "b": 16,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4304,
+          "std_ms": 0.0038,
+          "min_ms": 0.4273,
+          "max_ms": 0.4607
+        },
+        "throughput": {
+          "gflops": 42503.58,
+          "bandwidth_gb_s": 185.76
+        },
+        "theory": {
+          "flops": 18295554048,
+          "bytes": 79958080,
+          "arithmetic_intensity": 228.81
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "b4_seq16384",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "head_dim_k": 576,
+        "head_dim_v": 512,
+        "block_size": 64,
+        "b": 4,
+        "max_seq": 16384
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.4939,
+          "std_ms": 0.021,
+          "min_ms": 1.4893,
+          "max_ms": 1.6999
+        },
+        "throughput": {
+          "gflops": 12246.85,
+          "bandwidth_gb_s": 51.29
+        },
+        "theory": {
+          "flops": 18295554048,
+          "bytes": 76615696,
+          "arithmetic_intensity": 238.8
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "b16_seq16384",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "head_dim_k": 576,
+        "head_dim_v": 512,
+        "block_size": 64,
+        "b": 16,
+        "max_seq": 16384
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.4957,
+          "std_ms": 0.0059,
+          "min_ms": 1.4924,
+          "max_ms": 1.549
+        },
+        "throughput": {
+          "gflops": 48928.23,
+          "bandwidth_gb_s": 204.9
+        },
+        "theory": {
+          "flops": 73182216192,
+          "bytes": 306462784,
+          "arithmetic_intensity": 238.8
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    }
+  ]
+}

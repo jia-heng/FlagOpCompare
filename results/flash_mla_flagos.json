@@ -1,0 +1,208 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-19T09:30:49.302701",
+    "provider": "flagos",
+    "num_operators": 1,
+    "num_workloads": 5
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.10.0+cu128",
+    "cuda_version": "12.8",
+    "gpu_name": "NVIDIA H20",
+    "gpu_count": 8,
+    "gpu_memory_gb": 95.1
+  },
+  "results": [
+    {
+      "operator": "flash_mla",
+      "definition": "flash_mla",
+      "workload": "decode_batch1_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "h_kv": 1,
+        "d": 576,
+        "dv": 512,
+        "block_size": 64,
+        "b": 1,
+        "max_seq": 2048,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1449,
+          "std_ms": 0.0079,
+          "min_ms": 0.1379,
+          "max_ms": 0.1955
+        },
+        "throughput": {
+          "gflops": 3946.02,
+          "bandwidth_gb_s": 18.21
+        },
+        "theory": {
+          "flops": 571736064,
+          "bytes": 2637956,
+          "arithmetic_intensity": 216.73
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla",
+      "definition": "flash_mla",
+      "workload": "decode_batch8_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "h_kv": 1,
+        "d": 576,
+        "dv": 512,
+        "block_size": 64,
+        "b": 8,
+        "max_seq": 2048,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1576,
+          "std_ms": 0.0042,
+          "min_ms": 0.1512,
+          "max_ms": 0.1796
+        },
+        "throughput": {
+          "gflops": 29019.13,
+          "bandwidth_gb_s": 133.89
+        },
+        "theory": {
+          "flops": 4573888512,
+          "bytes": 21103648,
+          "arithmetic_intensity": 216.73
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla",
+      "definition": "flash_mla",
+      "workload": "decode_batch32_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "h_kv": 1,
+        "d": 576,
+        "dv": 512,
+        "block_size": 64,
+        "b": 32,
+        "max_seq": 2048,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2985,
+          "std_ms": 0.0433,
+          "min_ms": 0.2876,
+          "max_ms": 0.7133
+        },
+        "throughput": {
+          "gflops": 61298.11,
+          "bandwidth_gb_s": 282.83
+        },
+        "theory": {
+          "flops": 18295554048,
+          "bytes": 84414592,
+          "arithmetic_intensity": 216.73
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla",
+      "definition": "flash_mla",
+      "workload": "decode_batch32_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "h_kv": 1,
+        "d": 576,
+        "dv": 512,
+        "block_size": 64,
+        "b": 32,
+        "max_seq": 4096,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4356,
+          "std_ms": 0.0036,
+          "min_ms": 0.431,
+          "max_ms": 0.4567
+        },
+        "throughput": {
+          "gflops": 83999.03,
+          "bandwidth_gb_s": 367.11
+        },
+        "theory": {
+          "flops": 36591108096,
+          "bytes": 159916160,
+          "arithmetic_intensity": 228.81
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla",
+      "definition": "flash_mla",
+      "workload": "decode_batch64_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "h_kv": 1,
+        "d": 576,
+        "dv": 512,
+        "block_size": 64,
+        "b": 64,
+        "max_seq": 4096,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.7334,
+          "std_ms": 0.0069,
+          "min_ms": 0.7264,
+          "max_ms": 0.7925
+        },
+        "throughput": {
+          "gflops": 99783.73,
+          "bandwidth_gb_s": 436.09
+        },
+        "theory": {
+          "flops": 73182216192,
+          "bytes": 319832320,
+          "arithmetic_intensity": 228.81
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla",
+        "type": "triton"
+      }
+    }
+  ]
+}

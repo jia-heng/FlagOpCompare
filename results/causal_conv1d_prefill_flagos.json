@@ -1,0 +1,154 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-20T06:11:32.992344",
+    "provider": "flagos",
+    "num_operators": 1,
+    "num_workloads": 4
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.10.0+cu128",
+    "cuda_version": "12.8",
+    "gpu_name": "NVIDIA H20",
+    "gpu_count": 8,
+    "gpu_memory_gb": 95.1
+  },
+  "results": [
+    {
+      "operator": "causal_conv1d_prefill",
+      "definition": "causal_conv1d_prefill",
+      "workload": "b1_seq512",
+      "provider": "flagos",
+      "parameters": {
+        "dim": 2560,
+        "kernel_size": 4,
+        "dtype": "bfloat16",
+        "batch_size": 1,
+        "seq_len": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 3.1473,
+          "std_ms": 0.0698,
+          "min_ms": 3.0966,
+          "max_ms": 3.3788
+        },
+        "throughput": {
+          "gflops": 3.33,
+          "bandwidth_gb_s": 1.68
+        },
+        "theory": {
+          "flops": 10485760,
+          "bytes": 5278720,
+          "arithmetic_intensity": 1.99
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.conv1d",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "causal_conv1d_prefill",
+      "definition": "causal_conv1d_prefill",
+      "workload": "b4_seq512",
+      "provider": "flagos",
+      "parameters": {
+        "dim": 2560,
+        "kernel_size": 4,
+        "dtype": "bfloat16",
+        "batch_size": 4,
+        "seq_len": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 3.3256,
+          "std_ms": 0.0716,
+          "min_ms": 3.29,
+          "max_ms": 3.6788
+        },
+        "throughput": {
+          "gflops": 12.61,
+          "bandwidth_gb_s": 6.33
+        },
+        "theory": {
+          "flops": 41943040,
+          "bytes": 21053440,
+          "arithmetic_intensity": 1.99
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.conv1d",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "causal_conv1d_prefill",
+      "definition": "causal_conv1d_prefill",
+      "workload": "b1_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "dim": 2560,
+        "kernel_size": 4,
+        "dtype": "bfloat16",
+        "batch_size": 1,
+        "seq_len": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 12.0561,
+          "std_ms": 0.022,
+          "min_ms": 12.048,
+          "max_ms": 12.263
+        },
+        "throughput": {
+          "gflops": 3.48,
+          "bandwidth_gb_s": 1.74
+        },
+        "theory": {
+          "flops": 41943040,
+          "bytes": 21007360,
+          "arithmetic_intensity": 2.0
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.conv1d",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "causal_conv1d_prefill",
+      "definition": "causal_conv1d_prefill",
+      "workload": "b4_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "dim": 2560,
+        "kernel_size": 4,
+        "dtype": "bfloat16",
+        "batch_size": 4,
+        "seq_len": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 13.049,
+          "std_ms": 0.0255,
+          "min_ms": 13.0298,
+          "max_ms": 13.1408
+        },
+        "throughput": {
+          "gflops": 12.86,
+          "bandwidth_gb_s": 6.43
+        },
+        "theory": {
+          "flops": 167772160,
+          "bytes": 83968000,
+          "arithmetic_intensity": 2.0
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.conv1d",
+        "type": "triton"
+      }
+    }
+  ]
+}

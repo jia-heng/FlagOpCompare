@@ -1,0 +1,170 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-19T09:23:06.170812",
+    "provider": "flagos",
+    "num_operators": 1,
+    "num_workloads": 4
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.10.0+cu128",
+    "cuda_version": "12.8",
+    "gpu_name": "NVIDIA H20",
+    "gpu_count": 8,
+    "gpu_memory_gb": 95.1
+  },
+  "results": [
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_decode_batch1",
+      "provider": "flagos",
+      "parameters": {
+        "hc": 4,
+        "rms_eps": 1e-05,
+        "hc_pre_eps": 0.001,
+        "hc_sinkhorn_eps": 0.001,
+        "hc_post_mult_value": 1.0,
+        "sinkhorn_repeat": 5,
+        "N": 1,
+        "H": 7168,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1163,
+          "std_ms": 0.0035,
+          "min_ms": 0.1127,
+          "max_ms": 0.135
+        },
+        "throughput": {
+          "gflops": 12.26,
+          "bandwidth_gb_s": 24.28
+        },
+        "theory": {
+          "flops": 1426752,
+          "bytes": 2824464,
+          "arithmetic_intensity": 0.51
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.mhc_pre",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_decode_batch32",
+      "provider": "flagos",
+      "parameters": {
+        "hc": 4,
+        "rms_eps": 1e-05,
+        "hc_pre_eps": 0.001,
+        "hc_sinkhorn_eps": 0.001,
+        "hc_post_mult_value": 1.0,
+        "sinkhorn_repeat": 5,
+        "N": 32,
+        "H": 7168,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1183,
+          "std_ms": 0.0055,
+          "min_ms": 0.1132,
+          "max_ms": 0.1518
+        },
+        "throughput": {
+          "gflops": 385.95,
+          "bandwidth_gb_s": 42.68
+        },
+        "theory": {
+          "flops": 45656064,
+          "bytes": 5049024,
+          "arithmetic_intensity": 9.04
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.mhc_pre",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_decode_batch128",
+      "provider": "flagos",
+      "parameters": {
+        "hc": 4,
+        "rms_eps": 1e-05,
+        "hc_pre_eps": 0.001,
+        "hc_sinkhorn_eps": 0.001,
+        "hc_post_mult_value": 1.0,
+        "sinkhorn_repeat": 5,
+        "N": 128,
+        "H": 7168,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1177,
+          "std_ms": 0.0029,
+          "min_ms": 0.1135,
+          "max_ms": 0.1292
+        },
+        "throughput": {
+          "gflops": 1552.23,
+          "bandwidth_gb_s": 101.47
+        },
+        "theory": {
+          "flops": 182624256,
+          "bytes": 11937984,
+          "arithmetic_intensity": 15.3
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.mhc_pre",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_prefill_seq1024",
+      "provider": "flagos",
+      "parameters": {
+        "hc": 4,
+        "rms_eps": 1e-05,
+        "hc_pre_eps": 0.001,
+        "hc_sinkhorn_eps": 0.001,
+        "hc_post_mult_value": 1.0,
+        "sinkhorn_repeat": 5,
+        "N": 1024,
+        "H": 7168,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1569,
+          "std_ms": 0.0019,
+          "min_ms": 0.1541,
+          "max_ms": 0.1669
+        },
+        "throughput": {
+          "gflops": 9309.15,
+          "bandwidth_gb_s": 485.75
+        },
+        "theory": {
+          "flops": 1460994048,
+          "bytes": 76234944,
+          "arithmetic_intensity": 19.16
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.mhc_pre",
+        "type": "triton"
+      }
+    }
+  ]
+}

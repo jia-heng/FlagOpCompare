@@ -1,0 +1,170 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-19T10:40:36.600049",
+    "provider": "flagos",
+    "num_operators": 1,
+    "num_workloads": 4
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.10.0+cu128",
+    "cuda_version": "12.8",
+    "gpu_name": "NVIDIA H20",
+    "gpu_count": 8,
+    "gpu_memory_gb": 95.1
+  },
+  "results": [
+    {
+      "operator": "fp8_fp4_paged_mqa_logits",
+      "definition": "fp8_fp4_paged_mqa_logits",
+      "workload": "decode_batch1_ctx2048",
+      "provider": "flagos",
+      "parameters": {
+        "next_n": 1,
+        "H": 128,
+        "D": 128,
+        "block_size": 16,
+        "clean_logits": false,
+        "B": 1,
+        "context_len": 2048,
+        "max_model_len": 4096,
+        "dtype": "float8"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1441,
+          "std_ms": 0.0037,
+          "min_ms": 0.1398,
+          "max_ms": 0.1653
+        },
+        "throughput": {
+          "gflops": 467.45,
+          "bandwidth_gb_s": 2.11
+        },
+        "theory": {
+          "flops": 67371008,
+          "bytes": 304644,
+          "arithmetic_intensity": 221.15
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.fp8_fp4_paged_mqa_logits",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fp8_fp4_paged_mqa_logits",
+      "definition": "fp8_fp4_paged_mqa_logits",
+      "workload": "decode_batch8_ctx2048",
+      "provider": "flagos",
+      "parameters": {
+        "next_n": 1,
+        "H": 128,
+        "D": 128,
+        "block_size": 16,
+        "clean_logits": false,
+        "B": 8,
+        "context_len": 2048,
+        "max_model_len": 4096,
+        "dtype": "float8"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1438,
+          "std_ms": 0.0036,
+          "min_ms": 0.1403,
+          "max_ms": 0.1648
+        },
+        "throughput": {
+          "gflops": 3748.09,
+          "bandwidth_gb_s": 16.95
+        },
+        "theory": {
+          "flops": 538968064,
+          "bytes": 2437152,
+          "arithmetic_intensity": 221.15
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.fp8_fp4_paged_mqa_logits",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fp8_fp4_paged_mqa_logits",
+      "definition": "fp8_fp4_paged_mqa_logits",
+      "workload": "decode_batch32_ctx2048",
+      "provider": "flagos",
+      "parameters": {
+        "next_n": 1,
+        "H": 128,
+        "D": 128,
+        "block_size": 16,
+        "clean_logits": false,
+        "B": 32,
+        "context_len": 2048,
+        "max_model_len": 4096,
+        "dtype": "float8"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1739,
+          "std_ms": 0.0043,
+          "min_ms": 0.1664,
+          "max_ms": 0.1972
+        },
+        "throughput": {
+          "gflops": 12393.81,
+          "bandwidth_gb_s": 56.04
+        },
+        "theory": {
+          "flops": 2155872256,
+          "bytes": 9748608,
+          "arithmetic_intensity": 221.15
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.fp8_fp4_paged_mqa_logits",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fp8_fp4_paged_mqa_logits",
+      "definition": "fp8_fp4_paged_mqa_logits",
+      "workload": "decode_batch32_ctx4096",
+      "provider": "flagos",
+      "parameters": {
+        "next_n": 1,
+        "H": 128,
+        "D": 128,
+        "block_size": 16,
+        "clean_logits": false,
+        "B": 32,
+        "context_len": 4096,
+        "max_model_len": 8192,
+        "dtype": "float8"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2714,
+          "std_ms": 0.0029,
+          "min_ms": 0.2663,
+          "max_ms": 0.284
+        },
+        "throughput": {
+          "gflops": 15888.25,
+          "bandwidth_gb_s": 69.85
+        },
+        "theory": {
+          "flops": 4311744512,
+          "bytes": 18956416,
+          "arithmetic_intensity": 227.46
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.fp8_fp4_paged_mqa_logits",
+        "type": "triton"
+      }
+    }
+  ]
+}

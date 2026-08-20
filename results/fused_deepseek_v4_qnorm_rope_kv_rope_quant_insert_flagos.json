@@ -1,0 +1,162 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-20T02:37:39.562732",
+    "provider": "flagos",
+    "num_operators": 1,
+    "num_workloads": 4
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.10.0+cu128",
+    "cuda_version": "12.8",
+    "gpu_name": "NVIDIA H20",
+    "gpu_count": 8,
+    "gpu_memory_gb": 95.1
+  },
+  "results": [
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "decode_32tokens",
+      "provider": "flagos",
+      "parameters": {
+        "num_heads": 128,
+        "cache_block_size": 64,
+        "max_pos": 8192,
+        "eps": 1e-06,
+        "num_tokens": 32,
+        "num_blocks": 256,
+        "dtype": "bf16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0272,
+          "std_ms": 0.0028,
+          "min_ms": 0.0252,
+          "max_ms": 0.0453
+        },
+        "throughput": {
+          "gflops": 195.25,
+          "bandwidth_gb_s": 311.11
+        },
+        "theory": {
+          "flops": 5302272,
+          "bytes": 8448768,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "decode_128tokens",
+      "provider": "flagos",
+      "parameters": {
+        "num_heads": 128,
+        "cache_block_size": 64,
+        "max_pos": 8192,
+        "eps": 1e-06,
+        "num_tokens": 128,
+        "num_blocks": 512,
+        "dtype": "bf16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0329,
+          "std_ms": 0.002,
+          "min_ms": 0.0309,
+          "max_ms": 0.049
+        },
+        "throughput": {
+          "gflops": 644.29,
+          "bandwidth_gb_s": 1026.62
+        },
+        "theory": {
+          "flops": 21209088,
+          "bytes": 33795072,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "prefill_512tokens",
+      "provider": "flagos",
+      "parameters": {
+        "num_heads": 128,
+        "cache_block_size": 64,
+        "max_pos": 8192,
+        "eps": 1e-06,
+        "num_tokens": 512,
+        "num_blocks": 1024,
+        "dtype": "bf16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0782,
+          "std_ms": 0.0035,
+          "min_ms": 0.0729,
+          "max_ms": 0.0914
+        },
+        "throughput": {
+          "gflops": 1084.79,
+          "bandwidth_gb_s": 1728.54
+        },
+        "theory": {
+          "flops": 84836352,
+          "bytes": 135180288,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "prefill_2048tokens",
+      "provider": "flagos",
+      "parameters": {
+        "num_heads": 128,
+        "cache_block_size": 64,
+        "max_pos": 8192,
+        "eps": 1e-06,
+        "num_tokens": 2048,
+        "num_blocks": 2048,
+        "dtype": "bf16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2411,
+          "std_ms": 0.0062,
+          "min_ms": 0.2292,
+          "max_ms": 0.2587
+        },
+        "throughput": {
+          "gflops": 1407.24,
+          "bandwidth_gb_s": 2242.33
+        },
+        "theory": {
+          "flops": 339345408,
+          "bytes": 540721152,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "triton"
+      }
+    }
+  ]
+}

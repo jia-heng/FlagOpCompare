@@ -1,0 +1,150 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-19T09:13:42.508389",
+    "provider": "flagos",
+    "num_operators": 1,
+    "num_workloads": 4
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.10.0+cu128",
+    "cuda_version": "12.8",
+    "gpu_name": "NVIDIA H20",
+    "gpu_count": 8,
+    "gpu_memory_gb": 95.1
+  },
+  "results": [
+    {
+      "operator": "moe_sum",
+      "definition": "moe_sum",
+      "workload": "deepseek_decode_batch1",
+      "provider": "flagos",
+      "parameters": {
+        "topk": 8,
+        "hidden_size": 7168,
+        "num_tokens": 1,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0363,
+          "std_ms": 0.0036,
+          "min_ms": 0.0327,
+          "max_ms": 0.0507
+        },
+        "throughput": {
+          "gflops": 1.38,
+          "bandwidth_gb_s": 3.56
+        },
+        "theory": {
+          "flops": 50176,
+          "bytes": 129024,
+          "arithmetic_intensity": 0.39
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.moe_sum",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "moe_sum",
+      "definition": "moe_sum",
+      "workload": "deepseek_decode_batch32",
+      "provider": "flagos",
+      "parameters": {
+        "topk": 8,
+        "hidden_size": 7168,
+        "num_tokens": 32,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.035,
+          "std_ms": 0.003,
+          "min_ms": 0.0326,
+          "max_ms": 0.0614
+        },
+        "throughput": {
+          "gflops": 45.89,
+          "bandwidth_gb_s": 118.01
+        },
+        "theory": {
+          "flops": 1605632,
+          "bytes": 4128768,
+          "arithmetic_intensity": 0.39
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.moe_sum",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "moe_sum",
+      "definition": "moe_sum",
+      "workload": "deepseek_decode_batch128",
+      "provider": "flagos",
+      "parameters": {
+        "topk": 8,
+        "hidden_size": 7168,
+        "num_tokens": 128,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0346,
+          "std_ms": 0.0012,
+          "min_ms": 0.0324,
+          "max_ms": 0.0408
+        },
+        "throughput": {
+          "gflops": 185.53,
+          "bandwidth_gb_s": 477.07
+        },
+        "theory": {
+          "flops": 6422528,
+          "bytes": 16515072,
+          "arithmetic_intensity": 0.39
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.moe_sum",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "moe_sum",
+      "definition": "moe_sum",
+      "workload": "deepseek_prefill_seq1024",
+      "provider": "flagos",
+      "parameters": {
+        "topk": 8,
+        "hidden_size": 7168,
+        "num_tokens": 1024,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0727,
+          "std_ms": 0.0019,
+          "min_ms": 0.0711,
+          "max_ms": 0.09
+        },
+        "throughput": {
+          "gflops": 706.68,
+          "bandwidth_gb_s": 1817.18
+        },
+        "theory": {
+          "flops": 51380224,
+          "bytes": 132120576,
+          "arithmetic_intensity": 0.39
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.moe_sum",
+        "type": "triton"
+      }
+    }
+  ]
+}

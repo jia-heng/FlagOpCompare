@@ -1,0 +1,162 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-20T02:34:13.270188",
+    "provider": "flagos",
+    "num_operators": 1,
+    "num_workloads": 4
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.10.0+cu128",
+    "cuda_version": "12.8",
+    "gpu_name": "NVIDIA H20",
+    "gpu_count": 8,
+    "gpu_memory_gb": 95.1
+  },
+  "results": [
+    {
+      "operator": "compute_global_topk_indices_and_lens",
+      "definition": "compute_global_topk_indices_and_lens",
+      "workload": "decode_small_batch",
+      "provider": "flagos",
+      "parameters": {
+        "block_size": 16,
+        "valid_ratio": 0.9,
+        "num_tokens": 32,
+        "num_reqs": 32,
+        "topk": 64,
+        "max_blocks": 256,
+        "dtype": "int32"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0515,
+          "std_ms": 0.0021,
+          "min_ms": 0.0489,
+          "max_ms": 0.0627
+        },
+        "throughput": {
+          "gflops": 0.2,
+          "bandwidth_gb_s": 0.96
+        },
+        "theory": {
+          "flops": 10240,
+          "bytes": 49536,
+          "arithmetic_intensity": 0.21
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.compute_global_topk_indices_and_lens",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "compute_global_topk_indices_and_lens",
+      "definition": "compute_global_topk_indices_and_lens",
+      "workload": "decode_medium_batch",
+      "provider": "flagos",
+      "parameters": {
+        "block_size": 16,
+        "valid_ratio": 0.9,
+        "num_tokens": 128,
+        "num_reqs": 128,
+        "topk": 64,
+        "max_blocks": 256,
+        "dtype": "int32"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0513,
+          "std_ms": 0.0023,
+          "min_ms": 0.0489,
+          "max_ms": 0.0668
+        },
+        "throughput": {
+          "gflops": 0.8,
+          "bandwidth_gb_s": 3.86
+        },
+        "theory": {
+          "flops": 40960,
+          "bytes": 198144,
+          "arithmetic_intensity": 0.21
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.compute_global_topk_indices_and_lens",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "compute_global_topk_indices_and_lens",
+      "definition": "compute_global_topk_indices_and_lens",
+      "workload": "prefill_large",
+      "provider": "flagos",
+      "parameters": {
+        "block_size": 16,
+        "valid_ratio": 0.9,
+        "num_tokens": 2048,
+        "num_reqs": 16,
+        "topk": 128,
+        "max_blocks": 512,
+        "dtype": "int32"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0508,
+          "std_ms": 0.003,
+          "min_ms": 0.0475,
+          "max_ms": 0.0714
+        },
+        "throughput": {
+          "gflops": 25.79,
+          "bandwidth_gb_s": 42.39
+        },
+        "theory": {
+          "flops": 1310720,
+          "bytes": 2154496,
+          "arithmetic_intensity": 0.61
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.compute_global_topk_indices_and_lens",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "compute_global_topk_indices_and_lens",
+      "definition": "compute_global_topk_indices_and_lens",
+      "workload": "chunked_prefill_large_topk",
+      "provider": "flagos",
+      "parameters": {
+        "block_size": 16,
+        "valid_ratio": 0.9,
+        "num_tokens": 4096,
+        "num_reqs": 32,
+        "topk": 256,
+        "max_blocks": 1024,
+        "dtype": "int32"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0515,
+          "std_ms": 0.0018,
+          "min_ms": 0.0495,
+          "max_ms": 0.0624
+        },
+        "throughput": {
+          "gflops": 101.75,
+          "bandwidth_gb_s": 166.3
+        },
+        "theory": {
+          "flops": 5242880,
+          "bytes": 8568832,
+          "arithmetic_intensity": 0.61
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.compute_global_topk_indices_and_lens",
+        "type": "triton"
+      }
+    }
+  ]
+}

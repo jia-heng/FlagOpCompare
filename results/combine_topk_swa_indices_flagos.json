@@ -1,0 +1,158 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-20T01:48:29.931196",
+    "provider": "flagos",
+    "num_operators": 1,
+    "num_workloads": 4
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.10.0+cu128",
+    "cuda_version": "12.8",
+    "gpu_name": "NVIDIA H20",
+    "gpu_count": 8,
+    "gpu_memory_gb": 95.1
+  },
+  "results": [
+    {
+      "operator": "combine_topk_swa_indices",
+      "definition": "combine_topk_swa_indices",
+      "workload": "prefill_4reqs_seq1024",
+      "provider": "flagos",
+      "parameters": {
+        "topk": 64,
+        "window_size": 128,
+        "compress_ratio": 4,
+        "num_reqs": 4,
+        "seq_len": 1024,
+        "dtype": "int32"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0423,
+          "std_ms": 0.0042,
+          "min_ms": 0.0385,
+          "max_ms": 0.0743
+        },
+        "throughput": {
+          "gflops": 37.17,
+          "bandwidth_gb_s": 124.29
+        },
+        "theory": {
+          "flops": 1572864,
+          "bytes": 5259312,
+          "arithmetic_intensity": 0.3
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.combine_topk_swa_indices",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "combine_topk_swa_indices",
+      "definition": "combine_topk_swa_indices",
+      "workload": "prefill_8reqs_seq1024",
+      "provider": "flagos",
+      "parameters": {
+        "topk": 64,
+        "window_size": 128,
+        "compress_ratio": 4,
+        "num_reqs": 8,
+        "seq_len": 1024,
+        "dtype": "int32"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0415,
+          "std_ms": 0.0019,
+          "min_ms": 0.039,
+          "max_ms": 0.0502
+        },
+        "throughput": {
+          "gflops": 75.77,
+          "bandwidth_gb_s": 253.35
+        },
+        "theory": {
+          "flops": 3145728,
+          "bytes": 10518624,
+          "arithmetic_intensity": 0.3
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.combine_topk_swa_indices",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "combine_topk_swa_indices",
+      "definition": "combine_topk_swa_indices",
+      "workload": "prefill_4reqs_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "topk": 64,
+        "window_size": 128,
+        "compress_ratio": 4,
+        "num_reqs": 4,
+        "seq_len": 4096,
+        "dtype": "int32"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0435,
+          "std_ms": 0.0015,
+          "min_ms": 0.0413,
+          "max_ms": 0.0502
+        },
+        "throughput": {
+          "gflops": 144.73,
+          "bandwidth_gb_s": 483.93
+        },
+        "theory": {
+          "flops": 6291456,
+          "bytes": 21037104,
+          "arithmetic_intensity": 0.3
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.combine_topk_swa_indices",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "combine_topk_swa_indices",
+      "definition": "combine_topk_swa_indices",
+      "workload": "prefill_8reqs_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "topk": 64,
+        "window_size": 128,
+        "compress_ratio": 4,
+        "num_reqs": 8,
+        "seq_len": 4096,
+        "dtype": "int32"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0526,
+          "std_ms": 0.001,
+          "min_ms": 0.0507,
+          "max_ms": 0.0566
+        },
+        "throughput": {
+          "gflops": 239.39,
+          "bandwidth_gb_s": 800.46
+        },
+        "theory": {
+          "flops": 12582912,
+          "bytes": 42074208,
+          "arithmetic_intensity": 0.3
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.combine_topk_swa_indices",
+        "type": "triton"
+      }
+    }
+  ]
+}

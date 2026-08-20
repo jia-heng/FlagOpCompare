@@ -1,0 +1,75 @@
+{
+  "flagos_file": "results/swiglu_flagos.json",
+  "vllm_file": "results/swiglu_vllm.json",
+  "comparison": [
+    {
+      "operator": "swiglu",
+      "workload": "llama3_ffn_large_batch",
+      "flagos": {
+        "time_ms": 0.0583,
+        "gflops": 1259.48,
+        "impl": "flaggems_vllm.swiglu"
+      },
+      "vllm": {
+        "time_ms": 0.1481,
+        "gflops": 495.5,
+        "impl": "pytorch_fallback"
+      },
+      "speedup": 2.54,
+      "faster": "FlagOS"
+    },
+    {
+      "operator": "swiglu",
+      "workload": "llama3_ffn_small_batch",
+      "flagos": {
+        "time_ms": 0.0383,
+        "gflops": 119.84,
+        "impl": "flaggems_vllm.swiglu"
+      },
+      "vllm": {
+        "time_ms": 0.0262,
+        "gflops": 175.01,
+        "impl": "pytorch_fallback"
+      },
+      "speedup": 0.68,
+      "faster": "vLLM"
+    },
+    {
+      "operator": "swiglu",
+      "workload": "qwen_ffn_decode",
+      "flagos": {
+        "time_ms": 0.0363,
+        "gflops": 24.27,
+        "impl": "flaggems_vllm.swiglu"
+      },
+      "vllm": {
+        "time_ms": 0.0256,
+        "gflops": 34.34,
+        "impl": "pytorch_fallback"
+      },
+      "speedup": 0.71,
+      "faster": "vLLM"
+    },
+    {
+      "operator": "swiglu",
+      "workload": "qwen_ffn_prefill",
+      "flagos": {
+        "time_ms": 0.0372,
+        "gflops": 757.83,
+        "impl": "flaggems_vllm.swiglu"
+      },
+      "vllm": {
+        "time_ms": 0.0615,
+        "gflops": 457.97,
+        "impl": "pytorch_fallback"
+      },
+      "speedup": 1.65,
+      "faster": "FlagOS"
+    }
+  ],
+  "summary": {
+    "total": 4,
+    "flagos_faster_count": 2,
+    "average_speedup": 1.4
+  }
+}

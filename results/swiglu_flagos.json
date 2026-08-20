@@ -1,0 +1,146 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-18T12:47:18.473883",
+    "provider": "flagos",
+    "num_operators": 1,
+    "num_workloads": 4
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.10.0+cu128",
+    "cuda_version": "12.8",
+    "gpu_name": "NVIDIA H20",
+    "gpu_count": 8,
+    "gpu_memory_gb": 95.1
+  },
+  "results": [
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "llama3_ffn_small_batch",
+      "provider": "flagos",
+      "parameters": {
+        "M": 128,
+        "N": 7168,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0383,
+          "std_ms": 0.0032,
+          "min_ms": 0.035,
+          "max_ms": 0.0597
+        },
+        "throughput": {
+          "gflops": 119.84,
+          "bandwidth_gb_s": 143.81
+        },
+        "theory": {
+          "flops": 4587520,
+          "bytes": 5505024,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "llama3_ffn_large_batch",
+      "provider": "flagos",
+      "parameters": {
+        "M": 2048,
+        "N": 7168,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0583,
+          "std_ms": 0.0017,
+          "min_ms": 0.0563,
+          "max_ms": 0.0684
+        },
+        "throughput": {
+          "gflops": 1259.48,
+          "bandwidth_gb_s": 1511.37
+        },
+        "theory": {
+          "flops": 73400320,
+          "bytes": 88080384,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen_ffn_prefill",
+      "provider": "flagos",
+      "parameters": {
+        "M": 1024,
+        "N": 5504,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0372,
+          "std_ms": 0.0015,
+          "min_ms": 0.0347,
+          "max_ms": 0.0434
+        },
+        "throughput": {
+          "gflops": 757.83,
+          "bandwidth_gb_s": 909.4
+        },
+        "theory": {
+          "flops": 28180480,
+          "bytes": 33816576,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen_ffn_decode",
+      "provider": "flagos",
+      "parameters": {
+        "M": 32,
+        "N": 5504,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0363,
+          "std_ms": 0.0021,
+          "min_ms": 0.0335,
+          "max_ms": 0.0473
+        },
+        "throughput": {
+          "gflops": 24.27,
+          "bandwidth_gb_s": 29.13
+        },
+        "theory": {
+          "flops": 880640,
+          "bytes": 1056768,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.swiglu",
+        "type": "triton"
+      }
+    }
+  ]
+}

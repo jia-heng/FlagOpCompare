@@ -1,0 +1,150 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-18T12:47:35.504055",
+    "provider": "vllm",
+    "num_operators": 1,
+    "num_workloads": 4
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.10.0+cu128",
+    "cuda_version": "12.8",
+    "gpu_name": "NVIDIA H20",
+    "gpu_count": 8,
+    "gpu_memory_gb": 95.1
+  },
+  "results": [
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "llama3_ffn_small_batch",
+      "provider": "vllm",
+      "parameters": {
+        "M": 128,
+        "N": 7168,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0262,
+          "std_ms": 0.0019,
+          "min_ms": 0.0252,
+          "max_ms": 0.0431
+        },
+        "throughput": {
+          "gflops": 175.01,
+          "bandwidth_gb_s": 210.01
+        },
+        "theory": {
+          "flops": 4587520,
+          "bytes": 5505024,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "pytorch_fallback",
+        "type": "pytorch",
+        "note": "待完善：vLLM无对应实现，使用PyTorch组合"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "llama3_ffn_large_batch",
+      "provider": "vllm",
+      "parameters": {
+        "M": 2048,
+        "N": 7168,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1481,
+          "std_ms": 0.0009,
+          "min_ms": 0.147,
+          "max_ms": 0.1545
+        },
+        "throughput": {
+          "gflops": 495.5,
+          "bandwidth_gb_s": 594.6
+        },
+        "theory": {
+          "flops": 73400320,
+          "bytes": 88080384,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "pytorch_fallback",
+        "type": "pytorch",
+        "note": "待完善：vLLM无对应实现，使用PyTorch组合"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen_ffn_prefill",
+      "provider": "vllm",
+      "parameters": {
+        "M": 1024,
+        "N": 5504,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0615,
+          "std_ms": 0.0007,
+          "min_ms": 0.0602,
+          "max_ms": 0.0636
+        },
+        "throughput": {
+          "gflops": 457.97,
+          "bandwidth_gb_s": 549.56
+        },
+        "theory": {
+          "flops": 28180480,
+          "bytes": 33816576,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "pytorch_fallback",
+        "type": "pytorch",
+        "note": "待完善：vLLM无对应实现，使用PyTorch组合"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen_ffn_decode",
+      "provider": "vllm",
+      "parameters": {
+        "M": 32,
+        "N": 5504,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0256,
+          "std_ms": 0.0006,
+          "min_ms": 0.0248,
+          "max_ms": 0.0288
+        },
+        "throughput": {
+          "gflops": 34.34,
+          "bandwidth_gb_s": 41.21
+        },
+        "theory": {
+          "flops": 880640,
+          "bytes": 1056768,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "pytorch_fallback",
+        "type": "pytorch",
+        "note": "待完善：vLLM无对应实现，使用PyTorch组合"
+      }
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-19T09:25:49.633883",
+    "provider": "flagos",
+    "num_operators": 1,
+    "num_workloads": 4
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.10.0+cu128",
+    "cuda_version": "12.8",
+    "gpu_name": "NVIDIA H20",
+    "gpu_count": 8,
+    "gpu_memory_gb": 95.1
+  },
+  "results": [
+    {
+      "operator": "silu_and_mul_with_clamp",
+      "definition": "silu_and_mul_with_clamp",
+      "workload": "deepseek_decode_batch1",
+      "provider": "flagos",
+      "parameters": {
+        "limit": 10.0,
+        "M": 1,
+        "N": 18432,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.13,
+          "std_ms": 0.0076,
+          "min_ms": 0.1218,
+          "max_ms": 0.1642
+        },
+        "throughput": {
+          "gflops": 1.13,
+          "bandwidth_gb_s": 0.85
+        },
+        "theory": {
+          "flops": 147456,
+          "bytes": 110592,
+          "arithmetic_intensity": 1.33
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.silu_and_mul_with_clamp",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "silu_and_mul_with_clamp",
+      "definition": "silu_and_mul_with_clamp",
+      "workload": "deepseek_decode_batch32",
+      "provider": "flagos",
+      "parameters": {
+        "limit": 10.0,
+        "M": 32,
+        "N": 18432,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.13,
+          "std_ms": 0.0062,
+          "min_ms": 0.1232,
+          "max_ms": 0.1514
+        },
+        "throughput": {
+          "gflops": 36.29,
+          "bandwidth_gb_s": 27.22
+        },
+        "theory": {
+          "flops": 4718592,
+          "bytes": 3538944,
+          "arithmetic_intensity": 1.33
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.silu_and_mul_with_clamp",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "silu_and_mul_with_clamp",
+      "definition": "silu_and_mul_with_clamp",
+      "workload": "deepseek_decode_batch128",
+      "provider": "flagos",
+      "parameters": {
+        "limit": 10.0,
+        "M": 128,
+        "N": 18432,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1298,
+          "std_ms": 0.0128,
+          "min_ms": 0.1227,
+          "max_ms": 0.2487
+        },
+        "throughput": {
+          "gflops": 145.43,
+          "bandwidth_gb_s": 109.07
+        },
+        "theory": {
+          "flops": 18874368,
+          "bytes": 14155776,
+          "arithmetic_intensity": 1.33
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.silu_and_mul_with_clamp",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "silu_and_mul_with_clamp",
+      "definition": "silu_and_mul_with_clamp",
+      "workload": "deepseek_prefill_seq1024",
+      "provider": "flagos",
+      "parameters": {
+        "limit": 10.0,
+        "M": 1024,
+        "N": 18432,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2841,
+          "std_ms": 0.0118,
+          "min_ms": 0.2778,
+          "max_ms": 0.369
+        },
+        "throughput": {
+          "gflops": 531.54,
+          "bandwidth_gb_s": 398.66
+        },
+        "theory": {
+          "flops": 150994944,
+          "bytes": 113246208,
+          "arithmetic_intensity": 1.33
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.silu_and_mul_with_clamp",
+        "type": "triton"
+      }
+    }
+  ]
+}
