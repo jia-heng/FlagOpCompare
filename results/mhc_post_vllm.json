@@ -1,0 +1,150 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-24T03:26:24.481376",
+    "provider": "vllm",
+    "num_operators": 1,
+    "num_workloads": 4
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "gpu_name": "NVIDIA H20",
+    "gpu_count": 8,
+    "gpu_memory_gb": 95.1
+  },
+  "results": [
+    {
+      "operator": "mhc_post",
+      "definition": "mhc_post",
+      "workload": "deepseek_decode_batch1",
+      "provider": "vllm",
+      "parameters": {
+        "hc": 4,
+        "N": 1,
+        "H": 7168,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0226,
+          "std_ms": 0.0026,
+          "min_ms": 0.021,
+          "max_ms": 0.0417
+        },
+        "throughput": {
+          "gflops": 11.4,
+          "bandwidth_gb_s": 5.7
+        },
+        "theory": {
+          "flops": 258048,
+          "bytes": 129104,
+          "arithmetic_intensity": 2.0
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_post",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "mhc_post",
+      "definition": "mhc_post",
+      "workload": "deepseek_decode_batch32",
+      "provider": "vllm",
+      "parameters": {
+        "hc": 4,
+        "N": 32,
+        "H": 7168,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0223,
+          "std_ms": 0.0011,
+          "min_ms": 0.0211,
+          "max_ms": 0.0282
+        },
+        "throughput": {
+          "gflops": 370.58,
+          "bandwidth_gb_s": 185.4
+        },
+        "theory": {
+          "flops": 8257536,
+          "bytes": 4131328,
+          "arithmetic_intensity": 2.0
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_post",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "mhc_post",
+      "definition": "mhc_post",
+      "workload": "deepseek_decode_batch128",
+      "provider": "vllm",
+      "parameters": {
+        "hc": 4,
+        "N": 128,
+        "H": 7168,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0231,
+          "std_ms": 0.0018,
+          "min_ms": 0.0211,
+          "max_ms": 0.0349
+        },
+        "throughput": {
+          "gflops": 1430.04,
+          "bandwidth_gb_s": 715.47
+        },
+        "theory": {
+          "flops": 33030144,
+          "bytes": 16525312,
+          "arithmetic_intensity": 2.0
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_post",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "mhc_post",
+      "definition": "mhc_post",
+      "workload": "deepseek_prefill_seq1024",
+      "provider": "vllm",
+      "parameters": {
+        "hc": 4,
+        "N": 1024,
+        "H": 7168,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0585,
+          "std_ms": 0.0011,
+          "min_ms": 0.0568,
+          "max_ms": 0.0657
+        },
+        "throughput": {
+          "gflops": 4514.14,
+          "bandwidth_gb_s": 2258.47
+        },
+        "theory": {
+          "flops": 264241152,
+          "bytes": 132202496,
+          "arithmetic_intensity": 2.0
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_post",
+        "type": "triton"
+      }
+    }
+  ]
+}

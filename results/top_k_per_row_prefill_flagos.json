@@ -1,14 +1,14 @@
 {
   "metadata": {
-    "timestamp": "2026-08-19T09:34:06.392079",
+    "timestamp": "2026-08-24T03:28:14.939300",
     "provider": "flagos",
     "num_operators": 1,
     "num_workloads": 5
   },
   "environment": {
     "python_version": "3.12.13",
-    "torch_version": "2.10.0+cu128",
-    "cuda_version": "12.8",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
     "gpu_name": "NVIDIA H20",
     "gpu_count": 8,
     "gpu_memory_gb": 95.1
@@ -27,14 +27,14 @@
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0269,
-          "std_ms": 0.0032,
-          "min_ms": 0.0238,
-          "max_ms": 0.0499
+          "mean_ms": 0.0264,
+          "std_ms": 0.0041,
+          "min_ms": 0.0239,
+          "max_ms": 0.0567
         },
         "throughput": {
-          "gflops": 1.22,
-          "bandwidth_gb_s": 1.27
+          "gflops": 1.24,
+          "bandwidth_gb_s": 1.29
         },
         "theory": {
           "flops": 32768,
@@ -60,14 +60,14 @@
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.026,
-          "std_ms": 0.0018,
-          "min_ms": 0.0236,
-          "max_ms": 0.037
+          "mean_ms": 0.0255,
+          "std_ms": 0.0013,
+          "min_ms": 0.024,
+          "max_ms": 0.0351
         },
         "throughput": {
-          "gflops": 5.03,
-          "bandwidth_gb_s": 5.23
+          "gflops": 5.14,
+          "bandwidth_gb_s": 5.34
         },
         "theory": {
           "flops": 131072,
@@ -93,14 +93,14 @@
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0346,
-          "std_ms": 0.0017,
+          "mean_ms": 0.0343,
+          "std_ms": 0.0011,
           "min_ms": 0.0324,
-          "max_ms": 0.0429
+          "max_ms": 0.0392
         },
         "throughput": {
-          "gflops": 30.31,
-          "bandwidth_gb_s": 31.5
+          "gflops": 30.59,
+          "bandwidth_gb_s": 31.79
         },
         "theory": {
           "flops": 1048576,
@@ -126,14 +126,14 @@
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0746,
-          "std_ms": 0.0012,
-          "min_ms": 0.0728,
-          "max_ms": 0.0811
+          "mean_ms": 0.0743,
+          "std_ms": 0.0009,
+          "min_ms": 0.0726,
+          "max_ms": 0.0795
         },
         "throughput": {
-          "gflops": 56.25,
-          "bandwidth_gb_s": 58.44
+          "gflops": 56.43,
+          "bandwidth_gb_s": 58.64
         },
         "theory": {
           "flops": 4194304,
@@ -159,14 +159,14 @@
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.3417,
-          "std_ms": 0.002,
-          "min_ms": 0.3389,
-          "max_ms": 0.3518
+          "mean_ms": 0.3411,
+          "std_ms": 0.0015,
+          "min_ms": 0.3387,
+          "max_ms": 0.3493
         },
         "throughput": {
-          "gflops": 785.64,
-          "bandwidth_gb_s": 785.76
+          "gflops": 786.87,
+          "bandwidth_gb_s": 786.99
         },
         "theory": {
           "flops": 268435456,

@@ -1,0 +1,158 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-24T03:46:14.670697",
+    "provider": "vllm",
+    "num_operators": 1,
+    "num_workloads": 4
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "gpu_name": "NVIDIA H20",
+    "gpu_count": 8,
+    "gpu_memory_gb": 95.1
+  },
+  "results": [
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "decode_32tokens",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 4.179,
+          "std_ms": 0.0518,
+          "min_ms": 4.0102,
+          "max_ms": 4.2963
+        },
+        "throughput": {
+          "gflops": 5395.7,
+          "bandwidth_gb_s": 5395.92
+        },
+        "theory": {
+          "flops": 22548578304,
+          "bytes": 22549497856,
+          "arithmetic_intensity": 1.0
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.fused_moe.fused_moe.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "decode_128tokens",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 11.0066,
+          "std_ms": 0.0176,
+          "min_ms": 10.9707,
+          "max_ms": 11.0488
+        },
+        "throughput": {
+          "gflops": 8194.6,
+          "bandwidth_gb_s": 2048.98
+        },
+        "theory": {
+          "flops": 90194313216,
+          "bytes": 22552256512,
+          "arithmetic_intensity": 4.0
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.fused_moe.fused_moe.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "prefill_512tokens",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 11.3852,
+          "std_ms": 0.0135,
+          "min_ms": 11.3631,
+          "max_ms": 11.4228
+        },
+        "throughput": {
+          "gflops": 31688.31,
+          "bandwidth_gb_s": 1981.81
+        },
+        "theory": {
+          "flops": 360777252864,
+          "bytes": 22563291136,
+          "arithmetic_intensity": 15.99
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.fused_moe.fused_moe.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "prefill_2048tokens",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 23.0002,
+          "std_ms": 0.0184,
+          "min_ms": 22.9791,
+          "max_ms": 23.0601
+        },
+        "throughput": {
+          "gflops": 62743.26,
+          "bandwidth_gb_s": 982.92
+        },
+        "theory": {
+          "flops": 1443109011456,
+          "bytes": 22607429632,
+          "arithmetic_intensity": 63.83
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.fused_moe.fused_moe.outplace_fused_experts",
+        "type": "triton"
+      }
+    }
+  ]
+}

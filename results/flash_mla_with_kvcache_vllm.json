@@ -1,0 +1,162 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-24T03:23:20.113087",
+    "provider": "vllm",
+    "num_operators": 1,
+    "num_workloads": 4
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "gpu_name": "NVIDIA H20",
+    "gpu_count": 8,
+    "gpu_memory_gb": 95.1
+  },
+  "results": [
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "b4_seq4096",
+      "provider": "vllm",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "head_dim_k": 576,
+        "head_dim_v": 512,
+        "block_size": 64,
+        "b": 4,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0934,
+          "std_ms": 0.0012,
+          "min_ms": 0.0919,
+          "max_ms": 0.1021
+        },
+        "throughput": {
+          "gflops": 48962.92,
+          "bandwidth_gb_s": 213.99
+        },
+        "theory": {
+          "flops": 4573888512,
+          "bytes": 19989520,
+          "arithmetic_intensity": 228.81
+        }
+      },
+      "impl_info": {
+        "source": "vllm.v1.attention.ops.flashmla.flash_mla_with_kvcache (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "b16_seq4096",
+      "provider": "vllm",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "head_dim_k": 576,
+        "head_dim_v": 512,
+        "block_size": 64,
+        "b": 16,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2091,
+          "std_ms": 0.0008,
+          "min_ms": 0.2075,
+          "max_ms": 0.214
+        },
+        "throughput": {
+          "gflops": 87496.2,
+          "bandwidth_gb_s": 382.39
+        },
+        "theory": {
+          "flops": 18295554048,
+          "bytes": 79958080,
+          "arithmetic_intensity": 228.81
+        }
+      },
+      "impl_info": {
+        "source": "vllm.v1.attention.ops.flashmla.flash_mla_with_kvcache (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "b4_seq16384",
+      "provider": "vllm",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "head_dim_k": 576,
+        "head_dim_v": 512,
+        "block_size": 64,
+        "b": 4,
+        "max_seq": 16384
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2024,
+          "std_ms": 0.0014,
+          "min_ms": 0.2001,
+          "max_ms": 0.2118
+        },
+        "throughput": {
+          "gflops": 90393.34,
+          "bandwidth_gb_s": 378.54
+        },
+        "theory": {
+          "flops": 18295554048,
+          "bytes": 76615696,
+          "arithmetic_intensity": 238.8
+        }
+      },
+      "impl_info": {
+        "source": "vllm.v1.attention.ops.flashmla.flash_mla_with_kvcache (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "b16_seq16384",
+      "provider": "vllm",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "head_dim_k": 576,
+        "head_dim_v": 512,
+        "block_size": 64,
+        "b": 16,
+        "max_seq": 16384
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.6508,
+          "std_ms": 0.0006,
+          "min_ms": 0.6495,
+          "max_ms": 0.6529
+        },
+        "throughput": {
+          "gflops": 112441.83,
+          "bandwidth_gb_s": 470.87
+        },
+        "theory": {
+          "flops": 73182216192,
+          "bytes": 306462784,
+          "arithmetic_intensity": 238.8
+        }
+      },
+      "impl_info": {
+        "source": "vllm.v1.attention.ops.flashmla.flash_mla_with_kvcache (adapted)",
+        "type": "cuda"
+      }
+    }
+  ]
+}

@@ -1,14 +1,14 @@
 {
   "metadata": {
-    "timestamp": "2026-08-20T01:48:29.931196",
+    "timestamp": "2026-08-24T03:21:06.532805",
     "provider": "flagos",
     "num_operators": 1,
     "num_workloads": 4
   },
   "environment": {
     "python_version": "3.12.13",
-    "torch_version": "2.10.0+cu128",
-    "cuda_version": "12.8",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
     "gpu_name": "NVIDIA H20",
     "gpu_count": 8,
     "gpu_memory_gb": 95.1
@@ -29,14 +29,14 @@
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0423,
-          "std_ms": 0.0042,
-          "min_ms": 0.0385,
-          "max_ms": 0.0743
+          "mean_ms": 0.0442,
+          "std_ms": 0.0037,
+          "min_ms": 0.0411,
+          "max_ms": 0.0692
         },
         "throughput": {
-          "gflops": 37.17,
-          "bandwidth_gb_s": 124.29
+          "gflops": 35.58,
+          "bandwidth_gb_s": 118.98
         },
         "theory": {
           "flops": 1572864,
@@ -64,14 +64,14 @@
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0415,
-          "std_ms": 0.0019,
-          "min_ms": 0.039,
-          "max_ms": 0.0502
+          "mean_ms": 0.0434,
+          "std_ms": 0.0017,
+          "min_ms": 0.0409,
+          "max_ms": 0.0538
         },
         "throughput": {
-          "gflops": 75.77,
-          "bandwidth_gb_s": 253.35
+          "gflops": 72.43,
+          "bandwidth_gb_s": 242.18
         },
         "theory": {
           "flops": 3145728,
@@ -99,14 +99,14 @@
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0435,
-          "std_ms": 0.0015,
-          "min_ms": 0.0413,
-          "max_ms": 0.0502
+          "mean_ms": 0.0447,
+          "std_ms": 0.0019,
+          "min_ms": 0.0422,
+          "max_ms": 0.0556
         },
         "throughput": {
-          "gflops": 144.73,
-          "bandwidth_gb_s": 483.93
+          "gflops": 140.88,
+          "bandwidth_gb_s": 471.08
         },
         "theory": {
           "flops": 6291456,
@@ -134,14 +134,14 @@
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0526,
-          "std_ms": 0.001,
-          "min_ms": 0.0507,
-          "max_ms": 0.0566
+          "mean_ms": 0.0543,
+          "std_ms": 0.0013,
+          "min_ms": 0.0523,
+          "max_ms": 0.0613
         },
         "throughput": {
-          "gflops": 239.39,
-          "bandwidth_gb_s": 800.46
+          "gflops": 231.87,
+          "bandwidth_gb_s": 775.31
         },
         "theory": {
           "flops": 12582912,

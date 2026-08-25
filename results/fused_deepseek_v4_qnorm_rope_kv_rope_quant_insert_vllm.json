@@ -1,0 +1,162 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-24T03:24:28.143387",
+    "provider": "vllm",
+    "num_operators": 1,
+    "num_workloads": 4
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "gpu_name": "NVIDIA H20",
+    "gpu_count": 8,
+    "gpu_memory_gb": 95.1
+  },
+  "results": [
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "decode_32tokens",
+      "provider": "vllm",
+      "parameters": {
+        "num_heads": 128,
+        "cache_block_size": 64,
+        "max_pos": 8192,
+        "eps": 1e-06,
+        "num_tokens": 32,
+        "num_blocks": 256,
+        "dtype": "bf16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0155,
+          "std_ms": 0.0018,
+          "min_ms": 0.0143,
+          "max_ms": 0.0317
+        },
+        "throughput": {
+          "gflops": 343.11,
+          "bandwidth_gb_s": 546.72
+        },
+        "theory": {
+          "flops": 5302272,
+          "bytes": 8448768,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "decode_128tokens",
+      "provider": "vllm",
+      "parameters": {
+        "num_heads": 128,
+        "cache_block_size": 64,
+        "max_pos": 8192,
+        "eps": 1e-06,
+        "num_tokens": 128,
+        "num_blocks": 512,
+        "dtype": "bf16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0222,
+          "std_ms": 0.0005,
+          "min_ms": 0.0208,
+          "max_ms": 0.0245
+        },
+        "throughput": {
+          "gflops": 955.92,
+          "bandwidth_gb_s": 1523.18
+        },
+        "theory": {
+          "flops": 21209088,
+          "bytes": 33795072,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "prefill_512tokens",
+      "provider": "vllm",
+      "parameters": {
+        "num_heads": 128,
+        "cache_block_size": 64,
+        "max_pos": 8192,
+        "eps": 1e-06,
+        "num_tokens": 512,
+        "num_blocks": 1024,
+        "dtype": "bf16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0678,
+          "std_ms": 0.001,
+          "min_ms": 0.065,
+          "max_ms": 0.0707
+        },
+        "throughput": {
+          "gflops": 1251.57,
+          "bandwidth_gb_s": 1994.28
+        },
+        "theory": {
+          "flops": 84836352,
+          "bytes": 135180288,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "prefill_2048tokens",
+      "provider": "vllm",
+      "parameters": {
+        "num_heads": 128,
+        "cache_block_size": 64,
+        "max_pos": 8192,
+        "eps": 1e-06,
+        "num_tokens": 2048,
+        "num_blocks": 2048,
+        "dtype": "bf16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2361,
+          "std_ms": 0.002,
+          "min_ms": 0.226,
+          "max_ms": 0.2415
+        },
+        "throughput": {
+          "gflops": 1437.44,
+          "bandwidth_gb_s": 2290.46
+        },
+        "theory": {
+          "flops": 339345408,
+          "bytes": 540721152,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    }
+  ]
+}

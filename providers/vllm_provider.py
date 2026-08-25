@@ -1,9 +1,10 @@
 """vLLM Provider
 
-在vLLM Docker环境中使用，加载vLLM算子或PyTorch fallback。
+加载 vLLM 0.20.2 中的算子实现，支持 20/21 个算子。
 """
 from typing import Tuple, Callable, Dict, Optional
 import torch
+import torch.nn.functional as F
 
 from framework.base_operator import BaseOperator
 from .base_provider import BaseProvider
@@ -15,6 +16,12 @@ class VLLMProvider(BaseProvider):
     def __init__(self):
         self._vllm = None
         self._vllm_ops = None
+        self._vllm_v1_ops = None
+        self._vllm_mhc = None
+        self._vllm_sparse_attn = None
+        self._vllm_fused_moe = None
+        self._vllm_flash_attn = None
+        self._torch_ops_registered = False
 
     @property
     def name(self) -> str:
@@ -26,101 +33,385 @@ class VLLMProvider(BaseProvider):
             import vllm
             self._vllm = vllm
             print(f"  Loaded vllm: {vllm.__version__ if hasattr(vllm, '__version__') else 'unknown'}")
+            self._torch_ops_registered = True
         except ImportError as e:
             print(f"  [WARN] Failed to import vllm: {e}")
+            return
 
-        # 尝试加载vllm._custom_ops等
+        # _custom_ops
         try:
             from vllm import _custom_ops
             self._vllm_ops = _custom_ops
-            print(f"  Loaded vllm._custom_ops")
         except ImportError:
             pass
+
+        # v1.attention.ops
+        try:
+            from vllm.v1.attention.ops import deepseek_v4_ops, flashmla
+            self._vllm_v1_ops = {
+                'deepseek_v4': deepseek_v4_ops,
+                'flashmla': flashmla,
+            }
+        except ImportError:
+            pass
+
+        # model_executor.layers
+        try:
+            from vllm.model_executor.layers import mhc, sparse_attn_indexer
+            from vllm.model_executor.layers.fused_moe import fused_moe as fused_moe_module
+            self._vllm_mhc = mhc
+            self._vllm_sparse_attn = sparse_attn_indexer
+            self._vllm_fused_moe = fused_moe_module
+        except ImportError:
+            pass
+
+        # vllm_flash_attn
+        try:
+            from vllm.vllm_flash_attn import flash_attn_interface
+            self._vllm_flash_attn = flash_attn_interface
+        except ImportError:
+            pass
+
+        print(f"  Loaded vllm modules: _custom_ops={self._vllm_ops is not None}, "
+              f"v1_ops={self._vllm_v1_ops is not None}, "
+              f"mhc={self._vllm_mhc is not None}, "
+              f"flash_attn={self._vllm_flash_attn is not None}")
 
     def get_impl(
         self,
         op_name: str,
         operator: BaseOperator
     ) -> Tuple[Optional[Callable], Dict[str, str]]:
-        """获取vLLM算子实现或PyTorch fallback"""
+        """获取vLLM算子实现"""
 
-        # 尝试从vLLM中加载
-        impl_fn, impl_info = self._try_load_vllm_impl(op_name)
-        if impl_fn is not None:
+        # 映射表：算子名 -> (加载函数, 是否需要wrapper)
+        # 共 23 个算子: 18 直接对应 + 3 需适配器 + 1 torch原生 + 1 无对应
+        impl_map = {
+            # === 签名兼容，直接加载（18个）===
+            "moe_sum": (self._load_moe_sum, False),
+            "combine_topk_swa_indices": (self._load_combine_topk_swa_indices, False),
+            "compute_global_topk_indices_and_lens": (self._load_compute_global_topk, False),
+            "flash_attn_varlen_func": (self._load_flash_attn_varlen_func, False),
+            "fused_q_kv_rmsnorm": (self._load_fused_q_kv_rmsnorm, False),
+            "mhc_post": (self._load_mhc_post, False),
+            "mhc_pre": (self._load_mhc_pre, False),
+            "pack_seq_triton": (self._load_pack_seq_triton, False),
+            "unpack_seq_triton": (self._load_unpack_seq_triton, False),
+            "top_k_per_row_decode": (self._load_top_k_per_row_decode, False),
+            "top_k_per_row_prefill": (self._load_top_k_per_row_prefill, False),
+            "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert": (self._load_fused_deepseek_v4, False),
+            "flash_mla_with_kvcache": (self._load_flash_mla_with_kvcache, False),
+            "topk_softplus_sqrt": (self._load_topk_softplus_sqrt, False),
+            "fused_moe": (self._load_fused_moe, False),
+            "indexer_k_quant_and_cache": (self._load_indexer_k_quant_and_cache, False),
+            "cp_gather_indexer_k_quant_cache": (self._load_cp_gather_indexer, False),
+            "fp8_fp4_paged_mqa_logits": (self._load_fp8_fp4_paged_mqa_logits, False),
+
+            # === 需要适配器（3个）===
+            "swiglu": (self._load_swiglu, True),
+            "silu_and_mul_with_clamp": (self._load_silu_and_mul_with_clamp, True),
+            "flash_mla_with_kvcache_fp8": (self._load_flash_mla_with_kvcache_fp8, True),
+
+            # === torch 原生对应（1个）===
+            "group_gemm": (self._load_group_gemm, False),
+
+            # === vLLM 无对应（1个）===
+            "flash_mla": (None, False),  # Prefill MLA，vLLM无单算子等价
+        }
+
+        if op_name not in impl_map:
+            return None, {"error": f"Unknown operator: {op_name}"}
+
+        load_fn, needs_wrapper = impl_map[op_name]
+        if load_fn is None:
+            return None, {"error": f"vLLM has no equivalent for {op_name}"}
+
+        try:
+            impl_fn, impl_info = load_fn()
+            if impl_fn is None:
+                return None, {"error": f"Failed to load {op_name} from vLLM"}
             return impl_fn, impl_info
+        except Exception as e:
+            print(f"  [WARN] Exception loading {op_name}: {e}")
+            return None, {"error": f"Failed to load {op_name}: {e}"}
 
-        # vLLM没有，尝试第三方库（如flash-attn）
-        impl_fn, impl_info = self._try_load_third_party(op_name)
-        if impl_fn is not None:
-            return impl_fn, impl_info
+    # ============================================================
+    # 签名完全一致（直接加载）
+    # ============================================================
 
-        # 都没有，返回PyTorch fallback（如果算子提供了）
-        impl_fn, impl_info = self._try_pytorch_fallback(op_name, operator)
-        if impl_fn is not None:
-            return impl_fn, impl_info
-
-        return None, {"error": f"No impl for {op_name} in vLLM provider"}
-
-    def _try_load_vllm_impl(self, op_name: str) -> Tuple[Optional[Callable], Dict[str, str]]:
-        """尝试从vLLM加载算子"""
+    def _load_moe_sum(self):
         if self._vllm_ops is None:
             return None, {}
-
-        # 常见映射关系（根据实际情况添加）
-        vllm_op_map = {
-            "fused_moe": "fused_moe",
-            "rms_norm": "rms_norm",
-            # 其他映射...
+        return self._vllm_ops.moe_sum, {
+            "source": "vllm._custom_ops.moe_sum",
+            "type": "cuda"
         }
 
-        vllm_name = vllm_op_map.get(op_name)
-        if vllm_name and hasattr(self._vllm_ops, vllm_name):
-            fn = getattr(self._vllm_ops, vllm_name)
-            return fn, {"source": f"vllm._custom_ops.{vllm_name}", "type": "triton/cuda"}
-
-        return None, {}
-
-    def _try_load_third_party(self, op_name: str) -> Tuple[Optional[Callable], Dict[str, str]]:
-        """尝试从第三方库加载"""
-        # flash_attn
-        if op_name in ["flash_mla", "flash_attention"]:
-            try:
-                from flash_attn import flash_attn_func
-                return flash_attn_func, {"source": "flash_attn.flash_attn_func", "type": "cuda"}
-            except ImportError:
-                pass
-
-        # transformer_engine
-        if op_name == "swiglu":
-            try:
-                from transformer_engine.pytorch import cpp_extensions as tex
-                return tex.swiglu, {"source": "transformer_engine.swiglu", "type": "cuda"}
-            except ImportError:
-                pass
-
-        return None, {}
-
-    def _try_pytorch_fallback(self, op_name: str, operator: BaseOperator) -> Tuple[Optional[Callable], Dict[str, str]]:
-        """PyTorch fallback实现"""
-        # 这里每个算子需要提供简单的PyTorch实现
-        # 作为placeholder，后续完善
-        fallback_map = {
-            "swiglu": self._pytorch_swiglu,
-            # 其他算子的fallback...
+    def _load_combine_topk_swa_indices(self):
+        if self._vllm_v1_ops is None:
+            return None, {}
+        fn = self._vllm_v1_ops['deepseek_v4'].combine_topk_swa_indices
+        return fn, {
+            "source": "vllm.v1.attention.ops.deepseek_v4_ops.combine_topk_swa_indices",
+            "type": "triton"
         }
 
-        if op_name in fallback_map:
-            return fallback_map[op_name], {
-                "source": "pytorch_fallback",
-                "type": "pytorch",
-                "note": "待完善：vLLM无对应实现，使用PyTorch组合"
-            }
+    def _load_compute_global_topk(self):
+        if self._vllm_v1_ops is None:
+            return None, {}
+        fn = self._vllm_v1_ops['deepseek_v4'].compute_global_topk_indices_and_lens
+        return fn, {
+            "source": "vllm.v1.attention.ops.deepseek_v4_ops.compute_global_topk_indices_and_lens",
+            "type": "triton"
+        }
 
-        return None, {}
+    def _load_fused_q_kv_rmsnorm(self):
+        if self._vllm_v1_ops is None:
+            return None, {}
+        fn = self._vllm_v1_ops['deepseek_v4'].fused_q_kv_rmsnorm
+        return fn, {
+            "source": "vllm.v1.attention.ops.deepseek_v4_ops.fused_q_kv_rmsnorm",
+            "type": "triton"
+        }
 
-    # PyTorch fallback实现示例
-    @staticmethod
-    def _pytorch_swiglu(input_tensor: torch.Tensor, **kwargs) -> torch.Tensor:
-        """SwiGLU的PyTorch实现"""
-        x1, x2 = input_tensor.chunk(2, dim=-1)
-        return torch.nn.functional.silu(x1) * x2
+    def _load_mhc_post(self):
+        if self._vllm_mhc is None:
+            return None, {}
+        return self._vllm_mhc.mhc_post, {
+            "source": "vllm.model_executor.layers.mhc.mhc_post",
+            "type": "triton"
+        }
+
+    def _load_mhc_pre(self):
+        if self._vllm_mhc is None:
+            return None, {}
+        return self._vllm_mhc.mhc_pre, {
+            "source": "vllm.model_executor.layers.mhc.mhc_pre",
+            "type": "triton"
+        }
+
+    def _load_pack_seq_triton(self):
+        if self._vllm_sparse_attn is None:
+            return None, {}
+        return self._vllm_sparse_attn.pack_seq_triton, {
+            "source": "vllm.model_executor.layers.sparse_attn_indexer.pack_seq_triton",
+            "type": "triton"
+        }
+
+    def _load_unpack_seq_triton(self):
+        if self._vllm_sparse_attn is None:
+            return None, {}
+        return self._vllm_sparse_attn.unpack_seq_triton, {
+            "source": "vllm.model_executor.layers.sparse_attn_indexer.unpack_seq_triton",
+            "type": "triton"
+        }
+
+    def _load_top_k_per_row_decode(self):
+        """参数名转换: num_rows->numRows, top_k->topK"""
+        if not self._torch_ops_registered:
+            return None, {}
+
+        vllm_fn = torch.ops._C.top_k_per_row_decode
+
+        def wrapper(logits, next_n, seq_lens, indices, num_rows, stride0, stride1, top_k):
+            # vLLM 期望驼峰命名: numRows, topK
+            return vllm_fn(logits, next_n, seq_lens, indices, num_rows, stride0, stride1, top_k)
+
+        return wrapper, {
+            "source": "torch.ops._C.top_k_per_row_decode (adapted)",
+            "type": "cuda"
+        }
+
+    def _load_top_k_per_row_prefill(self):
+        """参数名转换: row_starts->rowStarts, row_ends->rowEnds, num_rows->numRows, top_k->topK"""
+        if not self._torch_ops_registered:
+            return None, {}
+
+        vllm_fn = torch.ops._C.top_k_per_row_prefill
+
+        def wrapper(logits, row_starts, row_ends, indices, num_rows, stride0, stride1, top_k):
+            # vLLM 期望驼峰命名: rowStarts, rowEnds, numRows, topK
+            return vllm_fn(logits, row_starts, row_ends, indices, num_rows, stride0, stride1, top_k)
+
+        return wrapper, {
+            "source": "torch.ops._C.top_k_per_row_prefill (adapted)",
+            "type": "cuda"
+        }
+
+    def _load_fused_deepseek_v4(self):
+        if not self._torch_ops_registered:
+            return None, {}
+        return torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert, {
+            "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+            "type": "cuda"
+        }
+
+    def _load_flash_mla_with_kvcache(self):
+        if self._vllm_v1_ops is None:
+            return None, {}
+
+        from vllm.third_party.flashmla.flash_mla_interface import FlashMLASchedMeta as VL_Meta
+        vllm_fn = self._vllm_v1_ops['flashmla'].flash_mla_with_kvcache
+
+        def wrapper(**kwargs):
+            # 检查 tile_scheduler_metadata 类型，如果是 flaggems 的，转换为 vLLM 的
+            meta = kwargs.get('tile_scheduler_metadata')
+            if meta is not None and type(meta).__name__ == 'FlashMLASchedMeta' and 'flaggems' in type(meta).__module__:
+                # 提取 flaggems meta 的属性，构造 vLLM meta
+                vl_meta = VL_Meta()
+                vl_meta.tile_scheduler_metadata = meta.tile_scheduler_metadata
+                vl_meta.num_splits = meta.num_splits
+                kwargs['tile_scheduler_metadata'] = vl_meta
+
+            return vllm_fn(**kwargs)
+
+        return wrapper, {
+            "source": "vllm.v1.attention.ops.flashmla.flash_mla_with_kvcache (adapted)",
+            "type": "cuda"
+        }
+
+    def _load_topk_softplus_sqrt(self):
+        """topk_softplus_sqrt -> topk_hash_softplus_sqrt"""
+        if self._vllm_ops is None:
+            return None, {}
+        # 函数名不同，可选参数名不同，但位置一致
+        return self._vllm_ops.topk_hash_softplus_sqrt, {
+            "source": "vllm._custom_ops.topk_hash_softplus_sqrt",
+            "type": "cuda",
+            "note": "vLLM function name: topk_hash_softplus_sqrt"
+        }
+
+    def _load_flash_attn_varlen_func(self):
+        """标准 Flash Attention varlen 版本"""
+        if self._vllm_flash_attn is None:
+            return None, {}
+        return self._vllm_flash_attn.flash_attn_varlen_func, {
+            "source": "vllm.vllm_flash_attn.flash_attn_interface.flash_attn_varlen_func",
+            "type": "cuda"
+        }
+
+    # ============================================================
+    # 签名兼容（位置参数一致，仅参数名差异）
+    # ============================================================
+    # ============================================================
+
+    def _load_indexer_k_quant_and_cache(self):
+        """位置参数一致 (仅参数名差异: scale_fmt vs kv_cache_dtype)"""
+        if self._vllm_ops is None:
+            return None, {}
+        return self._vllm_ops.indexer_k_quant_and_cache, {
+            "source": "vllm._custom_ops.indexer_k_quant_and_cache",
+            "type": "cuda"
+        }
+
+    def _load_cp_gather_indexer(self):
+        """位置参数一致 (仅参数名差异: k_cache->kv_cache, k_fp8->dst_k 等)"""
+        if self._vllm_ops is None:
+            return None, {}
+        return self._vllm_ops.cp_gather_indexer_k_quant_cache, {
+            "source": "vllm._custom_ops.cp_gather_indexer_k_quant_cache",
+            "type": "cuda"
+        }
+
+    # ============================================================
+    # 需要适配器（3个）— 签名或调用约定不同
+    # ============================================================
+
+    def _load_swiglu(self):
+        """flaggems: swiglu(input_tensor) -> output; vllm: silu_and_mul(result, input) 需预分配"""
+        if not self._torch_ops_registered:
+            return None, {}
+
+        vllm_fn = torch.ops._C.silu_and_mul
+
+        def wrapper(input_tensor, **kwargs):
+            # input_tensor: (M, N*2) 拼接的 [gate;up]
+            # vllm 需要预分配 output
+            d = input_tensor.shape[-1] // 2
+            output_shape = input_tensor.shape[:-1] + (d,)
+            out = torch.empty(output_shape, dtype=input_tensor.dtype, device=input_tensor.device)
+            vllm_fn(out, input_tensor)
+            return out
+
+        return wrapper, {
+            "source": "torch.ops._C.silu_and_mul (adapted)",
+            "type": "cuda"
+        }
+
+    def _load_silu_and_mul_with_clamp(self):
+        """flaggems: (x, y, limit) 分开; vllm: (result, input, limit) 拼接+预分配"""
+        if not self._torch_ops_registered:
+            return None, {}
+
+        vllm_fn = torch.ops._C.silu_and_mul_with_clamp
+
+        def wrapper(x, y, limit):
+            # flaggems: x, y 分开
+            # vllm: 需要拼接成 [x;y]，预分配 output
+            input_tensor = torch.cat([x, y], dim=-1)
+            out = torch.empty_like(x)
+            vllm_fn(out, input_tensor, limit)
+            return out
+
+        return wrapper, {
+            "source": "torch.ops._C.silu_and_mul_with_clamp (adapted)",
+            "type": "cuda"
+        }
+
+    def _load_fused_moe(self):
+        """vllm.outplace_fused_experts 签名与 flaggems_vllm.outplace_fused_experts 兼容"""
+        if self._vllm_fused_moe is None:
+            return None, {}
+
+        return self._vllm_fused_moe.outplace_fused_experts, {
+            "source": "vllm.model_executor.layers.fused_moe.fused_moe.outplace_fused_experts",
+            "type": "triton"
+        }
+
+    def _load_fp8_fp4_paged_mqa_logits(self):
+        """签名一致: q 已经是 tuple[Tensor, Tensor|None]"""
+        if self._vllm_sparse_attn is None:
+            return None, {}
+        return self._vllm_sparse_attn.fp8_fp4_paged_mqa_logits, {
+            "source": "vllm.model_executor.layers.sparse_attn_indexer.fp8_fp4_paged_mqa_logits",
+            "type": "cuda"
+        }
+
+    def _load_flash_mla_with_kvcache_fp8(self):
+        """flaggems 通过 flash_mla_with_kvcache(..., is_fp8_kvcache=True); vllm 是独立函数"""
+        if self._vllm_v1_ops is None:
+            return None, {}
+
+        vllm_fn = self._vllm_v1_ops['flashmla'].flash_mla_with_kvcache_fp8
+
+        def wrapper(q, k_cache, block_table, cache_seqlens, head_dim_v, tile_scheduler_metadata,
+                   num_splits=None, softmax_scale=None, causal=False, **kwargs):
+            # flaggems: tile_scheduler_metadata 是 FlashMLASchedMeta 对象
+            # vllm: 需要提取其中的 tensor
+            if hasattr(tile_scheduler_metadata, 'tile_scheduler_metadata'):
+                meta_tensor = tile_scheduler_metadata.tile_scheduler_metadata
+                splits_tensor = tile_scheduler_metadata.num_splits
+            else:
+                # 如果已经是 tensor，直接使用
+                meta_tensor = tile_scheduler_metadata
+                splits_tensor = num_splits
+
+            return vllm_fn(q, k_cache, block_table, cache_seqlens, head_dim_v,
+                          meta_tensor, splits_tensor,
+                          softmax_scale=softmax_scale, causal=causal,
+                          descale_q=None, descale_k=None)
+
+        return wrapper, {
+            "source": "vllm.v1.attention.ops.flashmla.flash_mla_with_kvcache_fp8 (adapted)",
+            "type": "cuda"
+        }
+
+    def _load_group_gemm(self):
+        """torch._grouped_mm — 签名与 flag_gems.group_mm(A, B, offs) 一致"""
+        def wrapper(A, B, offs):
+            return torch._grouped_mm(A, B, offs)
+
+        return wrapper, {
+            "source": "torch._grouped_mm (CUTLASS)",
+            "type": "cutlass"
+        }

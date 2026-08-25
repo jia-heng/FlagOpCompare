@@ -1,0 +1,222 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-24T03:25:33.162633",
+    "provider": "flagos",
+    "num_operators": 1,
+    "num_workloads": 6
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "gpu_name": "NVIDIA H20",
+    "gpu_count": 8,
+    "gpu_memory_gb": 95.1
+  },
+  "results": [
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "moe_8experts_32tokens",
+      "provider": "flagos",
+      "parameters": {
+        "K": 7168,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1894,
+          "std_ms": 0.0021,
+          "min_ms": 0.1869,
+          "max_ms": 0.2003
+        },
+        "throughput": {
+          "gflops": 39674.11,
+          "bandwidth_gb_s": 1264.72
+        },
+        "theory": {
+          "flops": 7516192768,
+          "bytes": 239599616,
+          "arithmetic_intensity": 31.37
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.group_mm",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "moe_8experts_64tokens",
+      "provider": "flagos",
+      "parameters": {
+        "K": 7168,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1908,
+          "std_ms": 0.0021,
+          "min_ms": 0.1885,
+          "max_ms": 0.204
+        },
+        "throughput": {
+          "gflops": 78800.89,
+          "bandwidth_gb_s": 1280.73
+        },
+        "theory": {
+          "flops": 15032385536,
+          "bytes": 244318208,
+          "arithmetic_intensity": 61.53
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.group_mm",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "moe_8experts_128tokens",
+      "provider": "flagos",
+      "parameters": {
+        "K": 7168,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.3323,
+          "std_ms": 0.0051,
+          "min_ms": 0.329,
+          "max_ms": 0.3778
+        },
+        "throughput": {
+          "gflops": 90479.45,
+          "bandwidth_gb_s": 763.67
+        },
+        "theory": {
+          "flops": 30064771072,
+          "bytes": 253755392,
+          "arithmetic_intensity": 118.48
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.group_mm",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "moe_32experts_16tokens",
+      "provider": "flagos",
+      "parameters": {
+        "K": 7168,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 32,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.6192,
+          "std_ms": 0.002,
+          "min_ms": 0.6157,
+          "max_ms": 0.6265
+        },
+        "throughput": {
+          "gflops": 24277.12,
+          "bandwidth_gb_s": 1532.56
+        },
+        "theory": {
+          "flops": 15032385536,
+          "bytes": 948961280,
+          "arithmetic_intensity": 15.84
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.group_mm",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "moe_32experts_64tokens",
+      "provider": "flagos",
+      "parameters": {
+        "K": 7168,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 32,
+        "tokens_per_group": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.6227,
+          "std_ms": 0.0019,
+          "min_ms": 0.6198,
+          "max_ms": 0.6299
+        },
+        "throughput": {
+          "gflops": 96558.03,
+          "bandwidth_gb_s": 1569.34
+        },
+        "theory": {
+          "flops": 60129542144,
+          "bytes": 977272832,
+          "arithmetic_intensity": 61.53
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.group_mm",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "moe_64experts_4tokens",
+      "provider": "flagos",
+      "parameters": {
+        "K": 7168,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 64,
+        "tokens_per_group": 4
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.0481,
+          "std_ms": 0.0027,
+          "min_ms": 1.044,
+          "max_ms": 1.0608
+        },
+        "throughput": {
+          "gflops": 7170.91,
+          "bandwidth_gb_s": 1797.23
+        },
+        "theory": {
+          "flops": 7516192768,
+          "bytes": 1883766784,
+          "arithmetic_intensity": 3.99
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.group_mm",
+        "type": "triton"
+      }
+    }
+  ]
+}

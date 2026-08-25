@@ -14,7 +14,7 @@ Multi-Head Cache Pre-processing。用于MLA（Multi-head Latent Attention）的�
 输入:
     residual: (N, hc, H)       — hc个残差流 (bfloat16)
     fn: (hc_mult3, hc*H)      — 投影矩阵 (float32), hc_mult3 = hc*2 + hc*hc
-    hc_scale: (hc_mult3,)     — 缩放参数
+    hc_scale: (3,)            — 三组logits的缩放参数 (post/comb/layer)
     hc_base: (hc_mult3,)      — 基础偏移参数
     rms_eps: float             — RMS归一化的epsilon
     hc_pre_eps: float          — pre处理的epsilon
@@ -75,8 +75,9 @@ class MHCPreOperator(BaseOperator):
         hc_hidden_size = hc * H
         fn = torch.randn(hc_mult3, hc_hidden_size, dtype=torch.float32, device="cuda")
 
-        # hc_scale和hc_base: (hc_mult3,)
-        hc_scale = torch.randn(hc_mult3, dtype=torch.float32, device="cuda")
+        # hc_scale: (3,) — 三组logits(post/comb/layer)各一个scale
+        # hc_base: (hc_mult3,) — 逐元素偏移
+        hc_scale = torch.randn(3, dtype=torch.float32, device="cuda")
         hc_base = torch.randn(hc_mult3, dtype=torch.float32, device="cuda")
 
         return {

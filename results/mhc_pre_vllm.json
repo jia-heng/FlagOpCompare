@@ -1,0 +1,170 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-24T03:39:39.818524",
+    "provider": "vllm",
+    "num_operators": 1,
+    "num_workloads": 4
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "gpu_name": "NVIDIA H20",
+    "gpu_count": 8,
+    "gpu_memory_gb": 95.1
+  },
+  "results": [
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_decode_batch1",
+      "provider": "vllm",
+      "parameters": {
+        "hc": 4,
+        "rms_eps": 1e-05,
+        "hc_pre_eps": 0.001,
+        "hc_sinkhorn_eps": 0.001,
+        "hc_post_mult_value": 1.0,
+        "sinkhorn_repeat": 5,
+        "N": 1,
+        "H": 7168,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0569,
+          "std_ms": 0.0036,
+          "min_ms": 0.054,
+          "max_ms": 0.0806
+        },
+        "throughput": {
+          "gflops": 25.07,
+          "bandwidth_gb_s": 49.64
+        },
+        "theory": {
+          "flops": 1426752,
+          "bytes": 2824464,
+          "arithmetic_intensity": 0.51
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_decode_batch32",
+      "provider": "vllm",
+      "parameters": {
+        "hc": 4,
+        "rms_eps": 1e-05,
+        "hc_pre_eps": 0.001,
+        "hc_sinkhorn_eps": 0.001,
+        "hc_post_mult_value": 1.0,
+        "sinkhorn_repeat": 5,
+        "N": 32,
+        "H": 7168,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0553,
+          "std_ms": 0.0016,
+          "min_ms": 0.053,
+          "max_ms": 0.0634
+        },
+        "throughput": {
+          "gflops": 825.39,
+          "bandwidth_gb_s": 91.28
+        },
+        "theory": {
+          "flops": 45656064,
+          "bytes": 5049024,
+          "arithmetic_intensity": 9.04
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_decode_batch128",
+      "provider": "vllm",
+      "parameters": {
+        "hc": 4,
+        "rms_eps": 1e-05,
+        "hc_pre_eps": 0.001,
+        "hc_sinkhorn_eps": 0.001,
+        "hc_post_mult_value": 1.0,
+        "sinkhorn_repeat": 5,
+        "N": 128,
+        "H": 7168,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0569,
+          "std_ms": 0.0047,
+          "min_ms": 0.0537,
+          "max_ms": 0.0933
+        },
+        "throughput": {
+          "gflops": 3209.16,
+          "bandwidth_gb_s": 209.78
+        },
+        "theory": {
+          "flops": 182624256,
+          "bytes": 11937984,
+          "arithmetic_intensity": 15.3
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_prefill_seq1024",
+      "provider": "vllm",
+      "parameters": {
+        "hc": 4,
+        "rms_eps": 1e-05,
+        "hc_pre_eps": 0.001,
+        "hc_sinkhorn_eps": 0.001,
+        "hc_post_mult_value": 1.0,
+        "sinkhorn_repeat": 5,
+        "N": 1024,
+        "H": 7168,
+        "dtype": "bfloat16"
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.098,
+          "std_ms": 0.0009,
+          "min_ms": 0.0965,
+          "max_ms": 0.1041
+        },
+        "throughput": {
+          "gflops": 14905.96,
+          "bandwidth_gb_s": 777.8
+        },
+        "theory": {
+          "flops": 1460994048,
+          "bytes": 76234944,
+          "arithmetic_intensity": 19.16
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "triton"
+      }
+    }
+  ]
+}

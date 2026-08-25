@@ -18,7 +18,7 @@ class SwiGLUOperator(BaseOperator):
 
     @property
     def library(self) -> str:
-        return "flaggems_vllm"  # swiglu在flaggems_vllm中
+        return "flaggems"  # swiglu在flag_gems中
 
     def prepare_inputs(self, **params):
         """准备输入

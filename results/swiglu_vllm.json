@@ -1,14 +1,14 @@
 {
   "metadata": {
-    "timestamp": "2026-08-18T12:47:35.504055",
+    "timestamp": "2026-08-24T03:27:51.886263",
     "provider": "vllm",
     "num_operators": 1,
     "num_workloads": 4
   },
   "environment": {
     "python_version": "3.12.13",
-    "torch_version": "2.10.0+cu128",
-    "cuda_version": "12.8",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
     "gpu_name": "NVIDIA H20",
     "gpu_count": 8,
     "gpu_memory_gb": 95.1
@@ -26,14 +26,14 @@
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0262,
-          "std_ms": 0.0019,
-          "min_ms": 0.0252,
-          "max_ms": 0.0431
+          "mean_ms": 0.0145,
+          "std_ms": 0.0049,
+          "min_ms": 0.0076,
+          "max_ms": 0.0223
         },
         "throughput": {
-          "gflops": 175.01,
-          "bandwidth_gb_s": 210.01
+          "gflops": 315.91,
+          "bandwidth_gb_s": 379.09
         },
         "theory": {
           "flops": 4587520,
@@ -42,9 +42,8 @@
         }
       },
       "impl_info": {
-        "source": "pytorch_fallback",
-        "type": "pytorch",
-        "note": "待完善：vLLM无对应实现，使用PyTorch组合"
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
       }
     },
     {
@@ -59,14 +58,14 @@
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.1481,
+          "mean_ms": 0.0449,
           "std_ms": 0.0009,
-          "min_ms": 0.147,
-          "max_ms": 0.1545
+          "min_ms": 0.0439,
+          "max_ms": 0.0492
         },
         "throughput": {
-          "gflops": 495.5,
-          "bandwidth_gb_s": 594.6
+          "gflops": 1633.81,
+          "bandwidth_gb_s": 1960.58
         },
         "theory": {
           "flops": 73400320,
@@ -75,9 +74,8 @@
         }
       },
       "impl_info": {
-        "source": "pytorch_fallback",
-        "type": "pytorch",
-        "note": "待完善：vLLM无对应实现，使用PyTorch组合"
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
       }
     },
     {
@@ -92,14 +90,14 @@
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0615,
-          "std_ms": 0.0007,
-          "min_ms": 0.0602,
-          "max_ms": 0.0636
+          "mean_ms": 0.0234,
+          "std_ms": 0.0004,
+          "min_ms": 0.0227,
+          "max_ms": 0.0253
         },
         "throughput": {
-          "gflops": 457.97,
-          "bandwidth_gb_s": 549.56
+          "gflops": 1203.96,
+          "bandwidth_gb_s": 1444.76
         },
         "theory": {
           "flops": 28180480,
@@ -108,9 +106,8 @@
         }
       },
       "impl_info": {
-        "source": "pytorch_fallback",
-        "type": "pytorch",
-        "note": "待完善：vLLM无对应实现，使用PyTorch组合"
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
       }
     },
     {
@@ -125,14 +122,14 @@
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0256,
-          "std_ms": 0.0006,
-          "min_ms": 0.0248,
-          "max_ms": 0.0288
+          "mean_ms": 0.0179,
+          "std_ms": 0.0005,
+          "min_ms": 0.0172,
+          "max_ms": 0.0212
         },
         "throughput": {
-          "gflops": 34.34,
-          "bandwidth_gb_s": 41.21
+          "gflops": 49.1,
+          "bandwidth_gb_s": 58.92
         },
         "theory": {
           "flops": 880640,
@@ -141,9 +138,8 @@
         }
       },
       "impl_info": {
-        "source": "pytorch_fallback",
-        "type": "pytorch",
-        "note": "待完善：vLLM无对应实现，使用PyTorch组合"
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
       }
     }
   ]
