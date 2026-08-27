@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "timestamp": "2026-08-24T03:23:04.693904",
+    "timestamp": "2026-08-26T09:18:41.017667",
     "provider": "flagos",
     "num_operators": 1,
-    "num_workloads": 4
+    "num_workloads": 49
   },
   "environment": {
     "python_version": "3.12.13",
@@ -17,32 +17,70 @@
     {
       "operator": "flash_mla_with_kvcache",
       "definition": "flash_mla_with_kvcache",
-      "workload": "b4_seq4096",
+      "workload": "deepseek_v3.2_decode_b1_max_seq2048",
       "provider": "flagos",
       "parameters": {
         "s_q": 1,
         "h_q": 128,
-        "head_dim_k": 576,
-        "head_dim_v": 512,
+        "h_kv": 128,
+        "d": 576,
+        "dv": 128,
         "block_size": 64,
-        "b": 4,
-        "max_seq": 4096
+        "b": 1,
+        "max_seq": 2048
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.428,
-          "std_ms": 0.0028,
-          "min_ms": 0.4251,
-          "max_ms": 0.441
+          "mean_ms": 0.264,
+          "std_ms": 0.0129,
+          "min_ms": 0.2529,
+          "max_ms": 0.2892
         },
         "throughput": {
-          "gflops": 10686.26,
-          "bandwidth_gb_s": 46.7
+          "gflops": 2165.35,
+          "bandwidth_gb_s": 9.99
+        },
+        "theory": {
+          "flops": 571736064,
+          "bytes": 2637956,
+          "arithmetic_intensity": 216.73
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "deepseek_v3.2_decode_b8_max_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "h_kv": 128,
+        "d": 576,
+        "dv": 128,
+        "block_size": 64,
+        "b": 8,
+        "max_seq": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.263,
+          "std_ms": 0.0096,
+          "min_ms": 0.2533,
+          "max_ms": 0.2794
+        },
+        "throughput": {
+          "gflops": 17394.28,
+          "bandwidth_gb_s": 80.26
         },
         "theory": {
           "flops": 4573888512,
-          "bytes": 19989520,
-          "arithmetic_intensity": 228.81
+          "bytes": 21103648,
+          "arithmetic_intensity": 216.73
         }
       },
       "impl_info": {
@@ -53,31 +91,69 @@
     {
       "operator": "flash_mla_with_kvcache",
       "definition": "flash_mla_with_kvcache",
-      "workload": "b16_seq4096",
+      "workload": "deepseek_v3.2_decode_b32_max_seq2048",
       "provider": "flagos",
       "parameters": {
         "s_q": 1,
         "h_q": 128,
-        "head_dim_k": 576,
-        "head_dim_v": 512,
+        "h_kv": 128,
+        "d": 576,
+        "dv": 128,
         "block_size": 64,
-        "b": 16,
+        "b": 32,
+        "max_seq": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2648,
+          "std_ms": 0.0081,
+          "min_ms": 0.2563,
+          "max_ms": 0.2836
+        },
+        "throughput": {
+          "gflops": 69104.5,
+          "bandwidth_gb_s": 318.84
+        },
+        "theory": {
+          "flops": 18295554048,
+          "bytes": 84414592,
+          "arithmetic_intensity": 216.73
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "deepseek_v3.2_decode_b32_max_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "h_kv": 128,
+        "d": 576,
+        "dv": 128,
+        "block_size": 64,
+        "b": 32,
         "max_seq": 4096
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.4291,
-          "std_ms": 0.0029,
-          "min_ms": 0.4267,
-          "max_ms": 0.4458
+          "mean_ms": 0.4396,
+          "std_ms": 0.0073,
+          "min_ms": 0.4318,
+          "max_ms": 0.4542
         },
         "throughput": {
-          "gflops": 42636.04,
-          "bandwidth_gb_s": 186.33
+          "gflops": 83233.64,
+          "bandwidth_gb_s": 363.76
         },
         "theory": {
-          "flops": 18295554048,
-          "bytes": 79958080,
+          "flops": 36591108096,
+          "bytes": 159916160,
           "arithmetic_intensity": 228.81
         }
       },
@@ -89,32 +165,33 @@
     {
       "operator": "flash_mla_with_kvcache",
       "definition": "flash_mla_with_kvcache",
-      "workload": "b4_seq16384",
+      "workload": "deepseek_v3.2_decode_b64_max_seq4096",
       "provider": "flagos",
       "parameters": {
         "s_q": 1,
         "h_q": 128,
-        "head_dim_k": 576,
-        "head_dim_v": 512,
+        "h_kv": 128,
+        "d": 576,
+        "dv": 128,
         "block_size": 64,
-        "b": 4,
-        "max_seq": 16384
+        "b": 64,
+        "max_seq": 4096
       },
       "performance": {
         "device_time": {
-          "mean_ms": 1.492,
-          "std_ms": 0.0077,
-          "min_ms": 1.4882,
-          "max_ms": 1.5606
+          "mean_ms": 0.7948,
+          "std_ms": 0.0048,
+          "min_ms": 0.7912,
+          "max_ms": 0.8073
         },
         "throughput": {
-          "gflops": 12262.69,
-          "bandwidth_gb_s": 51.35
+          "gflops": 92080.34,
+          "bandwidth_gb_s": 402.42
         },
         "theory": {
-          "flops": 18295554048,
-          "bytes": 76615696,
-          "arithmetic_intensity": 238.8
+          "flops": 73182216192,
+          "bytes": 319832320,
+          "arithmetic_intensity": 228.81
         }
       },
       "impl_info": {
@@ -125,32 +202,1624 @@
     {
       "operator": "flash_mla_with_kvcache",
       "definition": "flash_mla_with_kvcache",
-      "workload": "b16_seq16384",
+      "workload": "deepseek_v3.2_decode_b64_max_seq8192",
       "provider": "flagos",
       "parameters": {
         "s_q": 1,
         "h_q": 128,
-        "head_dim_k": 576,
-        "head_dim_v": 512,
+        "h_kv": 128,
+        "d": 576,
+        "dv": 128,
         "block_size": 64,
-        "b": 16,
-        "max_seq": 16384
+        "b": 64,
+        "max_seq": 8192
       },
       "performance": {
         "device_time": {
-          "mean_ms": 1.4938,
-          "std_ms": 0.0021,
-          "min_ms": 1.4903,
-          "max_ms": 1.5036
+          "mean_ms": 1.5105,
+          "std_ms": 0.0076,
+          "min_ms": 1.5014,
+          "max_ms": 1.5247
         },
         "throughput": {
-          "gflops": 48990.27,
-          "bandwidth_gb_s": 205.15
+          "gflops": 96899.08,
+          "bandwidth_gb_s": 411.68
+        },
+        "theory": {
+          "flops": 146364432384,
+          "bytes": 621838592,
+          "arithmetic_intensity": 235.37
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "deepseek_v3.2_decode_b128_max_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "h_kv": 128,
+        "d": 576,
+        "dv": 128,
+        "block_size": 64,
+        "b": 128,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.5135,
+          "std_ms": 0.0042,
+          "min_ms": 1.5098,
+          "max_ms": 1.5208
+        },
+        "throughput": {
+          "gflops": 96704.86,
+          "bandwidth_gb_s": 422.63
+        },
+        "theory": {
+          "flops": 146364432384,
+          "bytes": 639664640,
+          "arithmetic_intensity": 228.81
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "deepseek_v4_flash_decode_b1_max_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 1,
+        "d": 576,
+        "dv": 512,
+        "block_size": 64,
+        "b": 1,
+        "max_seq": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2616,
+          "std_ms": 0.0103,
+          "min_ms": 0.2514,
+          "max_ms": 0.2807
+        },
+        "throughput": {
+          "gflops": 1092.58,
+          "bandwidth_gb_s": 9.55
+        },
+        "theory": {
+          "flops": 285868032,
+          "bytes": 2498692,
+          "arithmetic_intensity": 114.41
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "deepseek_v4_flash_decode_b8_max_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 1,
+        "d": 576,
+        "dv": 512,
+        "block_size": 64,
+        "b": 8,
+        "max_seq": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2619,
+          "std_ms": 0.0112,
+          "min_ms": 0.2519,
+          "max_ms": 0.2823
+        },
+        "throughput": {
+          "gflops": 8733.6,
+          "bandwidth_gb_s": 76.34
+        },
+        "theory": {
+          "flops": 2286944256,
+          "bytes": 19989536,
+          "arithmetic_intensity": 114.41
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "deepseek_v4_flash_decode_b32_max_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 1,
+        "d": 576,
+        "dv": 512,
+        "block_size": 64,
+        "b": 32,
+        "max_seq": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2667,
+          "std_ms": 0.0134,
+          "min_ms": 0.2553,
+          "max_ms": 0.2992
+        },
+        "throughput": {
+          "gflops": 34297.72,
+          "bandwidth_gb_s": 299.79
+        },
+        "theory": {
+          "flops": 9147777024,
+          "bytes": 79958144,
+          "arithmetic_intensity": 114.41
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "deepseek_v4_flash_decode_b32_max_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 1,
+        "d": 576,
+        "dv": 512,
+        "block_size": 64,
+        "b": 32,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4408,
+          "std_ms": 0.0113,
+          "min_ms": 0.4317,
+          "max_ms": 0.4629
+        },
+        "throughput": {
+          "gflops": 41505.34,
+          "bandwidth_gb_s": 352.68
+        },
+        "theory": {
+          "flops": 18295554048,
+          "bytes": 155459712,
+          "arithmetic_intensity": 117.69
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "deepseek_v4_flash_decode_b64_max_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 1,
+        "d": 576,
+        "dv": 512,
+        "block_size": 64,
+        "b": 64,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4359,
+          "std_ms": 0.0025,
+          "min_ms": 0.4326,
+          "max_ms": 0.4408
+        },
+        "throughput": {
+          "gflops": 83946.74,
+          "bandwidth_gb_s": 713.31
+        },
+        "theory": {
+          "flops": 36591108096,
+          "bytes": 310919424,
+          "arithmetic_intensity": 117.69
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "deepseek_v4_flash_decode_b64_max_seq8192",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 1,
+        "d": 576,
+        "dv": 512,
+        "block_size": 64,
+        "b": 64,
+        "max_seq": 8192
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.7977,
+          "std_ms": 0.0105,
+          "min_ms": 0.7877,
+          "max_ms": 0.815
+        },
+        "throughput": {
+          "gflops": 91744.56,
+          "bandwidth_gb_s": 768.39
         },
         "theory": {
           "flops": 73182216192,
-          "bytes": 306462784,
-          "arithmetic_intensity": 238.8
+          "bytes": 612925696,
+          "arithmetic_intensity": 119.4
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "deepseek_v4_flash_decode_b128_max_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 1,
+        "d": 576,
+        "dv": 512,
+        "block_size": 64,
+        "b": 128,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.7938,
+          "std_ms": 0.0014,
+          "min_ms": 0.7925,
+          "max_ms": 0.7969
+        },
+        "throughput": {
+          "gflops": 92190.59,
+          "bandwidth_gb_s": 783.36
+        },
+        "theory": {
+          "flops": 73182216192,
+          "bytes": 621838848,
+          "arithmetic_intensity": 117.69
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "deepseek_v4_pro_decode_b1_max_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "h_kv": 1,
+        "d": 576,
+        "dv": 512,
+        "block_size": 64,
+        "b": 1,
+        "max_seq": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2518,
+          "std_ms": 0.0008,
+          "min_ms": 0.2508,
+          "max_ms": 0.2538
+        },
+        "throughput": {
+          "gflops": 2271.04,
+          "bandwidth_gb_s": 10.48
+        },
+        "theory": {
+          "flops": 571736064,
+          "bytes": 2637956,
+          "arithmetic_intensity": 216.73
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "deepseek_v4_pro_decode_b8_max_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "h_kv": 1,
+        "d": 576,
+        "dv": 512,
+        "block_size": 64,
+        "b": 8,
+        "max_seq": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2528,
+          "std_ms": 0.0014,
+          "min_ms": 0.2507,
+          "max_ms": 0.2559
+        },
+        "throughput": {
+          "gflops": 18093.37,
+          "bandwidth_gb_s": 83.48
+        },
+        "theory": {
+          "flops": 4573888512,
+          "bytes": 21103648,
+          "arithmetic_intensity": 216.73
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "deepseek_v4_pro_decode_b32_max_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "h_kv": 1,
+        "d": 576,
+        "dv": 512,
+        "block_size": 64,
+        "b": 32,
+        "max_seq": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2545,
+          "std_ms": 0.0006,
+          "min_ms": 0.2532,
+          "max_ms": 0.2551
+        },
+        "throughput": {
+          "gflops": 71892.07,
+          "bandwidth_gb_s": 331.71
+        },
+        "theory": {
+          "flops": 18295554048,
+          "bytes": 84414592,
+          "arithmetic_intensity": 216.73
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "deepseek_v4_pro_decode_b32_max_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "h_kv": 1,
+        "d": 576,
+        "dv": 512,
+        "block_size": 64,
+        "b": 32,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4329,
+          "std_ms": 0.0012,
+          "min_ms": 0.4315,
+          "max_ms": 0.4349
+        },
+        "throughput": {
+          "gflops": 84535.08,
+          "bandwidth_gb_s": 369.45
+        },
+        "theory": {
+          "flops": 36591108096,
+          "bytes": 159916160,
+          "arithmetic_intensity": 228.81
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "deepseek_v4_pro_decode_b64_max_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "h_kv": 1,
+        "d": 576,
+        "dv": 512,
+        "block_size": 64,
+        "b": 64,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.7933,
+          "std_ms": 0.0008,
+          "min_ms": 0.7923,
+          "max_ms": 0.7947
+        },
+        "throughput": {
+          "gflops": 92251.58,
+          "bandwidth_gb_s": 403.17
+        },
+        "theory": {
+          "flops": 73182216192,
+          "bytes": 319832320,
+          "arithmetic_intensity": 228.81
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "deepseek_v4_pro_decode_b64_max_seq8192",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "h_kv": 1,
+        "d": 576,
+        "dv": 512,
+        "block_size": 64,
+        "b": 64,
+        "max_seq": 8192
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.5026,
+          "std_ms": 0.002,
+          "min_ms": 1.5004,
+          "max_ms": 1.5059
+        },
+        "throughput": {
+          "gflops": 97406.31,
+          "bandwidth_gb_s": 413.84
+        },
+        "theory": {
+          "flops": 146364432384,
+          "bytes": 621838592,
+          "arithmetic_intensity": 235.37
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "deepseek_v4_pro_decode_b128_max_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 128,
+        "h_kv": 1,
+        "d": 576,
+        "dv": 512,
+        "block_size": 64,
+        "b": 128,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.509,
+          "std_ms": 0.0016,
+          "min_ms": 1.507,
+          "max_ms": 1.512
+        },
+        "throughput": {
+          "gflops": 96991.34,
+          "bandwidth_gb_s": 423.89
+        },
+        "theory": {
+          "flops": 146364432384,
+          "bytes": 639664640,
+          "arithmetic_intensity": 228.81
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "glm_4.7_flash_decode_b1_max_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 20,
+        "h_kv": 20,
+        "d": 576,
+        "dv": 256,
+        "block_size": 64,
+        "b": 1,
+        "max_seq": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2611,
+          "std_ms": 0.0044,
+          "min_ms": 0.258,
+          "max_ms": 0.2712
+        },
+        "throughput": {
+          "gflops": 342.17,
+          "bandwidth_gb_s": 9.2
+        },
+        "theory": {
+          "flops": 89333760,
+          "bytes": 2402948,
+          "arithmetic_intensity": 37.18
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "glm_4.7_flash_decode_b8_max_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 20,
+        "h_kv": 20,
+        "d": 576,
+        "dv": 256,
+        "block_size": 64,
+        "b": 8,
+        "max_seq": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2585,
+          "std_ms": 0.0006,
+          "min_ms": 0.2575,
+          "max_ms": 0.2595
+        },
+        "throughput": {
+          "gflops": 2765.17,
+          "bandwidth_gb_s": 74.38
+        },
+        "theory": {
+          "flops": 714670080,
+          "bytes": 19223584,
+          "arithmetic_intensity": 37.18
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "glm_4.7_flash_decode_b32_max_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 20,
+        "h_kv": 20,
+        "d": 576,
+        "dv": 256,
+        "block_size": 64,
+        "b": 32,
+        "max_seq": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2588,
+          "std_ms": 0.0009,
+          "min_ms": 0.2576,
+          "max_ms": 0.2604
+        },
+        "throughput": {
+          "gflops": 11043.99,
+          "bandwidth_gb_s": 297.07
+        },
+        "theory": {
+          "flops": 2858680320,
+          "bytes": 76894336,
+          "arithmetic_intensity": 37.18
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "glm_4.7_flash_decode_b32_max_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 20,
+        "h_kv": 20,
+        "d": 576,
+        "dv": 256,
+        "block_size": 64,
+        "b": 32,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4564,
+          "std_ms": 0.005,
+          "min_ms": 0.4459,
+          "max_ms": 0.461
+        },
+        "throughput": {
+          "gflops": 12528.14,
+          "bandwidth_gb_s": 333.94
+        },
+        "theory": {
+          "flops": 5717360640,
+          "bytes": 152395904,
+          "arithmetic_intensity": 37.52
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "glm_4.7_flash_decode_b64_max_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 20,
+        "h_kv": 20,
+        "d": 576,
+        "dv": 256,
+        "block_size": 64,
+        "b": 64,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4496,
+          "std_ms": 0.0012,
+          "min_ms": 0.4478,
+          "max_ms": 0.4513
+        },
+        "throughput": {
+          "gflops": 25432.37,
+          "bandwidth_gb_s": 677.9
+        },
+        "theory": {
+          "flops": 11434721280,
+          "bytes": 304791808,
+          "arithmetic_intensity": 37.52
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "glm_4.7_flash_decode_b64_max_seq8192",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 20,
+        "h_kv": 20,
+        "d": 576,
+        "dv": 256,
+        "block_size": 64,
+        "b": 64,
+        "max_seq": 8192
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.8359,
+          "std_ms": 0.0011,
+          "min_ms": 0.8343,
+          "max_ms": 0.8375
+        },
+        "throughput": {
+          "gflops": 27359.77,
+          "bandwidth_gb_s": 725.94
+        },
+        "theory": {
+          "flops": 22869442560,
+          "bytes": 606798080,
+          "arithmetic_intensity": 37.69
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "glm_4.7_flash_decode_b128_max_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 20,
+        "h_kv": 20,
+        "d": 576,
+        "dv": 256,
+        "block_size": 64,
+        "b": 128,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.8466,
+          "std_ms": 0.006,
+          "min_ms": 0.84,
+          "max_ms": 0.8539
+        },
+        "throughput": {
+          "gflops": 27012.21,
+          "bandwidth_gb_s": 720.01
+        },
+        "theory": {
+          "flops": 22869442560,
+          "bytes": 609583616,
+          "arithmetic_intensity": 37.52
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "glm_5.2_decode_b1_max_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 64,
+        "d": 576,
+        "dv": 256,
+        "block_size": 64,
+        "b": 1,
+        "max_seq": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.256,
+          "std_ms": 0.0044,
+          "min_ms": 0.2511,
+          "max_ms": 0.2645
+        },
+        "throughput": {
+          "gflops": 1116.56,
+          "bandwidth_gb_s": 9.76
+        },
+        "theory": {
+          "flops": 285868032,
+          "bytes": 2498692,
+          "arithmetic_intensity": 114.41
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "glm_5.2_decode_b8_max_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 64,
+        "d": 576,
+        "dv": 256,
+        "block_size": 64,
+        "b": 8,
+        "max_seq": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2537,
+          "std_ms": 0.001,
+          "min_ms": 0.2524,
+          "max_ms": 0.2554
+        },
+        "throughput": {
+          "gflops": 9015.98,
+          "bandwidth_gb_s": 78.81
+        },
+        "theory": {
+          "flops": 2286944256,
+          "bytes": 19989536,
+          "arithmetic_intensity": 114.41
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "glm_5.2_decode_b32_max_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 64,
+        "d": 576,
+        "dv": 256,
+        "block_size": 64,
+        "b": 32,
+        "max_seq": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2552,
+          "std_ms": 0.0016,
+          "min_ms": 0.2528,
+          "max_ms": 0.2576
+        },
+        "throughput": {
+          "gflops": 35845.97,
+          "bandwidth_gb_s": 313.32
+        },
+        "theory": {
+          "flops": 9147777024,
+          "bytes": 79958144,
+          "arithmetic_intensity": 114.41
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "glm_5.2_decode_b32_max_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 64,
+        "d": 576,
+        "dv": 256,
+        "block_size": 64,
+        "b": 32,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4322,
+          "std_ms": 0.0015,
+          "min_ms": 0.4305,
+          "max_ms": 0.4356
+        },
+        "throughput": {
+          "gflops": 42334.83,
+          "bandwidth_gb_s": 359.72
+        },
+        "theory": {
+          "flops": 18295554048,
+          "bytes": 155459712,
+          "arithmetic_intensity": 117.69
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "glm_5.2_decode_b64_max_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 64,
+        "d": 576,
+        "dv": 256,
+        "block_size": 64,
+        "b": 64,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4355,
+          "std_ms": 0.0011,
+          "min_ms": 0.4341,
+          "max_ms": 0.438
+        },
+        "throughput": {
+          "gflops": 84023.85,
+          "bandwidth_gb_s": 713.96
+        },
+        "theory": {
+          "flops": 36591108096,
+          "bytes": 310919424,
+          "arithmetic_intensity": 117.69
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "glm_5.2_decode_b64_max_seq8192",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 64,
+        "d": 576,
+        "dv": 256,
+        "block_size": 64,
+        "b": 64,
+        "max_seq": 8192
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.7895,
+          "std_ms": 0.0007,
+          "min_ms": 0.7885,
+          "max_ms": 0.7905
+        },
+        "throughput": {
+          "gflops": 92696.17,
+          "bandwidth_gb_s": 776.36
+        },
+        "theory": {
+          "flops": 73182216192,
+          "bytes": 612925696,
+          "arithmetic_intensity": 119.4
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "glm_5.2_decode_b128_max_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 64,
+        "d": 576,
+        "dv": 256,
+        "block_size": 64,
+        "b": 128,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.7941,
+          "std_ms": 0.0009,
+          "min_ms": 0.7924,
+          "max_ms": 0.795
+        },
+        "throughput": {
+          "gflops": 92159.38,
+          "bandwidth_gb_s": 783.09
+        },
+        "theory": {
+          "flops": 73182216192,
+          "bytes": 621838848,
+          "arithmetic_intensity": 117.69
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "kimi_k2.6_decode_b1_max_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 64,
+        "d": 576,
+        "dv": 128,
+        "block_size": 64,
+        "b": 1,
+        "max_seq": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2533,
+          "std_ms": 0.0034,
+          "min_ms": 0.2497,
+          "max_ms": 0.2619
+        },
+        "throughput": {
+          "gflops": 1128.71,
+          "bandwidth_gb_s": 9.87
+        },
+        "theory": {
+          "flops": 285868032,
+          "bytes": 2498692,
+          "arithmetic_intensity": 114.41
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "kimi_k2.6_decode_b8_max_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 64,
+        "d": 576,
+        "dv": 128,
+        "block_size": 64,
+        "b": 8,
+        "max_seq": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2521,
+          "std_ms": 0.0009,
+          "min_ms": 0.2505,
+          "max_ms": 0.2537
+        },
+        "throughput": {
+          "gflops": 9071.03,
+          "bandwidth_gb_s": 79.29
+        },
+        "theory": {
+          "flops": 2286944256,
+          "bytes": 19989536,
+          "arithmetic_intensity": 114.41
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "kimi_k2.6_decode_b32_max_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 64,
+        "d": 576,
+        "dv": 128,
+        "block_size": 64,
+        "b": 32,
+        "max_seq": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2538,
+          "std_ms": 0.0013,
+          "min_ms": 0.2519,
+          "max_ms": 0.2564
+        },
+        "throughput": {
+          "gflops": 36042.57,
+          "bandwidth_gb_s": 315.04
+        },
+        "theory": {
+          "flops": 9147777024,
+          "bytes": 79958144,
+          "arithmetic_intensity": 114.41
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "kimi_k2.6_decode_b32_max_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 64,
+        "d": 576,
+        "dv": 128,
+        "block_size": 64,
+        "b": 32,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4316,
+          "std_ms": 0.0033,
+          "min_ms": 0.4293,
+          "max_ms": 0.4396
+        },
+        "throughput": {
+          "gflops": 42387.24,
+          "bandwidth_gb_s": 360.17
+        },
+        "theory": {
+          "flops": 18295554048,
+          "bytes": 155459712,
+          "arithmetic_intensity": 117.69
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "kimi_k2.6_decode_b64_max_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 64,
+        "d": 576,
+        "dv": 128,
+        "block_size": 64,
+        "b": 64,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4341,
+          "std_ms": 0.0008,
+          "min_ms": 0.4327,
+          "max_ms": 0.4354
+        },
+        "throughput": {
+          "gflops": 84289.56,
+          "bandwidth_gb_s": 716.22
+        },
+        "theory": {
+          "flops": 36591108096,
+          "bytes": 310919424,
+          "arithmetic_intensity": 117.69
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "kimi_k2.6_decode_b64_max_seq8192",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 64,
+        "d": 576,
+        "dv": 128,
+        "block_size": 64,
+        "b": 64,
+        "max_seq": 8192
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.7901,
+          "std_ms": 0.0014,
+          "min_ms": 0.7884,
+          "max_ms": 0.7931
+        },
+        "throughput": {
+          "gflops": 92623.34,
+          "bandwidth_gb_s": 775.75
+        },
+        "theory": {
+          "flops": 73182216192,
+          "bytes": 612925696,
+          "arithmetic_intensity": 119.4
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "kimi_k2.6_decode_b128_max_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 64,
+        "h_kv": 64,
+        "d": 576,
+        "dv": 128,
+        "block_size": 64,
+        "b": 128,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.7942,
+          "std_ms": 0.0009,
+          "min_ms": 0.793,
+          "max_ms": 0.7955
+        },
+        "throughput": {
+          "gflops": 92143.42,
+          "bandwidth_gb_s": 782.95
+        },
+        "theory": {
+          "flops": 73182216192,
+          "bytes": 621838848,
+          "arithmetic_intensity": 117.69
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "kimi_k3_decode_b1_max_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 96,
+        "h_kv": 96,
+        "d": 576,
+        "dv": 128,
+        "block_size": 64,
+        "b": 1,
+        "max_seq": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2527,
+          "std_ms": 0.004,
+          "min_ms": 0.2489,
+          "max_ms": 0.2609
+        },
+        "throughput": {
+          "gflops": 1696.92,
+          "bandwidth_gb_s": 10.16
+        },
+        "theory": {
+          "flops": 428802048,
+          "bytes": 2568324,
+          "arithmetic_intensity": 166.96
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "kimi_k3_decode_b8_max_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 96,
+        "h_kv": 96,
+        "d": 576,
+        "dv": 128,
+        "block_size": 64,
+        "b": 8,
+        "max_seq": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2484,
+          "std_ms": 0.0011,
+          "min_ms": 0.2467,
+          "max_ms": 0.2503
+        },
+        "throughput": {
+          "gflops": 13808.09,
+          "bandwidth_gb_s": 82.7
+        },
+        "theory": {
+          "flops": 3430416384,
+          "bytes": 20546592,
+          "arithmetic_intensity": 166.96
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "kimi_k3_decode_b32_max_seq2048",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 96,
+        "h_kv": 96,
+        "d": 576,
+        "dv": 128,
+        "block_size": 64,
+        "b": 32,
+        "max_seq": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2507,
+          "std_ms": 0.0017,
+          "min_ms": 0.2487,
+          "max_ms": 0.2548
+        },
+        "throughput": {
+          "gflops": 54738.82,
+          "bandwidth_gb_s": 327.86
+        },
+        "theory": {
+          "flops": 13721665536,
+          "bytes": 82186368,
+          "arithmetic_intensity": 166.96
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "kimi_k3_decode_b32_max_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 96,
+        "h_kv": 96,
+        "d": 576,
+        "dv": 128,
+        "block_size": 64,
+        "b": 32,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4397,
+          "std_ms": 0.0005,
+          "min_ms": 0.439,
+          "max_ms": 0.4408
+        },
+        "throughput": {
+          "gflops": 62409.79,
+          "bandwidth_gb_s": 358.6
+        },
+        "theory": {
+          "flops": 27443331072,
+          "bytes": 157687936,
+          "arithmetic_intensity": 174.04
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "kimi_k3_decode_b64_max_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 96,
+        "h_kv": 96,
+        "d": 576,
+        "dv": 128,
+        "block_size": 64,
+        "b": 64,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.8243,
+          "std_ms": 0.0015,
+          "min_ms": 0.8222,
+          "max_ms": 0.8265
+        },
+        "throughput": {
+          "gflops": 66589.6,
+          "bandwidth_gb_s": 382.62
+        },
+        "theory": {
+          "flops": 54886662144,
+          "bytes": 315375872,
+          "arithmetic_intensity": 174.04
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "kimi_k3_decode_b64_max_seq8192",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 96,
+        "h_kv": 96,
+        "d": 576,
+        "dv": 128,
+        "block_size": 64,
+        "b": 64,
+        "max_seq": 8192
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.5781,
+          "std_ms": 0.0035,
+          "min_ms": 1.5752,
+          "max_ms": 1.586
+        },
+        "throughput": {
+          "gflops": 69562.3,
+          "bandwidth_gb_s": 391.23
+        },
+        "theory": {
+          "flops": 109773324288,
+          "bytes": 617382144,
+          "arithmetic_intensity": 177.8
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.flash_mla_with_kvcache",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "flash_mla_with_kvcache",
+      "definition": "flash_mla_with_kvcache",
+      "workload": "kimi_k3_decode_b128_max_seq4096",
+      "provider": "flagos",
+      "parameters": {
+        "s_q": 1,
+        "h_q": 96,
+        "h_kv": 96,
+        "d": 576,
+        "dv": 128,
+        "block_size": 64,
+        "b": 128,
+        "max_seq": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.5881,
+          "std_ms": 0.0047,
+          "min_ms": 1.5823,
+          "max_ms": 1.5942
+        },
+        "throughput": {
+          "gflops": 69124.13,
+          "bandwidth_gb_s": 397.18
+        },
+        "theory": {
+          "flops": 109773324288,
+          "bytes": 630751744,
+          "arithmetic_intensity": 174.04
         }
       },
       "impl_info": {

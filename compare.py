@@ -1,181 +1,176 @@
 #!/usr/bin/env python3
-"""结果对比工具
-
-比较FlagOS和vLLM两个Provider的测试结果。
+"""对比两个 provider 的 benchmark 结果，生成 speedup 报告。
 
 Usage:
-    # 方式1：指定算子名，自动查找文件
-    python compare.py --operator swiglu
-    # 查找 results/swiglu_flagos.json 和 results/swiglu_vllm.json
-    # 输出到 results/swiglu_comparison.json
-
-    # 方式2：手动指定文件
-    python compare.py --flagos results/swiglu_flagos.json --vllm results/swiglu_vllm.json
+    python compare.py --op mhc_pre
+    python compare.py --op flash_mla --baseline vllm --target flagos
+    python compare.py --all
 """
 import argparse
 import json
+import sys
 from pathlib import Path
-from typing import Dict, List, Any
+from typing import Dict, List, Tuple
+
+RESULTS_DIR = Path(__file__).parent / "results"
 
 
-def load_result(file_path: str) -> dict:
-    """加载结果JSON"""
-    with open(file_path, "r") as f:
-        return json.load(f)
+def load_results(op_name: str, provider: str) -> Dict[str, dict]:
+    """加载某算子某 provider 的结果，返回 {workload_name: result_dict}"""
+    filepath = RESULTS_DIR / f"{op_name}_{provider}.json"
+    if not filepath.exists():
+        return {}
+    with open(filepath) as f:
+        data = json.load(f)
+    results = {}
+    for r in data.get("results", []):
+        results[r["workload"]] = r
+    return results
 
 
-def build_index(results: List[dict]) -> Dict[tuple, dict]:
-    """构建(operator, workload) -> result的索引"""
-    index = {}
-    for r in results:
-        key = (r["operator"], r["workload"])
-        index[key] = r
-    return index
+def compare_operator(op_name: str, baseline: str = "vllm", target: str = "flagos") -> List[dict]:
+    """对比一个算子的两个 provider 结果"""
+    baseline_results = load_results(op_name, baseline)
+    target_results = load_results(op_name, target)
+
+    if not baseline_results:
+        print(f"  [SKIP] No {baseline} results for {op_name}", file=sys.stderr)
+        return []
+    if not target_results:
+        print(f"  [SKIP] No {target} results for {op_name}", file=sys.stderr)
+        return []
+
+    comparisons = []
+    for wl_name in target_results:
+        if wl_name not in baseline_results:
+            continue
+        t_perf = target_results[wl_name]["performance"]["device_time"]
+        b_perf = baseline_results[wl_name]["performance"]["device_time"]
+
+        t_ms = t_perf["mean_ms"]
+        b_ms = b_perf["mean_ms"]
+        speedup = b_ms / t_ms if t_ms > 0 else float("inf")
+
+        comparisons.append({
+            "operator": op_name,
+            "workload": wl_name,
+            f"{target}_ms": t_ms,
+            f"{baseline}_ms": b_ms,
+            "speedup": round(speedup, 3),
+            "status": "faster" if speedup > 1.05 else ("slower" if speedup < 0.95 else "par"),
+        })
+
+    return comparisons
 
 
-def compare_results(flagos_file: str, vllm_file: str, output: str = None):
-    """对比两个结果文件"""
-    flagos_data = load_result(flagos_file)
-    vllm_data = load_result(vllm_file)
+def print_comparison_table(comparisons: List[dict], baseline: str, target: str):
+    """打印对比表格"""
+    if not comparisons:
+        print("No comparisons available.")
+        return
 
-    flagos_index = build_index(flagos_data["results"])
-    vllm_index = build_index(vllm_data["results"])
-
-    all_keys = set(flagos_index.keys()) | set(vllm_index.keys())
+    # 按算子分组
+    from collections import defaultdict
+    by_op = defaultdict(list)
+    for c in comparisons:
+        by_op[c["operator"]].append(c)
 
     print(f"\n{'='*80}")
-    print(f"  Comparison: FlagOS vs vLLM")
-    print(f"  FlagOS: {flagos_file}")
-    print(f"  vLLM:   {vllm_file}")
+    print(f"  Performance Comparison: {target} vs {baseline}")
+    print(f"  Speedup > 1.0 means {target} is faster")
+    print(f"{'='*80}")
+
+    total_faster = sum(1 for c in comparisons if c["status"] == "faster")
+    total_slower = sum(1 for c in comparisons if c["status"] == "slower")
+    total_par = sum(1 for c in comparisons if c["status"] == "par")
+
+    for op_name, items in sorted(by_op.items()):
+        print(f"\n  [{op_name}]")
+        print(f"  {'Workload':<45} {target:>10} {baseline:>10} {'Speedup':>8}")
+        print(f"  {'-'*75}")
+        for c in items:
+            marker = "✓" if c["status"] == "faster" else ("✗" if c["status"] == "slower" else "≈")
+            print(
+                f"  {c['workload']:<45} "
+                f"{c[f'{target}_ms']:>9.4f}ms "
+                f"{c[f'{baseline}_ms']:>9.4f}ms "
+                f"{c['speedup']:>7.3f}x {marker}"
+            )
+
+        # 算子级汇总
+        avg_speedup = sum(c["speedup"] for c in items) / len(items)
+        geo_speedup = pow(
+            eval("*".join(str(c["speedup"]) for c in items)),
+            1.0 / len(items)
+        )
+        print(f"  {'':>45} {'Avg':>10} {'Geo-Mean':>10} {avg_speedup:>7.3f}x  {geo_speedup:.3f}x")
+
+    print(f"\n  Summary: {total_faster} faster, {total_slower} slower, {total_par} on par")
     print(f"{'='*80}\n")
 
-    comparison_results = []
 
-    for operator, workload in sorted(all_keys):
-        flagos_result = flagos_index.get((operator, workload))
-        vllm_result = vllm_index.get((operator, workload))
+def save_comparison(comparisons: List[dict], baseline: str, target: str, output_path: Path = None):
+    """保存对比结果为 JSON"""
+    if output_path is None:
+        output_path = RESULTS_DIR / f"compare_{target}_vs_{baseline}.json"
 
-        if flagos_result and vllm_result:
-            flagos_time = flagos_result["performance"]["device_time"]["mean_ms"]
-            vllm_time = vllm_result["performance"]["device_time"]["mean_ms"]
-            speedup = vllm_time / flagos_time if flagos_time > 0 else 0
-
-            flagos_gflops = flagos_result["performance"]["throughput"]["gflops"]
-            vllm_gflops = vllm_result["performance"]["throughput"]["gflops"]
-
-            comparison_results.append({
-                "operator": operator,
-                "workload": workload,
-                "flagos": {
-                    "time_ms": round(flagos_time, 4),
-                    "gflops": round(flagos_gflops, 2),
-                    "impl": flagos_result["impl_info"].get("source", "N/A"),
-                },
-                "vllm": {
-                    "time_ms": round(vllm_time, 4),
-                    "gflops": round(vllm_gflops, 2),
-                    "impl": vllm_result["impl_info"].get("source", "N/A"),
-                },
-                "speedup": round(speedup, 2),
-                "faster": "FlagOS" if speedup > 1 else "vLLM" if speedup < 1 else "Equal",
-            })
-
-            status = "🟢" if speedup > 1 else "🔴" if speedup < 0.9 else "🟡"
-            print(f"{status} {operator:<25} {workload:<30}")
-            print(f"    FlagOS: {flagos_time:>8.4f} ms  ({flagos_gflops:>8.2f} GFLOPS)")
-            print(f"    vLLM:   {vllm_time:>8.4f} ms  ({vllm_gflops:>8.2f} GFLOPS)")
-            print(f"    Speedup: {speedup:.2f}x ({comparison_results[-1]['faster']} faster)\n")
-
-        elif flagos_result:
-            print(f"⚠️  {operator:<25} {workload:<30}")
-            print(f"    FlagOS: {flagos_result['performance']['device_time']['mean_ms']:.4f} ms")
-            print(f"    vLLM:   [NOT TESTED]\n")
-
-        elif vllm_result:
-            print(f"⚠️  {operator:<25} {workload:<30}")
-            print(f"    FlagOS: [NOT TESTED]")
-            print(f"    vLLM:   {vllm_result['performance']['device_time']['mean_ms']:.4f} ms\n")
-
-    valid_comparisons = [c for c in comparison_results if c["speedup"] is not None]
-    if valid_comparisons:
-        avg_speedup = sum(c["speedup"] for c in valid_comparisons) / len(valid_comparisons)
-        faster_count = sum(1 for c in valid_comparisons if c["faster"] == "FlagOS")
-        print(f"{'='*80}")
-        print(f"  Summary:")
-        print(f"    Total comparisons: {len(valid_comparisons)}")
-        print(f"    FlagOS faster: {faster_count} / {len(valid_comparisons)}")
-        print(f"    Average speedup: {avg_speedup:.2f}x")
-        print(f"{'='*80}\n")
-
-    if output:
-        output_data = {
-            "flagos_file": str(flagos_file),
-            "vllm_file": str(vllm_file),
-            "comparison": comparison_results,
-            "summary": {
-                "total": len(valid_comparisons),
-                "flagos_faster_count": faster_count if valid_comparisons else 0,
-                "average_speedup": round(avg_speedup, 2) if valid_comparisons else 0,
-            },
-        }
-        with open(output, "w") as f:
-            json.dump(output_data, f, indent=2, ensure_ascii=False)
-        print(f"  Comparison saved to: {output}")
+    report = {
+        "baseline": baseline,
+        "target": target,
+        "num_workloads": len(comparisons),
+        "summary": {
+            "faster": sum(1 for c in comparisons if c["status"] == "faster"),
+            "slower": sum(1 for c in comparisons if c["status"] == "slower"),
+            "par": sum(1 for c in comparisons if c["status"] == "par"),
+        },
+        "comparisons": comparisons,
+    }
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(output_path, "w") as f:
+        json.dump(report, f, indent=2, ensure_ascii=False)
+    print(f"  Comparison saved to: {output_path}", file=sys.stderr)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="对比FlagOS和vLLM性能结果")
-    parser.add_argument(
-        "--operator",
-        type=str,
-        help="算子名（自动查找 opname_flagos.json 和 opname_vllm.json）",
-    )
-    parser.add_argument(
-        "--flagos",
-        type=str,
-        help="FlagOS结果JSON文件（手动指定）",
-    )
-    parser.add_argument(
-        "--vllm",
-        type=str,
-        help="vLLM结果JSON文件（手动指定）",
-    )
-    parser.add_argument(
-        "--results-dir",
-        type=str,
-        default="results",
-        help="结果目录（默认: results/）",
-    )
-
+    parser = argparse.ArgumentParser(description="Compare benchmark results between providers")
+    parser.add_argument("--op", type=str, help="Operator name to compare")
+    parser.add_argument("--all", action="store_true", help="Compare all available operators")
+    parser.add_argument("--baseline", type=str, default="vllm", help="Baseline provider (default: vllm)")
+    parser.add_argument("--target", type=str, default="flagos", help="Target provider (default: flagos)")
+    parser.add_argument("--save", action="store_true", help="Save comparison JSON")
     args = parser.parse_args()
 
-    # 确定文件路径
-    if args.operator:
-        results_dir = Path(args.results_dir)
-        flagos_file = results_dir / f"{args.operator}_flagos.json"
-        vllm_file = results_dir / f"{args.operator}_vllm.json"
-        output_file = results_dir / f"{args.operator}_comparison.json"
-    elif args.flagos and args.vllm:
-        flagos_file = Path(args.flagos)
-        vllm_file = Path(args.vllm)
-        # 从文件名推断算子名
-        op_name = flagos_file.stem.replace("_flagos", "")
-        output_file = flagos_file.parent / f"{op_name}_comparison.json"
+    if not args.op and not args.all:
+        parser.error("Must specify --op or --all")
+
+    baseline = args.baseline
+    target = args.target
+
+    if args.all:
+        # 找所有同时有 baseline 和 target 结果的算子
+        ops = set()
+        for f in RESULTS_DIR.glob(f"*_{target}.json"):
+            op_name = f.stem.replace(f"_{target}", "")
+            if (RESULTS_DIR / f"{op_name}_{baseline}.json").exists():
+                ops.add(op_name)
+        ops = sorted(ops)
     else:
-        parser.error("Must specify --operator or both --flagos and --vllm")
+        ops = [args.op]
 
-    # 检查文件存在
-    if not flagos_file.exists():
-        print(f"Error: FlagOS result file not found: {flagos_file}")
-        print(f"  Run first: python run.py --provider flagos --case cases/.../xxx.yaml")
-        return
+    all_comparisons = []
+    for op_name in ops:
+        comparisons = compare_operator(op_name, baseline, target)
+        all_comparisons.extend(comparisons)
 
-    if not vllm_file.exists():
-        print(f"Error: vLLM result file not found: {vllm_file}")
-        print(f"  Run first: python run.py --provider vllm --case cases/.../xxx.yaml")
-        return
+    print_comparison_table(all_comparisons, baseline, target)
 
-    compare_results(str(flagos_file), str(vllm_file), str(output_file))
+    if args.save:
+        if args.op and not args.all:
+            # 单算子对比，输出 {op}_compare.json
+            output_path = RESULTS_DIR / f"{args.op}_compare.json"
+        else:
+            output_path = None  # 使用默认 compare_{target}_vs_{baseline}.json
+        save_comparison(all_comparisons, baseline, target, output_path=output_path)
 
 
 if __name__ == "__main__":

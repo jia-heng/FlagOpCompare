@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "timestamp": "2026-08-24T03:39:39.818524",
+    "timestamp": "2026-08-26T02:54:00.856920",
     "provider": "vllm",
     "num_operators": 1,
-    "num_workloads": 4
+    "num_workloads": 50
   },
   "environment": {
     "python_version": "3.12.13",
@@ -17,29 +17,24 @@
     {
       "operator": "mhc_pre",
       "definition": "mhc_pre",
-      "workload": "deepseek_decode_batch1",
+      "workload": "deepseek_v3.2_decode_num_tokens1",
       "provider": "vllm",
       "parameters": {
-        "hc": 4,
-        "rms_eps": 1e-05,
-        "hc_pre_eps": 0.001,
-        "hc_sinkhorn_eps": 0.001,
-        "hc_post_mult_value": 1.0,
-        "sinkhorn_repeat": 5,
-        "N": 1,
         "H": 7168,
-        "dtype": "bfloat16"
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 1
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0569,
-          "std_ms": 0.0036,
-          "min_ms": 0.054,
-          "max_ms": 0.0806
+          "mean_ms": 0.0687,
+          "std_ms": 0.01,
+          "min_ms": 0.06,
+          "max_ms": 0.0916
         },
         "throughput": {
-          "gflops": 25.07,
-          "bandwidth_gb_s": 49.64
+          "gflops": 20.77,
+          "bandwidth_gb_s": 41.11
         },
         "theory": {
           "flops": 1426752,
@@ -49,35 +44,63 @@
       },
       "impl_info": {
         "source": "vllm.model_executor.layers.mhc.mhc_pre",
-        "type": "triton"
+        "type": "tilelang"
       }
     },
     {
       "operator": "mhc_pre",
       "definition": "mhc_pre",
-      "workload": "deepseek_decode_batch32",
+      "workload": "deepseek_v3.2_decode_num_tokens8",
       "provider": "vllm",
       "parameters": {
-        "hc": 4,
-        "rms_eps": 1e-05,
-        "hc_pre_eps": 0.001,
-        "hc_sinkhorn_eps": 0.001,
-        "hc_post_mult_value": 1.0,
-        "sinkhorn_repeat": 5,
-        "N": 32,
         "H": 7168,
-        "dtype": "bfloat16"
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 8
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0553,
-          "std_ms": 0.0016,
-          "min_ms": 0.053,
-          "max_ms": 0.0634
+          "mean_ms": 0.0603,
+          "std_ms": 0.0014,
+          "min_ms": 0.0585,
+          "max_ms": 0.0633
         },
         "throughput": {
-          "gflops": 825.39,
-          "bandwidth_gb_s": 91.28
+          "gflops": 189.33,
+          "bandwidth_gb_s": 55.18
+        },
+        "theory": {
+          "flops": 11414016,
+          "bytes": 3326784,
+          "arithmetic_intensity": 3.43
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_v3.2_decode_num_tokens32",
+      "provider": "vllm",
+      "parameters": {
+        "H": 7168,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0592,
+          "std_ms": 0.0014,
+          "min_ms": 0.0576,
+          "max_ms": 0.0626
+        },
+        "throughput": {
+          "gflops": 771.01,
+          "bandwidth_gb_s": 85.26
         },
         "theory": {
           "flops": 45656064,
@@ -87,35 +110,63 @@
       },
       "impl_info": {
         "source": "vllm.model_executor.layers.mhc.mhc_pre",
-        "type": "triton"
+        "type": "tilelang"
       }
     },
     {
       "operator": "mhc_pre",
       "definition": "mhc_pre",
-      "workload": "deepseek_decode_batch128",
+      "workload": "deepseek_v3.2_decode_num_tokens64",
       "provider": "vllm",
       "parameters": {
-        "hc": 4,
-        "rms_eps": 1e-05,
-        "hc_pre_eps": 0.001,
-        "hc_sinkhorn_eps": 0.001,
-        "hc_post_mult_value": 1.0,
-        "sinkhorn_repeat": 5,
-        "N": 128,
         "H": 7168,
-        "dtype": "bfloat16"
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 64
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0569,
-          "std_ms": 0.0047,
-          "min_ms": 0.0537,
-          "max_ms": 0.0933
+          "mean_ms": 0.0588,
+          "std_ms": 0.0014,
+          "min_ms": 0.057,
+          "max_ms": 0.0618
         },
         "throughput": {
-          "gflops": 3209.16,
-          "bandwidth_gb_s": 209.78
+          "gflops": 1553.27,
+          "bandwidth_gb_s": 124.95
+        },
+        "theory": {
+          "flops": 91312128,
+          "bytes": 7345344,
+          "arithmetic_intensity": 12.43
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_v3.2_mixed_num_tokens128",
+      "provider": "vllm",
+      "parameters": {
+        "H": 7168,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0668,
+          "std_ms": 0.008,
+          "min_ms": 0.0597,
+          "max_ms": 0.0834
+        },
+        "throughput": {
+          "gflops": 2732.59,
+          "bandwidth_gb_s": 178.63
         },
         "theory": {
           "flops": 182624256,
@@ -125,35 +176,96 @@
       },
       "impl_info": {
         "source": "vllm.model_executor.layers.mhc.mhc_pre",
-        "type": "triton"
+        "type": "tilelang"
       }
     },
     {
       "operator": "mhc_pre",
       "definition": "mhc_pre",
-      "workload": "deepseek_prefill_seq1024",
+      "workload": "deepseek_v3.2_mixed_num_tokens256",
       "provider": "vllm",
       "parameters": {
-        "hc": 4,
-        "rms_eps": 1e-05,
-        "hc_pre_eps": 0.001,
-        "hc_sinkhorn_eps": 0.001,
-        "hc_post_mult_value": 1.0,
-        "sinkhorn_repeat": 5,
-        "N": 1024,
         "H": 7168,
-        "dtype": "bfloat16"
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 256
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.098,
-          "std_ms": 0.0009,
-          "min_ms": 0.0965,
-          "max_ms": 0.1041
+          "mean_ms": 0.0659,
+          "std_ms": 0.0073,
+          "min_ms": 0.0589,
+          "max_ms": 0.0829
         },
         "throughput": {
-          "gflops": 14905.96,
-          "bandwidth_gb_s": 777.8
+          "gflops": 5544.01,
+          "bandwidth_gb_s": 320.62
+        },
+        "theory": {
+          "flops": 365248512,
+          "bytes": 21123264,
+          "arithmetic_intensity": 17.29
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_v3.2_prefill_num_tokens512",
+      "provider": "vllm",
+      "parameters": {
+        "H": 7168,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0663,
+          "std_ms": 0.0048,
+          "min_ms": 0.0626,
+          "max_ms": 0.0786
+        },
+        "throughput": {
+          "gflops": 11015.79,
+          "bandwidth_gb_s": 595.56
+        },
+        "theory": {
+          "flops": 730497024,
+          "bytes": 39493824,
+          "arithmetic_intensity": 18.5
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_v3.2_prefill_num_tokens1024",
+      "provider": "vllm",
+      "parameters": {
+        "H": 7168,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.102,
+          "std_ms": 0.0036,
+          "min_ms": 0.0991,
+          "max_ms": 0.1109
+        },
+        "throughput": {
+          "gflops": 14328.87,
+          "bandwidth_gb_s": 747.68
         },
         "theory": {
           "flops": 1460994048,
@@ -163,7 +275,1393 @@
       },
       "impl_info": {
         "source": "vllm.model_executor.layers.mhc.mhc_pre",
-        "type": "triton"
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_v3.2_prefill_num_tokens2048",
+      "provider": "vllm",
+      "parameters": {
+        "H": 7168,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1643,
+          "std_ms": 0.0028,
+          "min_ms": 0.1615,
+          "max_ms": 0.171
+        },
+        "throughput": {
+          "gflops": 17783.69,
+          "bandwidth_gb_s": 911.2
+        },
+        "theory": {
+          "flops": 2921988096,
+          "bytes": 149717184,
+          "arithmetic_intensity": 19.52
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_v3.2_prefill_num_tokens4096",
+      "provider": "vllm",
+      "parameters": {
+        "H": 7168,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2916,
+          "std_ms": 0.0048,
+          "min_ms": 0.2878,
+          "max_ms": 0.3039
+        },
+        "throughput": {
+          "gflops": 20044.37,
+          "bandwidth_gb_s": 1017.59
+        },
+        "theory": {
+          "flops": 5843976192,
+          "bytes": 296681664,
+          "arithmetic_intensity": 19.7
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_v4_flash_decode_num_tokens1",
+      "provider": "vllm",
+      "parameters": {
+        "H": 4096,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0662,
+          "std_ms": 0.0067,
+          "min_ms": 0.0608,
+          "max_ms": 0.083
+        },
+        "throughput": {
+          "gflops": 12.31,
+          "bandwidth_gb_s": 24.37
+        },
+        "theory": {
+          "flops": 815424,
+          "bytes": 1614096,
+          "arithmetic_intensity": 0.51
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_v4_flash_decode_num_tokens8",
+      "provider": "vllm",
+      "parameters": {
+        "H": 4096,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0627,
+          "std_ms": 0.0044,
+          "min_ms": 0.0591,
+          "max_ms": 0.0745
+        },
+        "throughput": {
+          "gflops": 104.03,
+          "bandwidth_gb_s": 30.32
+        },
+        "theory": {
+          "flops": 6523392,
+          "bytes": 1901376,
+          "arithmetic_intensity": 3.43
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_v4_flash_decode_num_tokens32",
+      "provider": "vllm",
+      "parameters": {
+        "H": 4096,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0602,
+          "std_ms": 0.0011,
+          "min_ms": 0.0583,
+          "max_ms": 0.0619
+        },
+        "throughput": {
+          "gflops": 433.44,
+          "bandwidth_gb_s": 47.94
+        },
+        "theory": {
+          "flops": 26093568,
+          "bytes": 2886336,
+          "arithmetic_intensity": 9.04
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_v4_flash_decode_num_tokens64",
+      "provider": "vllm",
+      "parameters": {
+        "H": 4096,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0594,
+          "std_ms": 0.0012,
+          "min_ms": 0.0584,
+          "max_ms": 0.0616
+        },
+        "throughput": {
+          "gflops": 878.88,
+          "bandwidth_gb_s": 70.73
+        },
+        "theory": {
+          "flops": 52187136,
+          "bytes": 4199616,
+          "arithmetic_intensity": 12.43
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_v4_flash_mixed_num_tokens128",
+      "provider": "vllm",
+      "parameters": {
+        "H": 4096,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0679,
+          "std_ms": 0.0083,
+          "min_ms": 0.0597,
+          "max_ms": 0.0853
+        },
+        "throughput": {
+          "gflops": 1536.58,
+          "bandwidth_gb_s": 100.49
+        },
+        "theory": {
+          "flops": 104374272,
+          "bytes": 6826176,
+          "arithmetic_intensity": 15.29
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_v4_flash_mixed_num_tokens256",
+      "provider": "vllm",
+      "parameters": {
+        "H": 4096,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.069,
+          "std_ms": 0.0078,
+          "min_ms": 0.0611,
+          "max_ms": 0.0835
+        },
+        "throughput": {
+          "gflops": 3027.1,
+          "bandwidth_gb_s": 175.16
+        },
+        "theory": {
+          "flops": 208748544,
+          "bytes": 12079296,
+          "arithmetic_intensity": 17.28
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_v4_flash_prefill_num_tokens512",
+      "provider": "vllm",
+      "parameters": {
+        "H": 4096,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0682,
+          "std_ms": 0.0082,
+          "min_ms": 0.0624,
+          "max_ms": 0.0871
+        },
+        "throughput": {
+          "gflops": 6122.95,
+          "bandwidth_gb_s": 331.24
+        },
+        "theory": {
+          "flops": 417497088,
+          "bytes": 22585536,
+          "arithmetic_intensity": 18.49
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_v4_flash_prefill_num_tokens1024",
+      "provider": "vllm",
+      "parameters": {
+        "H": 4096,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0725,
+          "std_ms": 0.0043,
+          "min_ms": 0.0699,
+          "max_ms": 0.0841
+        },
+        "throughput": {
+          "gflops": 11518.3,
+          "bandwidth_gb_s": 601.41
+        },
+        "theory": {
+          "flops": 834994176,
+          "bytes": 43598016,
+          "arithmetic_intensity": 19.15
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_v4_flash_prefill_num_tokens2048",
+      "provider": "vllm",
+      "parameters": {
+        "H": 4096,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1092,
+          "std_ms": 0.0029,
+          "min_ms": 0.1071,
+          "max_ms": 0.1165
+        },
+        "throughput": {
+          "gflops": 15288.01,
+          "bandwidth_gb_s": 783.84
+        },
+        "theory": {
+          "flops": 1669988352,
+          "bytes": 85622976,
+          "arithmetic_intensity": 19.5
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "deepseek_v4_flash_prefill_num_tokens4096",
+      "provider": "vllm",
+      "parameters": {
+        "H": 4096,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1847,
+          "std_ms": 0.0037,
+          "min_ms": 0.1813,
+          "max_ms": 0.1921
+        },
+        "throughput": {
+          "gflops": 18087.25,
+          "bandwidth_gb_s": 918.84
+        },
+        "theory": {
+          "flops": 3339976704,
+          "bytes": 169672896,
+          "arithmetic_intensity": 19.68
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "glm_4.7_flash_decode_num_tokens1",
+      "provider": "vllm",
+      "parameters": {
+        "H": 2048,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0667,
+          "std_ms": 0.0084,
+          "min_ms": 0.0598,
+          "max_ms": 0.0878
+        },
+        "throughput": {
+          "gflops": 6.12,
+          "bandwidth_gb_s": 12.1
+        },
+        "theory": {
+          "flops": 407872,
+          "bytes": 807184,
+          "arithmetic_intensity": 0.51
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "glm_4.7_flash_decode_num_tokens8",
+      "provider": "vllm",
+      "parameters": {
+        "H": 2048,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0604,
+          "std_ms": 0.0016,
+          "min_ms": 0.0589,
+          "max_ms": 0.0635
+        },
+        "throughput": {
+          "gflops": 54.01,
+          "bandwidth_gb_s": 15.74
+        },
+        "theory": {
+          "flops": 3262976,
+          "bytes": 951104,
+          "arithmetic_intensity": 3.43
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "glm_4.7_flash_decode_num_tokens32",
+      "provider": "vllm",
+      "parameters": {
+        "H": 2048,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0611,
+          "std_ms": 0.0025,
+          "min_ms": 0.0583,
+          "max_ms": 0.0668
+        },
+        "throughput": {
+          "gflops": 213.62,
+          "bandwidth_gb_s": 23.64
+        },
+        "theory": {
+          "flops": 13051904,
+          "bytes": 1444544,
+          "arithmetic_intensity": 9.04
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "glm_4.7_flash_decode_num_tokens64",
+      "provider": "vllm",
+      "parameters": {
+        "H": 2048,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0608,
+          "std_ms": 0.0031,
+          "min_ms": 0.0579,
+          "max_ms": 0.0663
+        },
+        "throughput": {
+          "gflops": 429.63,
+          "bandwidth_gb_s": 34.6
+        },
+        "theory": {
+          "flops": 26103808,
+          "bytes": 2102464,
+          "arithmetic_intensity": 12.42
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "glm_4.7_flash_mixed_num_tokens128",
+      "provider": "vllm",
+      "parameters": {
+        "H": 2048,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0601,
+          "std_ms": 0.0017,
+          "min_ms": 0.0584,
+          "max_ms": 0.0641
+        },
+        "throughput": {
+          "gflops": 868.04,
+          "bandwidth_gb_s": 56.84
+        },
+        "theory": {
+          "flops": 52207616,
+          "bytes": 3418304,
+          "arithmetic_intensity": 15.27
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "glm_4.7_flash_mixed_num_tokens256",
+      "provider": "vllm",
+      "parameters": {
+        "H": 2048,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.066,
+          "std_ms": 0.0068,
+          "min_ms": 0.061,
+          "max_ms": 0.0833
+        },
+        "throughput": {
+          "gflops": 1582.2,
+          "bandwidth_gb_s": 91.68
+        },
+        "theory": {
+          "flops": 104415232,
+          "bytes": 6049984,
+          "arithmetic_intensity": 17.26
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "glm_4.7_flash_prefill_num_tokens512",
+      "provider": "vllm",
+      "parameters": {
+        "H": 2048,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0668,
+          "std_ms": 0.0067,
+          "min_ms": 0.0625,
+          "max_ms": 0.0836
+        },
+        "throughput": {
+          "gflops": 3126.5,
+          "bandwidth_gb_s": 169.38
+        },
+        "theory": {
+          "flops": 208830464,
+          "bytes": 11313344,
+          "arithmetic_intensity": 18.46
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "glm_4.7_flash_prefill_num_tokens1024",
+      "provider": "vllm",
+      "parameters": {
+        "H": 2048,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0714,
+          "std_ms": 0.0082,
+          "min_ms": 0.0616,
+          "max_ms": 0.0819
+        },
+        "throughput": {
+          "gflops": 5848.41,
+          "bandwidth_gb_s": 305.82
+        },
+        "theory": {
+          "flops": 417660928,
+          "bytes": 21840064,
+          "arithmetic_intensity": 19.12
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "glm_4.7_flash_prefill_num_tokens2048",
+      "provider": "vllm",
+      "parameters": {
+        "H": 2048,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0745,
+          "std_ms": 0.0055,
+          "min_ms": 0.0704,
+          "max_ms": 0.0859
+        },
+        "throughput": {
+          "gflops": 11218.28,
+          "bandwidth_gb_s": 576.05
+        },
+        "theory": {
+          "flops": 835321856,
+          "bytes": 42893504,
+          "arithmetic_intensity": 19.47
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "glm_4.7_flash_prefill_num_tokens4096",
+      "provider": "vllm",
+      "parameters": {
+        "H": 2048,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1092,
+          "std_ms": 0.003,
+          "min_ms": 0.1071,
+          "max_ms": 0.1161
+        },
+        "throughput": {
+          "gflops": 15305.66,
+          "bandwidth_gb_s": 778.73
+        },
+        "theory": {
+          "flops": 1670643712,
+          "bytes": 85000384,
+          "arithmetic_intensity": 19.65
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "glm_5.2_decode_num_tokens1",
+      "provider": "vllm",
+      "parameters": {
+        "H": 6144,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0663,
+          "std_ms": 0.0057,
+          "min_ms": 0.0619,
+          "max_ms": 0.0805
+        },
+        "throughput": {
+          "gflops": 18.45,
+          "bandwidth_gb_s": 36.52
+        },
+        "theory": {
+          "flops": 1222976,
+          "bytes": 2421008,
+          "arithmetic_intensity": 0.51
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "glm_5.2_decode_num_tokens8",
+      "provider": "vllm",
+      "parameters": {
+        "H": 6144,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0601,
+          "std_ms": 0.0016,
+          "min_ms": 0.0581,
+          "max_ms": 0.0628
+        },
+        "throughput": {
+          "gflops": 162.72,
+          "bandwidth_gb_s": 47.43
+        },
+        "theory": {
+          "flops": 9783808,
+          "bytes": 2851648,
+          "arithmetic_intensity": 3.43
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "glm_5.2_decode_num_tokens32",
+      "provider": "vllm",
+      "parameters": {
+        "H": 6144,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0608,
+          "std_ms": 0.0027,
+          "min_ms": 0.059,
+          "max_ms": 0.0678
+        },
+        "throughput": {
+          "gflops": 643.2,
+          "bandwidth_gb_s": 71.13
+        },
+        "theory": {
+          "flops": 39135232,
+          "bytes": 4328128,
+          "arithmetic_intensity": 9.04
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "glm_5.2_decode_num_tokens64",
+      "provider": "vllm",
+      "parameters": {
+        "H": 6144,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0611,
+          "std_ms": 0.0008,
+          "min_ms": 0.0598,
+          "max_ms": 0.0624
+        },
+        "throughput": {
+          "gflops": 1280.94,
+          "bandwidth_gb_s": 103.05
+        },
+        "theory": {
+          "flops": 78270464,
+          "bytes": 6296768,
+          "arithmetic_intensity": 12.43
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "glm_5.2_mixed_num_tokens128",
+      "provider": "vllm",
+      "parameters": {
+        "H": 6144,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0698,
+          "std_ms": 0.0072,
+          "min_ms": 0.0626,
+          "max_ms": 0.0866
+        },
+        "throughput": {
+          "gflops": 2242.04,
+          "bandwidth_gb_s": 146.58
+        },
+        "theory": {
+          "flops": 156540928,
+          "bytes": 10234048,
+          "arithmetic_intensity": 15.3
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "glm_5.2_mixed_num_tokens256",
+      "provider": "vllm",
+      "parameters": {
+        "H": 6144,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0687,
+          "std_ms": 0.0075,
+          "min_ms": 0.0617,
+          "max_ms": 0.0864
+        },
+        "throughput": {
+          "gflops": 4557.39,
+          "bandwidth_gb_s": 263.6
+        },
+        "theory": {
+          "flops": 313081856,
+          "bytes": 18108608,
+          "arithmetic_intensity": 17.29
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "glm_5.2_prefill_num_tokens512",
+      "provider": "vllm",
+      "parameters": {
+        "H": 6144,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0676,
+          "std_ms": 0.0063,
+          "min_ms": 0.0628,
+          "max_ms": 0.0829
+        },
+        "throughput": {
+          "gflops": 9264.53,
+          "bandwidth_gb_s": 500.95
+        },
+        "theory": {
+          "flops": 626163712,
+          "bytes": 33857728,
+          "arithmetic_intensity": 18.49
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "glm_5.2_prefill_num_tokens1024",
+      "provider": "vllm",
+      "parameters": {
+        "H": 6144,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0915,
+          "std_ms": 0.0025,
+          "min_ms": 0.0894,
+          "max_ms": 0.0975
+        },
+        "throughput": {
+          "gflops": 13682.69,
+          "bandwidth_gb_s": 714.07
+        },
+        "theory": {
+          "flops": 1252327424,
+          "bytes": 65355968,
+          "arithmetic_intensity": 19.16
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "glm_5.2_prefill_num_tokens2048",
+      "provider": "vllm",
+      "parameters": {
+        "H": 6144,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1464,
+          "std_ms": 0.0056,
+          "min_ms": 0.1421,
+          "max_ms": 0.1578
+        },
+        "throughput": {
+          "gflops": 17108.3,
+          "bandwidth_gb_s": 876.72
+        },
+        "theory": {
+          "flops": 2504654848,
+          "bytes": 128352448,
+          "arithmetic_intensity": 19.51
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "glm_5.2_prefill_num_tokens4096",
+      "provider": "vllm",
+      "parameters": {
+        "H": 6144,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2523,
+          "std_ms": 0.0052,
+          "min_ms": 0.2483,
+          "max_ms": 0.2637
+        },
+        "throughput": {
+          "gflops": 19858.29,
+          "bandwidth_gb_s": 1008.3
+        },
+        "theory": {
+          "flops": 5009309696,
+          "bytes": 254345408,
+          "arithmetic_intensity": 19.69
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_tokens1",
+      "provider": "vllm",
+      "parameters": {
+        "H": 8192,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0671,
+          "std_ms": 0.0094,
+          "min_ms": 0.0608,
+          "max_ms": 0.0913
+        },
+        "throughput": {
+          "gflops": 24.28,
+          "bandwidth_gb_s": 48.07
+        },
+        "theory": {
+          "flops": 1630528,
+          "bytes": 3227920,
+          "arithmetic_intensity": 0.51
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_tokens8",
+      "provider": "vllm",
+      "parameters": {
+        "H": 8192,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0608,
+          "std_ms": 0.0012,
+          "min_ms": 0.0589,
+          "max_ms": 0.0631
+        },
+        "throughput": {
+          "gflops": 214.42,
+          "bandwidth_gb_s": 62.5
+        },
+        "theory": {
+          "flops": 13044224,
+          "bytes": 3801920,
+          "arithmetic_intensity": 3.43
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_tokens32",
+      "provider": "vllm",
+      "parameters": {
+        "H": 8192,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0585,
+          "std_ms": 0.0015,
+          "min_ms": 0.0572,
+          "max_ms": 0.062
+        },
+        "throughput": {
+          "gflops": 891.49,
+          "bandwidth_gb_s": 98.58
+        },
+        "theory": {
+          "flops": 52176896,
+          "bytes": 5769920,
+          "arithmetic_intensity": 9.04
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_tokens64",
+      "provider": "vllm",
+      "parameters": {
+        "H": 8192,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0596,
+          "std_ms": 0.0015,
+          "min_ms": 0.0576,
+          "max_ms": 0.062
+        },
+        "throughput": {
+          "gflops": 1749.87,
+          "bandwidth_gb_s": 140.75
+        },
+        "theory": {
+          "flops": 104353792,
+          "bytes": 8393920,
+          "arithmetic_intensity": 12.43
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "qwen3.8-2.4t-a95b_mixed_num_tokens128",
+      "provider": "vllm",
+      "parameters": {
+        "H": 8192,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0677,
+          "std_ms": 0.0074,
+          "min_ms": 0.062,
+          "max_ms": 0.0868
+        },
+        "throughput": {
+          "gflops": 3084.62,
+          "bandwidth_gb_s": 201.62
+        },
+        "theory": {
+          "flops": 208707584,
+          "bytes": 13641920,
+          "arithmetic_intensity": 15.3
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "qwen3.8-2.4t-a95b_mixed_num_tokens256",
+      "provider": "vllm",
+      "parameters": {
+        "H": 8192,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0685,
+          "std_ms": 0.0075,
+          "min_ms": 0.061,
+          "max_ms": 0.0835
+        },
+        "throughput": {
+          "gflops": 6090.31,
+          "bandwidth_gb_s": 352.19
+        },
+        "theory": {
+          "flops": 417415168,
+          "bytes": 24137920,
+          "arithmetic_intensity": 17.29
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "qwen3.8-2.4t-a95b_prefill_num_tokens512",
+      "provider": "vllm",
+      "parameters": {
+        "H": 8192,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0713,
+          "std_ms": 0.0037,
+          "min_ms": 0.0681,
+          "max_ms": 0.0809
+        },
+        "throughput": {
+          "gflops": 11710.41,
+          "bandwidth_gb_s": 633.05
+        },
+        "theory": {
+          "flops": 834830336,
+          "bytes": 45129920,
+          "arithmetic_intensity": 18.5
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "qwen3.8-2.4t-a95b_prefill_num_tokens1024",
+      "provider": "vllm",
+      "parameters": {
+        "H": 8192,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1106,
+          "std_ms": 0.0029,
+          "min_ms": 0.1079,
+          "max_ms": 0.1176
+        },
+        "throughput": {
+          "gflops": 15100.98,
+          "bandwidth_gb_s": 787.89
+        },
+        "theory": {
+          "flops": 1669660672,
+          "bytes": 87113920,
+          "arithmetic_intensity": 19.17
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "qwen3.8-2.4t-a95b_prefill_num_tokens2048",
+      "provider": "vllm",
+      "parameters": {
+        "H": 8192,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1795,
+          "std_ms": 0.003,
+          "min_ms": 0.1774,
+          "max_ms": 0.1874
+        },
+        "throughput": {
+          "gflops": 18599.07,
+          "bandwidth_gb_s": 952.88
+        },
+        "theory": {
+          "flops": 3339321344,
+          "bytes": 171081920,
+          "arithmetic_intensity": 19.52
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
+      }
+    },
+    {
+      "operator": "mhc_pre",
+      "definition": "mhc_pre",
+      "workload": "qwen3.8-2.4t-a95b_prefill_num_tokens4096",
+      "provider": "vllm",
+      "parameters": {
+        "H": 8192,
+        "hc": 4,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.3267,
+          "std_ms": 0.0041,
+          "min_ms": 0.3237,
+          "max_ms": 0.3371
+        },
+        "throughput": {
+          "gflops": 20445.09,
+          "bandwidth_gb_s": 1037.82
+        },
+        "theory": {
+          "flops": 6678642688,
+          "bytes": 339017920,
+          "arithmetic_intensity": 19.7
+        }
+      },
+      "impl_info": {
+        "source": "vllm.model_executor.layers.mhc.mhc_pre",
+        "type": "tilelang"
       }
     }
   ]

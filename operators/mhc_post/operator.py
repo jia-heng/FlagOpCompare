@@ -36,12 +36,12 @@ class MHCPostOperator(BaseOperator):
         """准备输入
 
         Args:
-            N: token数（batch * seq_len）
+            N/num_tokens: token数（batch * seq_len）
             H: hidden_size
             hc: head cache数（通常为4）
             dtype: x和residual的数据类型
         """
-        N = params["N"]
+        N = params.get("N") or params.get("num_tokens")
         H = params["H"]
         hc = params.get("hc", 4)
         dtype = self.get_dtype(params.get("dtype", "bfloat16"))
@@ -67,7 +67,7 @@ class MHCPostOperator(BaseOperator):
           - 加法: 1 add
         总: N * hc * H * (2*hc + 1)
         """
-        N = params["N"]
+        N = params.get("N") or params.get("num_tokens")
         H = params["H"]
         hc = params.get("hc", 4)
         return N * hc * H * (2 * hc + 1)
@@ -83,7 +83,7 @@ class MHCPostOperator(BaseOperator):
         写:
           out: N * hc * H (dtype)
         """
-        N = params["N"]
+        N = params.get("N") or params.get("num_tokens")
         H = params["H"]
         hc = params.get("hc", 4)
         elem_bytes = self.dtype_bytes(params.get("dtype", "bfloat16"))

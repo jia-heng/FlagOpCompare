@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "timestamp": "2026-08-24T03:25:44.003841",
+    "timestamp": "2026-08-26T07:14:54.130869",
     "provider": "vllm",
     "num_operators": 1,
-    "num_workloads": 6
+    "num_workloads": 70
   },
   "environment": {
     "python_version": "3.12.13",
@@ -17,30 +17,30 @@
     {
       "operator": "group_gemm",
       "definition": "group_gemm",
-      "workload": "moe_8experts_32tokens",
+      "workload": "deepseek_v3.2_decode_num_groups8_tokens_per_group4",
       "provider": "vllm",
       "parameters": {
-        "K": 7168,
-        "N": 2048,
+        "K": 2048,
+        "N": 7168,
         "dtype": "bf16",
         "num_groups": 8,
-        "tokens_per_group": 32
+        "tokens_per_group": 4
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.3129,
-          "std_ms": 0.0078,
-          "min_ms": 0.3021,
-          "max_ms": 0.368
+          "mean_ms": 0.2641,
+          "std_ms": 0.0032,
+          "min_ms": 0.2617,
+          "max_ms": 0.2701
         },
         "throughput": {
-          "gflops": 24022.31,
-          "bandwidth_gb_s": 765.78
+          "gflops": 3557.47,
+          "bandwidth_gb_s": 891.6
         },
         "theory": {
-          "flops": 7516192768,
-          "bytes": 239599616,
-          "arithmetic_intensity": 31.37
+          "flops": 939524096,
+          "bytes": 235470848,
+          "arithmetic_intensity": 3.99
         }
       },
       "impl_info": {
@@ -51,25 +51,59 @@
     {
       "operator": "group_gemm",
       "definition": "group_gemm",
-      "workload": "moe_8experts_64tokens",
+      "workload": "deepseek_v3.2_decode_num_groups8_tokens_per_group16",
       "provider": "vllm",
       "parameters": {
-        "K": 7168,
-        "N": 2048,
+        "K": 2048,
+        "N": 7168,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2624,
+          "std_ms": 0.001,
+          "min_ms": 0.2615,
+          "max_ms": 0.2649
+        },
+        "throughput": {
+          "gflops": 14321.31,
+          "bandwidth_gb_s": 904.07
+        },
+        "theory": {
+          "flops": 3758096384,
+          "bytes": 237240320,
+          "arithmetic_intensity": 15.84
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v3.2_decode_num_groups8_tokens_per_group64",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 7168,
         "dtype": "bf16",
         "num_groups": 8,
         "tokens_per_group": 64
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.3132,
-          "std_ms": 0.0094,
-          "min_ms": 0.3063,
-          "max_ms": 0.3581
+          "mean_ms": 0.2626,
+          "std_ms": 0.0009,
+          "min_ms": 0.2609,
+          "max_ms": 0.2642
         },
         "throughput": {
-          "gflops": 47991.91,
-          "bandwidth_gb_s": 780.0
+          "gflops": 57243.38,
+          "bandwidth_gb_s": 930.36
         },
         "theory": {
           "flops": 15032385536,
@@ -85,30 +119,30 @@
     {
       "operator": "group_gemm",
       "definition": "group_gemm",
-      "workload": "moe_8experts_128tokens",
+      "workload": "deepseek_v3.2_decode_num_groups32_tokens_per_group4",
       "provider": "vllm",
       "parameters": {
-        "K": 7168,
-        "N": 2048,
+        "K": 2048,
+        "N": 7168,
         "dtype": "bf16",
-        "num_groups": 8,
-        "tokens_per_group": 128
+        "num_groups": 32,
+        "tokens_per_group": 4
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.3038,
-          "std_ms": 0.0056,
-          "min_ms": 0.3002,
-          "max_ms": 0.3404
+          "mean_ms": 0.9428,
+          "std_ms": 0.0011,
+          "min_ms": 0.9412,
+          "max_ms": 0.9452
         },
         "throughput": {
-          "gflops": 98960.09,
-          "bandwidth_gb_s": 835.25
+          "gflops": 3986.18,
+          "bandwidth_gb_s": 999.05
         },
         "theory": {
-          "flops": 30064771072,
-          "bytes": 253755392,
-          "arithmetic_intensity": 118.48
+          "flops": 3758096384,
+          "bytes": 941883392,
+          "arithmetic_intensity": 3.99
         }
       },
       "impl_info": {
@@ -119,25 +153,25 @@
     {
       "operator": "group_gemm",
       "definition": "group_gemm",
-      "workload": "moe_32experts_16tokens",
+      "workload": "deepseek_v3.2_decode_num_groups32_tokens_per_group16",
       "provider": "vllm",
       "parameters": {
-        "K": 7168,
-        "N": 2048,
+        "K": 2048,
+        "N": 7168,
         "dtype": "bf16",
         "num_groups": 32,
         "tokens_per_group": 16
       },
       "performance": {
         "device_time": {
-          "mean_ms": 1.0112,
-          "std_ms": 0.0137,
-          "min_ms": 1.0003,
-          "max_ms": 1.0621
+          "mean_ms": 0.9433,
+          "std_ms": 0.0009,
+          "min_ms": 0.9425,
+          "max_ms": 0.9457
         },
         "throughput": {
-          "gflops": 14865.19,
-          "bandwidth_gb_s": 938.41
+          "gflops": 15935.59,
+          "bandwidth_gb_s": 1005.98
         },
         "theory": {
           "flops": 15032385536,
@@ -153,25 +187,25 @@
     {
       "operator": "group_gemm",
       "definition": "group_gemm",
-      "workload": "moe_32experts_64tokens",
+      "workload": "deepseek_v3.2_decode_num_groups32_tokens_per_group64",
       "provider": "vllm",
       "parameters": {
-        "K": 7168,
-        "N": 2048,
+        "K": 2048,
+        "N": 7168,
         "dtype": "bf16",
         "num_groups": 32,
         "tokens_per_group": 64
       },
       "performance": {
         "device_time": {
-          "mean_ms": 1.0042,
-          "std_ms": 0.0025,
-          "min_ms": 1.0013,
-          "max_ms": 1.0231
+          "mean_ms": 0.9436,
+          "std_ms": 0.0007,
+          "min_ms": 0.9426,
+          "max_ms": 0.9447
         },
         "throughput": {
-          "gflops": 59875.52,
-          "bandwidth_gb_s": 973.14
+          "gflops": 63721.82,
+          "bandwidth_gb_s": 1035.66
         },
         "theory": {
           "flops": 60129542144,
@@ -187,10 +221,1030 @@
     {
       "operator": "group_gemm",
       "definition": "group_gemm",
-      "workload": "moe_64experts_4tokens",
+      "workload": "deepseek_v3.2_decode_num_groups64_tokens_per_group4",
       "provider": "vllm",
       "parameters": {
-        "K": 7168,
+        "K": 2048,
+        "N": 7168,
+        "dtype": "bf16",
+        "num_groups": 64,
+        "tokens_per_group": 4
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.8637,
+          "std_ms": 0.001,
+          "min_ms": 1.8627,
+          "max_ms": 1.8662
+        },
+        "throughput": {
+          "gflops": 4032.96,
+          "bandwidth_gb_s": 1010.77
+        },
+        "theory": {
+          "flops": 7516192768,
+          "bytes": 1883766784,
+          "arithmetic_intensity": 3.99
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v3.2_decode_num_groups64_tokens_per_group16",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 7168,
+        "dtype": "bf16",
+        "num_groups": 64,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.8642,
+          "std_ms": 0.0011,
+          "min_ms": 1.8634,
+          "max_ms": 1.867
+        },
+        "throughput": {
+          "gflops": 16127.42,
+          "bandwidth_gb_s": 1018.09
+        },
+        "theory": {
+          "flops": 30064771072,
+          "bytes": 1897922560,
+          "arithmetic_intensity": 15.84
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v3.2_decode_num_groups128_tokens_per_group8",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 7168,
+        "dtype": "bf16",
+        "num_groups": 128,
+        "tokens_per_group": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 3.7051,
+          "std_ms": 0.0008,
+          "min_ms": 3.7043,
+          "max_ms": 3.707
+        },
+        "throughput": {
+          "gflops": 8114.39,
+          "bandwidth_gb_s": 1019.39
+        },
+        "theory": {
+          "flops": 30064771072,
+          "bytes": 3776970752,
+          "arithmetic_intensity": 7.96
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v3.2_decode_num_groups128_tokens_per_group32",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 7168,
+        "dtype": "bf16",
+        "num_groups": 128,
+        "tokens_per_group": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 3.7079,
+          "std_ms": 0.0021,
+          "min_ms": 3.7053,
+          "max_ms": 3.7122
+        },
+        "throughput": {
+          "gflops": 32433.31,
+          "bandwidth_gb_s": 1033.9
+        },
+        "theory": {
+          "flops": 120259084288,
+          "bytes": 3833593856,
+          "arithmetic_intensity": 31.37
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v4_flash_decode_num_groups8_tokens_per_group4",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 4096,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 4
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1617,
+          "std_ms": 0.0005,
+          "min_ms": 0.1612,
+          "max_ms": 0.163
+        },
+        "throughput": {
+          "gflops": 3319.46,
+          "bandwidth_gb_s": 832.3
+        },
+        "theory": {
+          "flops": 536870912,
+          "bytes": 134610944,
+          "arithmetic_intensity": 3.99
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v4_flash_decode_num_groups8_tokens_per_group16",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 4096,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1616,
+          "std_ms": 0.0005,
+          "min_ms": 0.1608,
+          "max_ms": 0.1624
+        },
+        "throughput": {
+          "gflops": 13288.09,
+          "bandwidth_gb_s": 840.24
+        },
+        "theory": {
+          "flops": 2147483648,
+          "bytes": 135790592,
+          "arithmetic_intensity": 15.81
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v4_flash_decode_num_groups8_tokens_per_group64",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 4096,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1617,
+          "std_ms": 0.0008,
+          "min_ms": 0.1606,
+          "max_ms": 0.1628
+        },
+        "throughput": {
+          "gflops": 53120.82,
+          "bandwidth_gb_s": 868.92
+        },
+        "theory": {
+          "flops": 8589934592,
+          "bytes": 140509184,
+          "arithmetic_intensity": 61.13
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v4_flash_decode_num_groups32_tokens_per_group4",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 4096,
+        "dtype": "bf16",
+        "num_groups": 32,
+        "tokens_per_group": 4
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.562,
+          "std_ms": 0.0005,
+          "min_ms": 0.5612,
+          "max_ms": 0.563
+        },
+        "throughput": {
+          "gflops": 3821.25,
+          "bandwidth_gb_s": 958.11
+        },
+        "theory": {
+          "flops": 2147483648,
+          "bytes": 538443776,
+          "arithmetic_intensity": 3.99
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v4_flash_decode_num_groups32_tokens_per_group16",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 4096,
+        "dtype": "bf16",
+        "num_groups": 32,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.5621,
+          "std_ms": 0.0007,
+          "min_ms": 0.5612,
+          "max_ms": 0.5629
+        },
+        "throughput": {
+          "gflops": 15280.67,
+          "bandwidth_gb_s": 966.23
+        },
+        "theory": {
+          "flops": 8589934592,
+          "bytes": 543162368,
+          "arithmetic_intensity": 15.81
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v4_flash_decode_num_groups32_tokens_per_group64",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 4096,
+        "dtype": "bf16",
+        "num_groups": 32,
+        "tokens_per_group": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.5622,
+          "std_ms": 0.0016,
+          "min_ms": 0.561,
+          "max_ms": 0.5663
+        },
+        "throughput": {
+          "gflops": 61117.44,
+          "bandwidth_gb_s": 999.72
+        },
+        "theory": {
+          "flops": 34359738368,
+          "bytes": 562036736,
+          "arithmetic_intensity": 61.13
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v4_flash_decode_num_groups64_tokens_per_group4",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 4096,
+        "dtype": "bf16",
+        "num_groups": 64,
+        "tokens_per_group": 4
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.0824,
+          "std_ms": 0.0008,
+          "min_ms": 1.0814,
+          "max_ms": 1.0841
+        },
+        "throughput": {
+          "gflops": 3968.1,
+          "bandwidth_gb_s": 994.93
+        },
+        "theory": {
+          "flops": 4294967296,
+          "bytes": 1076887552,
+          "arithmetic_intensity": 3.99
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v4_flash_decode_num_groups64_tokens_per_group16",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 4096,
+        "dtype": "bf16",
+        "num_groups": 64,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.0824,
+          "std_ms": 0.0008,
+          "min_ms": 1.0812,
+          "max_ms": 1.0836
+        },
+        "throughput": {
+          "gflops": 15871.97,
+          "bandwidth_gb_s": 1003.62
+        },
+        "theory": {
+          "flops": 17179869184,
+          "bytes": 1086324736,
+          "arithmetic_intensity": 15.81
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v4_flash_decode_num_groups128_tokens_per_group8",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 4096,
+        "dtype": "bf16",
+        "num_groups": 128,
+        "tokens_per_group": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 2.1396,
+          "std_ms": 0.0007,
+          "min_ms": 2.1387,
+          "max_ms": 2.1408
+        },
+        "throughput": {
+          "gflops": 8029.55,
+          "bandwidth_gb_s": 1009.57
+        },
+        "theory": {
+          "flops": 17179869184,
+          "bytes": 2160066560,
+          "arithmetic_intensity": 7.95
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v4_flash_decode_num_groups128_tokens_per_group32",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 4096,
+        "dtype": "bf16",
+        "num_groups": 128,
+        "tokens_per_group": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 2.14,
+          "std_ms": 0.0008,
+          "min_ms": 2.139,
+          "max_ms": 2.1412
+        },
+        "throughput": {
+          "gflops": 32111.28,
+          "bandwidth_gb_s": 1027.0
+        },
+        "theory": {
+          "flops": 68719476736,
+          "bytes": 2197815296,
+          "arithmetic_intensity": 31.27
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v4_pro_decode_num_groups8_tokens_per_group4",
+      "provider": "vllm",
+      "parameters": {
+        "K": 3072,
+        "N": 7168,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 4
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.381,
+          "std_ms": 0.0006,
+          "min_ms": 0.3803,
+          "max_ms": 0.3821
+        },
+        "throughput": {
+          "gflops": 3699.33,
+          "bandwidth_gb_s": 926.55
+        },
+        "theory": {
+          "flops": 1409286144,
+          "bytes": 352976896,
+          "arithmetic_intensity": 3.99
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v4_pro_decode_num_groups8_tokens_per_group16",
+      "provider": "vllm",
+      "parameters": {
+        "K": 3072,
+        "N": 7168,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.381,
+          "std_ms": 0.0004,
+          "min_ms": 0.3804,
+          "max_ms": 0.3816
+        },
+        "throughput": {
+          "gflops": 14796.34,
+          "bandwidth_gb_s": 931.65
+        },
+        "theory": {
+          "flops": 5637144576,
+          "bytes": 354942976,
+          "arithmetic_intensity": 15.88
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v4_pro_decode_num_groups8_tokens_per_group64",
+      "provider": "vllm",
+      "parameters": {
+        "K": 3072,
+        "N": 7168,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.3815,
+          "std_ms": 0.0005,
+          "min_ms": 0.3808,
+          "max_ms": 0.3824
+        },
+        "throughput": {
+          "gflops": 59097.49,
+          "bandwidth_gb_s": 950.88
+        },
+        "theory": {
+          "flops": 22548578304,
+          "bytes": 362807296,
+          "arithmetic_intensity": 62.15
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v4_pro_decode_num_groups32_tokens_per_group4",
+      "provider": "vllm",
+      "parameters": {
+        "K": 3072,
+        "N": 7168,
+        "dtype": "bf16",
+        "num_groups": 32,
+        "tokens_per_group": 4
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.4023,
+          "std_ms": 0.0006,
+          "min_ms": 1.4014,
+          "max_ms": 1.4034
+        },
+        "throughput": {
+          "gflops": 4019.83,
+          "bandwidth_gb_s": 1006.83
+        },
+        "theory": {
+          "flops": 5637144576,
+          "bytes": 1411907584,
+          "arithmetic_intensity": 3.99
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v4_pro_decode_num_groups32_tokens_per_group16",
+      "provider": "vllm",
+      "parameters": {
+        "K": 3072,
+        "N": 7168,
+        "dtype": "bf16",
+        "num_groups": 32,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.4029,
+          "std_ms": 0.0005,
+          "min_ms": 1.4022,
+          "max_ms": 1.4036
+        },
+        "throughput": {
+          "gflops": 16072.4,
+          "bandwidth_gb_s": 1012.0
+        },
+        "theory": {
+          "flops": 22548578304,
+          "bytes": 1419771904,
+          "arithmetic_intensity": 15.88
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v4_pro_decode_num_groups32_tokens_per_group64",
+      "provider": "vllm",
+      "parameters": {
+        "K": 3072,
+        "N": 7168,
+        "dtype": "bf16",
+        "num_groups": 32,
+        "tokens_per_group": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.4041,
+          "std_ms": 0.0013,
+          "min_ms": 1.4024,
+          "max_ms": 1.4068
+        },
+        "throughput": {
+          "gflops": 64236.13,
+          "bandwidth_gb_s": 1033.56
+        },
+        "theory": {
+          "flops": 90194313216,
+          "bytes": 1451229184,
+          "arithmetic_intensity": 62.15
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v4_pro_decode_num_groups64_tokens_per_group4",
+      "provider": "vllm",
+      "parameters": {
+        "K": 3072,
+        "N": 7168,
+        "dtype": "bf16",
+        "num_groups": 64,
+        "tokens_per_group": 4
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 2.7831,
+          "std_ms": 0.0009,
+          "min_ms": 2.7821,
+          "max_ms": 2.7853
+        },
+        "throughput": {
+          "gflops": 4051.0,
+          "bandwidth_gb_s": 1014.63
+        },
+        "theory": {
+          "flops": 11274289152,
+          "bytes": 2823815168,
+          "arithmetic_intensity": 3.99
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v4_pro_decode_num_groups64_tokens_per_group16",
+      "provider": "vllm",
+      "parameters": {
+        "K": 3072,
+        "N": 7168,
+        "dtype": "bf16",
+        "num_groups": 64,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 2.7844,
+          "std_ms": 0.0009,
+          "min_ms": 2.783,
+          "max_ms": 2.7856
+        },
+        "throughput": {
+          "gflops": 16196.31,
+          "bandwidth_gb_s": 1019.8
+        },
+        "theory": {
+          "flops": 45097156608,
+          "bytes": 2839543808,
+          "arithmetic_intensity": 15.88
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v4_pro_decode_num_groups128_tokens_per_group8",
+      "provider": "vllm",
+      "parameters": {
+        "K": 3072,
+        "N": 7168,
+        "dtype": "bf16",
+        "num_groups": 128,
+        "tokens_per_group": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 5.5476,
+          "std_ms": 0.0026,
+          "min_ms": 5.5445,
+          "max_ms": 5.5528
+        },
+        "throughput": {
+          "gflops": 8129.16,
+          "bandwidth_gb_s": 1019.92
+        },
+        "theory": {
+          "flops": 45097156608,
+          "bytes": 5658116096,
+          "arithmetic_intensity": 7.97
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "deepseek_v4_pro_decode_num_groups128_tokens_per_group32",
+      "provider": "vllm",
+      "parameters": {
+        "K": 3072,
+        "N": 7168,
+        "dtype": "bf16",
+        "num_groups": 128,
+        "tokens_per_group": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 5.549,
+          "std_ms": 0.0025,
+          "min_ms": 5.5473,
+          "max_ms": 5.5554
+        },
+        "throughput": {
+          "gflops": 32508.45,
+          "bandwidth_gb_s": 1031.01
+        },
+        "theory": {
+          "flops": 180388626432,
+          "bytes": 5721030656,
+          "arithmetic_intensity": 31.53
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "glm_4.7_flash_decode_num_groups8_tokens_per_group4",
+      "provider": "vllm",
+      "parameters": {
+        "K": 1536,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 4
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0806,
+          "std_ms": 0.0006,
+          "min_ms": 0.0794,
+          "max_ms": 0.0813
+        },
+        "throughput": {
+          "gflops": 2498.39,
+          "bandwidth_gb_s": 627.45
+        },
+        "theory": {
+          "flops": 201326592,
+          "bytes": 50561024,
+          "arithmetic_intensity": 3.98
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "glm_4.7_flash_decode_num_groups8_tokens_per_group16",
+      "provider": "vllm",
+      "parameters": {
+        "K": 1536,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0808,
+          "std_ms": 0.0003,
+          "min_ms": 0.0802,
+          "max_ms": 0.0814
+        },
+        "throughput": {
+          "gflops": 9963.51,
+          "bandwidth_gb_s": 634.07
+        },
+        "theory": {
+          "flops": 805306368,
+          "bytes": 51249152,
+          "arithmetic_intensity": 15.71
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "glm_4.7_flash_decode_num_groups8_tokens_per_group64",
+      "provider": "vllm",
+      "parameters": {
+        "K": 1536,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0804,
+          "std_ms": 0.0006,
+          "min_ms": 0.0797,
+          "max_ms": 0.0814
+        },
+        "throughput": {
+          "gflops": 40049.05,
+          "bandwidth_gb_s": 671.4
+        },
+        "theory": {
+          "flops": 3221225472,
+          "bytes": 54001664,
+          "arithmetic_intensity": 59.65
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "glm_4.7_flash_decode_num_groups32_tokens_per_group4",
+      "provider": "vllm",
+      "parameters": {
+        "K": 1536,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 32,
+        "tokens_per_group": 4
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2308,
+          "std_ms": 0.0005,
+          "min_ms": 0.2302,
+          "max_ms": 0.2315
+        },
+        "throughput": {
+          "gflops": 3489.15,
+          "bandwidth_gb_s": 876.26
+        },
+        "theory": {
+          "flops": 805306368,
+          "bytes": 202244096,
+          "arithmetic_intensity": 3.98
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "glm_4.7_flash_decode_num_groups32_tokens_per_group16",
+      "provider": "vllm",
+      "parameters": {
+        "K": 1536,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 32,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2309,
+          "std_ms": 0.0006,
+          "min_ms": 0.2301,
+          "max_ms": 0.2317
+        },
+        "throughput": {
+          "gflops": 13952.53,
+          "bandwidth_gb_s": 887.93
+        },
+        "theory": {
+          "flops": 3221225472,
+          "bytes": 204996608,
+          "arithmetic_intensity": 15.71
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "glm_4.7_flash_decode_num_groups32_tokens_per_group64",
+      "provider": "vllm",
+      "parameters": {
+        "K": 1536,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 32,
+        "tokens_per_group": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2308,
+          "std_ms": 0.0006,
+          "min_ms": 0.2298,
+          "max_ms": 0.2316
+        },
+        "throughput": {
+          "gflops": 55827.91,
+          "bandwidth_gb_s": 935.92
+        },
+        "theory": {
+          "flops": 12884901888,
+          "bytes": 216006656,
+          "arithmetic_intensity": 59.65
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "glm_4.7_flash_decode_num_groups64_tokens_per_group4",
+      "provider": "vllm",
+      "parameters": {
+        "K": 1536,
         "N": 2048,
         "dtype": "bf16",
         "num_groups": 64,
@@ -198,19 +1252,1141 @@
       },
       "performance": {
         "device_time": {
-          "mean_ms": 1.912,
-          "std_ms": 0.0008,
-          "min_ms": 1.9103,
-          "max_ms": 1.9151
+          "mean_ms": 0.4256,
+          "std_ms": 0.0005,
+          "min_ms": 0.4249,
+          "max_ms": 0.4265
         },
         "throughput": {
-          "gflops": 3930.98,
-          "bandwidth_gb_s": 985.21
+          "gflops": 3784.19,
+          "bandwidth_gb_s": 950.36
         },
         "theory": {
-          "flops": 7516192768,
-          "bytes": 1883766784,
+          "flops": 1610612736,
+          "bytes": 404488192,
+          "arithmetic_intensity": 3.98
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "glm_4.7_flash_decode_num_groups64_tokens_per_group16",
+      "provider": "vllm",
+      "parameters": {
+        "K": 1536,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 64,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4261,
+          "std_ms": 0.0004,
+          "min_ms": 0.4255,
+          "max_ms": 0.4268
+        },
+        "throughput": {
+          "gflops": 15118.92,
+          "bandwidth_gb_s": 962.16
+        },
+        "theory": {
+          "flops": 6442450944,
+          "bytes": 409993216,
+          "arithmetic_intensity": 15.71
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "glm_4.7_flash_decode_num_groups128_tokens_per_group8",
+      "provider": "vllm",
+      "parameters": {
+        "K": 1536,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 128,
+        "tokens_per_group": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.8168,
+          "std_ms": 0.0017,
+          "min_ms": 0.8155,
+          "max_ms": 0.8212
+        },
+        "throughput": {
+          "gflops": 7887.58,
+          "bandwidth_gb_s": 994.93
+        },
+        "theory": {
+          "flops": 6442450944,
+          "bytes": 812646400,
+          "arithmetic_intensity": 7.93
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "glm_4.7_flash_decode_num_groups128_tokens_per_group32",
+      "provider": "vllm",
+      "parameters": {
+        "K": 1536,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 128,
+        "tokens_per_group": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.8168,
+          "std_ms": 0.0006,
+          "min_ms": 0.8159,
+          "max_ms": 0.8175
+        },
+        "throughput": {
+          "gflops": 31548.85,
+          "bandwidth_gb_s": 1021.85
+        },
+        "theory": {
+          "flops": 25769803776,
+          "bytes": 834666496,
+          "arithmetic_intensity": 30.87
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "glm_5.2_decode_num_groups8_tokens_per_group4",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 6144,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 4
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2213,
+          "std_ms": 0.0006,
+          "min_ms": 0.2203,
+          "max_ms": 0.2223
+        },
+        "throughput": {
+          "gflops": 3639.52,
+          "bandwidth_gb_s": 912.25
+        },
+        "theory": {
+          "flops": 805306368,
+          "bytes": 201850880,
           "arithmetic_intensity": 3.99
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "glm_5.2_decode_num_groups8_tokens_per_group16",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 6144,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.221,
+          "std_ms": 0.0005,
+          "min_ms": 0.2203,
+          "max_ms": 0.222
+        },
+        "throughput": {
+          "gflops": 14573.68,
+          "bandwidth_gb_s": 920.34
+        },
+        "theory": {
+          "flops": 3221225472,
+          "bytes": 203423744,
+          "arithmetic_intensity": 15.84
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "glm_5.2_decode_num_groups8_tokens_per_group64",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 6144,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2214,
+          "std_ms": 0.0006,
+          "min_ms": 0.2209,
+          "max_ms": 0.2225
+        },
+        "throughput": {
+          "gflops": 58194.44,
+          "bandwidth_gb_s": 947.18
+        },
+        "theory": {
+          "flops": 12884901888,
+          "bytes": 209715200,
+          "arithmetic_intensity": 61.44
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "glm_5.2_decode_num_groups32_tokens_per_group4",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 6144,
+        "dtype": "bf16",
+        "num_groups": 32,
+        "tokens_per_group": 4
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.8207,
+          "std_ms": 0.0005,
+          "min_ms": 0.8199,
+          "max_ms": 0.8215
+        },
+        "throughput": {
+          "gflops": 3924.79,
+          "bandwidth_gb_s": 983.75
+        },
+        "theory": {
+          "flops": 3221225472,
+          "bytes": 807403520,
+          "arithmetic_intensity": 3.99
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "glm_5.2_decode_num_groups32_tokens_per_group16",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 6144,
+        "dtype": "bf16",
+        "num_groups": 32,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.8212,
+          "std_ms": 0.0007,
+          "min_ms": 0.8201,
+          "max_ms": 0.8222
+        },
+        "throughput": {
+          "gflops": 15689.84,
+          "bandwidth_gb_s": 990.83
+        },
+        "theory": {
+          "flops": 12884901888,
+          "bytes": 813694976,
+          "arithmetic_intensity": 15.84
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "glm_5.2_decode_num_groups32_tokens_per_group64",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 6144,
+        "dtype": "bf16",
+        "num_groups": 32,
+        "tokens_per_group": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.8222,
+          "std_ms": 0.0007,
+          "min_ms": 0.8212,
+          "max_ms": 0.8231
+        },
+        "throughput": {
+          "gflops": 62684.88,
+          "bandwidth_gb_s": 1020.26
+        },
+        "theory": {
+          "flops": 51539607552,
+          "bytes": 838860800,
+          "arithmetic_intensity": 61.44
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "glm_5.2_decode_num_groups64_tokens_per_group4",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 6144,
+        "dtype": "bf16",
+        "num_groups": 64,
+        "tokens_per_group": 4
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.6022,
+          "std_ms": 0.0008,
+          "min_ms": 1.6013,
+          "max_ms": 1.6036
+        },
+        "throughput": {
+          "gflops": 4021.05,
+          "bandwidth_gb_s": 1007.88
+        },
+        "theory": {
+          "flops": 6442450944,
+          "bytes": 1614807040,
+          "arithmetic_intensity": 3.99
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "glm_5.2_decode_num_groups64_tokens_per_group16",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 6144,
+        "dtype": "bf16",
+        "num_groups": 64,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.6026,
+          "std_ms": 0.0005,
+          "min_ms": 1.6017,
+          "max_ms": 1.6031
+        },
+        "throughput": {
+          "gflops": 16080.17,
+          "bandwidth_gb_s": 1015.48
+        },
+        "theory": {
+          "flops": 25769803776,
+          "bytes": 1627389952,
+          "arithmetic_intensity": 15.84
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "glm_5.2_decode_num_groups128_tokens_per_group8",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 6144,
+        "dtype": "bf16",
+        "num_groups": 128,
+        "tokens_per_group": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 3.1826,
+          "std_ms": 0.0011,
+          "min_ms": 3.1813,
+          "max_ms": 3.1844
+        },
+        "throughput": {
+          "gflops": 8097.0,
+          "bandwidth_gb_s": 1017.4
+        },
+        "theory": {
+          "flops": 25769803776,
+          "bytes": 3238002688,
+          "arithmetic_intensity": 7.96
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "glm_5.2_decode_num_groups128_tokens_per_group32",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 6144,
+        "dtype": "bf16",
+        "num_groups": 128,
+        "tokens_per_group": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 3.1838,
+          "std_ms": 0.0008,
+          "min_ms": 3.1826,
+          "max_ms": 3.1847
+        },
+        "throughput": {
+          "gflops": 32376.37,
+          "bandwidth_gb_s": 1032.84
+        },
+        "theory": {
+          "flops": 103079215104,
+          "bytes": 3288334336,
+          "arithmetic_intensity": 31.35
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "qwen3.6_35b_a3b_decode_num_groups8_tokens_per_group4",
+      "provider": "vllm",
+      "parameters": {
+        "K": 512,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 4
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0395,
+          "std_ms": 0.0004,
+          "min_ms": 0.0389,
+          "max_ms": 0.0402
+        },
+        "throughput": {
+          "gflops": 1699.34,
+          "bandwidth_gb_s": 428.98
+        },
+        "theory": {
+          "flops": 67108864,
+          "bytes": 16941056,
+          "arithmetic_intensity": 3.96
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "qwen3.6_35b_a3b_decode_num_groups8_tokens_per_group16",
+      "provider": "vllm",
+      "parameters": {
+        "K": 512,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0402,
+          "std_ms": 0.0011,
+          "min_ms": 0.0396,
+          "max_ms": 0.0433
+        },
+        "throughput": {
+          "gflops": 6670.33,
+          "bandwidth_gb_s": 433.18
+        },
+        "theory": {
+          "flops": 268435456,
+          "bytes": 17432576,
+          "arithmetic_intensity": 15.4
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "qwen3.6_35b_a3b_decode_num_groups8_tokens_per_group64",
+      "provider": "vllm",
+      "parameters": {
+        "K": 512,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0396,
+          "std_ms": 0.0002,
+          "min_ms": 0.0394,
+          "max_ms": 0.04
+        },
+        "throughput": {
+          "gflops": 27105.93,
+          "bandwidth_gb_s": 489.71
+        },
+        "theory": {
+          "flops": 1073741824,
+          "bytes": 19398656,
+          "arithmetic_intensity": 55.35
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "qwen3.6_35b_a3b_decode_num_groups32_tokens_per_group4",
+      "provider": "vllm",
+      "parameters": {
+        "K": 512,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 32,
+        "tokens_per_group": 4
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0903,
+          "std_ms": 0.0005,
+          "min_ms": 0.0898,
+          "max_ms": 0.0912
+        },
+        "throughput": {
+          "gflops": 2973.73,
+          "bandwidth_gb_s": 750.69
+        },
+        "theory": {
+          "flops": 268435456,
+          "bytes": 67764224,
+          "arithmetic_intensity": 3.96
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "qwen3.6_35b_a3b_decode_num_groups32_tokens_per_group16",
+      "provider": "vllm",
+      "parameters": {
+        "K": 512,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 32,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0911,
+          "std_ms": 0.0017,
+          "min_ms": 0.0896,
+          "max_ms": 0.0957
+        },
+        "throughput": {
+          "gflops": 11790.86,
+          "bandwidth_gb_s": 765.72
+        },
+        "theory": {
+          "flops": 1073741824,
+          "bytes": 69730304,
+          "arithmetic_intensity": 15.4
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "qwen3.6_35b_a3b_decode_num_groups32_tokens_per_group64",
+      "provider": "vllm",
+      "parameters": {
+        "K": 512,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 32,
+        "tokens_per_group": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0908,
+          "std_ms": 0.0007,
+          "min_ms": 0.09,
+          "max_ms": 0.0922
+        },
+        "throughput": {
+          "gflops": 47286.4,
+          "bandwidth_gb_s": 854.3
+        },
+        "theory": {
+          "flops": 4294967296,
+          "bytes": 77594624,
+          "arithmetic_intensity": 55.35
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "qwen3.6_35b_a3b_decode_num_groups64_tokens_per_group4",
+      "provider": "vllm",
+      "parameters": {
+        "K": 512,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 64,
+        "tokens_per_group": 4
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1556,
+          "std_ms": 0.0008,
+          "min_ms": 0.1545,
+          "max_ms": 0.1566
+        },
+        "throughput": {
+          "gflops": 3449.48,
+          "bandwidth_gb_s": 870.79
+        },
+        "theory": {
+          "flops": 536870912,
+          "bytes": 135528448,
+          "arithmetic_intensity": 3.96
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "qwen3.6_35b_a3b_decode_num_groups64_tokens_per_group16",
+      "provider": "vllm",
+      "parameters": {
+        "K": 512,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 64,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1559,
+          "std_ms": 0.0006,
+          "min_ms": 0.1548,
+          "max_ms": 0.1566
+        },
+        "throughput": {
+          "gflops": 13775.81,
+          "bandwidth_gb_s": 894.62
+        },
+        "theory": {
+          "flops": 2147483648,
+          "bytes": 139460608,
+          "arithmetic_intensity": 15.4
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "qwen3.6_35b_a3b_decode_num_groups128_tokens_per_group8",
+      "provider": "vllm",
+      "parameters": {
+        "K": 512,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 128,
+        "tokens_per_group": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2867,
+          "std_ms": 0.0007,
+          "min_ms": 0.286,
+          "max_ms": 0.2883
+        },
+        "throughput": {
+          "gflops": 7489.16,
+          "bandwidth_gb_s": 954.43
+        },
+        "theory": {
+          "flops": 2147483648,
+          "bytes": 273678336,
+          "arithmetic_intensity": 7.85
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "qwen3.6_35b_a3b_decode_num_groups128_tokens_per_group32",
+      "provider": "vllm",
+      "parameters": {
+        "K": 512,
+        "N": 2048,
+        "dtype": "bf16",
+        "num_groups": 128,
+        "tokens_per_group": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2863,
+          "std_ms": 0.0008,
+          "min_ms": 0.2854,
+          "max_ms": 0.2878
+        },
+        "throughput": {
+          "gflops": 30004.52,
+          "bandwidth_gb_s": 1010.89
+        },
+        "theory": {
+          "flops": 8589934592,
+          "bytes": 289406976,
+          "arithmetic_intensity": 29.68
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_groups8_tokens_per_group4",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 8192,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 4
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.3005,
+          "std_ms": 0.0005,
+          "min_ms": 0.2996,
+          "max_ms": 0.3012
+        },
+        "throughput": {
+          "gflops": 3572.93,
+          "bandwidth_gb_s": 895.41
+        },
+        "theory": {
+          "flops": 1073741824,
+          "bytes": 269090816,
+          "arithmetic_intensity": 3.99
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_groups8_tokens_per_group16",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 8192,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.3007,
+          "std_ms": 0.0007,
+          "min_ms": 0.3,
+          "max_ms": 0.3019
+        },
+        "throughput": {
+          "gflops": 14281.98,
+          "bandwidth_gb_s": 901.34
+        },
+        "theory": {
+          "flops": 4294967296,
+          "bytes": 271056896,
+          "arithmetic_intensity": 15.85
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_groups8_tokens_per_group64",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 8192,
+        "dtype": "bf16",
+        "num_groups": 8,
+        "tokens_per_group": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.3013,
+          "std_ms": 0.0006,
+          "min_ms": 0.3005,
+          "max_ms": 0.302
+        },
+        "throughput": {
+          "gflops": 57025.96,
+          "bandwidth_gb_s": 925.84
+        },
+        "theory": {
+          "flops": 17179869184,
+          "bytes": 278921216,
+          "arithmetic_intensity": 61.59
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_groups32_tokens_per_group4",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 8192,
+        "dtype": "bf16",
+        "num_groups": 32,
+        "tokens_per_group": 4
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.0814,
+          "std_ms": 0.0006,
+          "min_ms": 1.0806,
+          "max_ms": 1.0821
+        },
+        "throughput": {
+          "gflops": 3971.82,
+          "bandwidth_gb_s": 995.38
+        },
+        "theory": {
+          "flops": 4294967296,
+          "bytes": 1076363264,
+          "arithmetic_intensity": 3.99
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_groups32_tokens_per_group16",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 8192,
+        "dtype": "bf16",
+        "num_groups": 32,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.0813,
+          "std_ms": 0.0005,
+          "min_ms": 1.0805,
+          "max_ms": 1.0823
+        },
+        "throughput": {
+          "gflops": 15887.47,
+          "bandwidth_gb_s": 1002.66
+        },
+        "theory": {
+          "flops": 17179869184,
+          "bytes": 1084227584,
+          "arithmetic_intensity": 15.85
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_groups32_tokens_per_group64",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 8192,
+        "dtype": "bf16",
+        "num_groups": 32,
+        "tokens_per_group": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.0826,
+          "std_ms": 0.001,
+          "min_ms": 1.0815,
+          "max_ms": 1.0842
+        },
+        "throughput": {
+          "gflops": 63474.74,
+          "bandwidth_gb_s": 1030.53
+        },
+        "theory": {
+          "flops": 68719476736,
+          "bytes": 1115684864,
+          "arithmetic_intensity": 61.59
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_groups64_tokens_per_group4",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 8192,
+        "dtype": "bf16",
+        "num_groups": 64,
+        "tokens_per_group": 4
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 2.1402,
+          "std_ms": 0.0015,
+          "min_ms": 2.138,
+          "max_ms": 2.1422
+        },
+        "throughput": {
+          "gflops": 4013.62,
+          "bandwidth_gb_s": 1005.85
+        },
+        "theory": {
+          "flops": 8589934592,
+          "bytes": 2152726528,
+          "arithmetic_intensity": 3.99
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_groups64_tokens_per_group16",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 8192,
+        "dtype": "bf16",
+        "num_groups": 64,
+        "tokens_per_group": 16
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 2.1402,
+          "std_ms": 0.0005,
+          "min_ms": 2.1394,
+          "max_ms": 2.141
+        },
+        "throughput": {
+          "gflops": 16054.18,
+          "bandwidth_gb_s": 1013.18
+        },
+        "theory": {
+          "flops": 34359738368,
+          "bytes": 2168455168,
+          "arithmetic_intensity": 15.85
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_groups128_tokens_per_group8",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 8192,
+        "dtype": "bf16",
+        "num_groups": 128,
+        "tokens_per_group": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 4.2395,
+          "std_ms": 0.001,
+          "min_ms": 4.2376,
+          "max_ms": 4.2416
+        },
+        "throughput": {
+          "gflops": 8104.59,
+          "bandwidth_gb_s": 1018.02
+        },
+        "theory": {
+          "flops": 34359738368,
+          "bytes": 4315938816,
+          "arithmetic_intensity": 7.96
+        }
+      },
+      "impl_info": {
+        "source": "torch._grouped_mm (CUTLASS)",
+        "type": "cutlass"
+      }
+    },
+    {
+      "operator": "group_gemm",
+      "definition": "group_gemm",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_groups128_tokens_per_group32",
+      "provider": "vllm",
+      "parameters": {
+        "K": 2048,
+        "N": 8192,
+        "dtype": "bf16",
+        "num_groups": 128,
+        "tokens_per_group": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 4.2433,
+          "std_ms": 0.0026,
+          "min_ms": 4.2403,
+          "max_ms": 4.2488
+        },
+        "throughput": {
+          "gflops": 32389.74,
+          "bandwidth_gb_s": 1031.95
+        },
+        "theory": {
+          "flops": 137438953472,
+          "bytes": 4378853376,
+          "arithmetic_intensity": 31.39
         }
       },
       "impl_info": {

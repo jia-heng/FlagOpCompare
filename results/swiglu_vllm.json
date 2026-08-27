@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "timestamp": "2026-08-24T03:27:51.886263",
+    "timestamp": "2026-08-26T06:43:14.672691",
     "provider": "vllm",
     "num_operators": 1,
-    "num_workloads": 4
+    "num_workloads": 60
   },
   "environment": {
     "python_version": "3.12.13",
@@ -17,27 +17,27 @@
     {
       "operator": "swiglu",
       "definition": "swiglu",
-      "workload": "llama3_ffn_small_batch",
+      "workload": "deepseek_v3.2_decode_num_tokens1",
       "provider": "vllm",
       "parameters": {
-        "M": 128,
-        "N": 7168,
-        "dtype": "bfloat16"
+        "N": 2048,
+        "dtype": "bf16",
+        "num_tokens": 1
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0145,
-          "std_ms": 0.0049,
-          "min_ms": 0.0076,
-          "max_ms": 0.0223
+          "mean_ms": 0.0229,
+          "std_ms": 0.007,
+          "min_ms": 0.0179,
+          "max_ms": 0.0417
         },
         "throughput": {
-          "gflops": 315.91,
-          "bandwidth_gb_s": 379.09
+          "gflops": 0.45,
+          "bandwidth_gb_s": 0.54
         },
         "theory": {
-          "flops": 4587520,
-          "bytes": 5505024,
+          "flops": 10240,
+          "bytes": 12288,
           "arithmetic_intensity": 0.83
         }
       },
@@ -49,27 +49,27 @@
     {
       "operator": "swiglu",
       "definition": "swiglu",
-      "workload": "llama3_ffn_large_batch",
+      "workload": "deepseek_v3.2_decode_num_tokens8",
       "provider": "vllm",
       "parameters": {
-        "M": 2048,
-        "N": 7168,
-        "dtype": "bfloat16"
+        "N": 2048,
+        "dtype": "bf16",
+        "num_tokens": 8
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0449,
-          "std_ms": 0.0009,
-          "min_ms": 0.0439,
-          "max_ms": 0.0492
+          "mean_ms": 0.019,
+          "std_ms": 0.0012,
+          "min_ms": 0.0179,
+          "max_ms": 0.021
         },
         "throughput": {
-          "gflops": 1633.81,
-          "bandwidth_gb_s": 1960.58
+          "gflops": 4.32,
+          "bandwidth_gb_s": 5.19
         },
         "theory": {
-          "flops": 73400320,
-          "bytes": 88080384,
+          "flops": 81920,
+          "bytes": 98304,
           "arithmetic_intensity": 0.83
         }
       },
@@ -81,27 +81,59 @@
     {
       "operator": "swiglu",
       "definition": "swiglu",
-      "workload": "qwen_ffn_prefill",
+      "workload": "deepseek_v3.2_decode_num_tokens32",
       "provider": "vllm",
       "parameters": {
-        "M": 1024,
-        "N": 5504,
-        "dtype": "bfloat16"
+        "N": 2048,
+        "dtype": "bf16",
+        "num_tokens": 32
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0234,
+          "mean_ms": 0.0189,
+          "std_ms": 0.0023,
+          "min_ms": 0.0177,
+          "max_ms": 0.0252
+        },
+        "throughput": {
+          "gflops": 17.34,
+          "bandwidth_gb_s": 20.81
+        },
+        "theory": {
+          "flops": 327680,
+          "bytes": 393216,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v3.2_decode_num_tokens64",
+      "provider": "vllm",
+      "parameters": {
+        "N": 2048,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0184,
           "std_ms": 0.0004,
-          "min_ms": 0.0227,
-          "max_ms": 0.0253
+          "min_ms": 0.0177,
+          "max_ms": 0.0191
         },
         "throughput": {
-          "gflops": 1203.96,
-          "bandwidth_gb_s": 1444.76
+          "gflops": 35.68,
+          "bandwidth_gb_s": 42.82
         },
         "theory": {
-          "flops": 28180480,
-          "bytes": 33816576,
+          "flops": 655360,
+          "bytes": 786432,
           "arithmetic_intensity": 0.83
         }
       },
@@ -113,27 +145,1787 @@
     {
       "operator": "swiglu",
       "definition": "swiglu",
-      "workload": "qwen_ffn_decode",
+      "workload": "deepseek_v3.2_mixed_num_tokens128",
       "provider": "vllm",
       "parameters": {
-        "M": 32,
-        "N": 5504,
-        "dtype": "bfloat16"
+        "N": 2048,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0181,
+          "std_ms": 0.0005,
+          "min_ms": 0.0177,
+          "max_ms": 0.0194
+        },
+        "throughput": {
+          "gflops": 72.47,
+          "bandwidth_gb_s": 86.96
+        },
+        "theory": {
+          "flops": 1310720,
+          "bytes": 1572864,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v3.2_mixed_num_tokens256",
+      "provider": "vllm",
+      "parameters": {
+        "N": 2048,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0183,
+          "std_ms": 0.0005,
+          "min_ms": 0.0177,
+          "max_ms": 0.0194
+        },
+        "throughput": {
+          "gflops": 143.49,
+          "bandwidth_gb_s": 172.19
+        },
+        "theory": {
+          "flops": 2621440,
+          "bytes": 3145728,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v3.2_prefill_num_tokens512",
+      "provider": "vllm",
+      "parameters": {
+        "N": 2048,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0183,
+          "std_ms": 0.0006,
+          "min_ms": 0.0174,
+          "max_ms": 0.0191
+        },
+        "throughput": {
+          "gflops": 285.93,
+          "bandwidth_gb_s": 343.12
+        },
+        "theory": {
+          "flops": 5242880,
+          "bytes": 6291456,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v3.2_prefill_num_tokens1024",
+      "provider": "vllm",
+      "parameters": {
+        "N": 2048,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0187,
+          "std_ms": 0.0004,
+          "min_ms": 0.0181,
+          "max_ms": 0.0192
+        },
+        "throughput": {
+          "gflops": 560.9,
+          "bandwidth_gb_s": 673.08
+        },
+        "theory": {
+          "flops": 10485760,
+          "bytes": 12582912,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v3.2_prefill_num_tokens2048",
+      "provider": "vllm",
+      "parameters": {
+        "N": 2048,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0203,
+          "std_ms": 0.0008,
+          "min_ms": 0.0196,
+          "max_ms": 0.0222
+        },
+        "throughput": {
+          "gflops": 1031.25,
+          "bandwidth_gb_s": 1237.5
+        },
+        "theory": {
+          "flops": 20971520,
+          "bytes": 25165824,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v3.2_prefill_num_tokens4096",
+      "provider": "vllm",
+      "parameters": {
+        "N": 2048,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0288,
+          "std_ms": 0.0006,
+          "min_ms": 0.028,
+          "max_ms": 0.0301
+        },
+        "throughput": {
+          "gflops": 1456.36,
+          "bandwidth_gb_s": 1747.63
+        },
+        "theory": {
+          "flops": 41943040,
+          "bytes": 50331648,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v4_pro_decode_num_tokens1",
+      "provider": "vllm",
+      "parameters": {
+        "N": 3072,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0181,
+          "std_ms": 0.0005,
+          "min_ms": 0.0171,
+          "max_ms": 0.0187
+        },
+        "throughput": {
+          "gflops": 0.85,
+          "bandwidth_gb_s": 1.02
+        },
+        "theory": {
+          "flops": 15360,
+          "bytes": 18432,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v4_pro_decode_num_tokens8",
+      "provider": "vllm",
+      "parameters": {
+        "N": 3072,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0182,
+          "std_ms": 0.0005,
+          "min_ms": 0.0176,
+          "max_ms": 0.0191
+        },
+        "throughput": {
+          "gflops": 6.76,
+          "bandwidth_gb_s": 8.11
+        },
+        "theory": {
+          "flops": 122880,
+          "bytes": 147456,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v4_pro_decode_num_tokens32",
+      "provider": "vllm",
+      "parameters": {
+        "N": 3072,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0182,
+          "std_ms": 0.0007,
+          "min_ms": 0.0173,
+          "max_ms": 0.0194
+        },
+        "throughput": {
+          "gflops": 27.06,
+          "bandwidth_gb_s": 32.47
+        },
+        "theory": {
+          "flops": 491520,
+          "bytes": 589824,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v4_pro_decode_num_tokens64",
+      "provider": "vllm",
+      "parameters": {
+        "N": 3072,
+        "dtype": "bf16",
+        "num_tokens": 64
       },
       "performance": {
         "device_time": {
           "mean_ms": 0.0179,
           "std_ms": 0.0005,
           "min_ms": 0.0172,
-          "max_ms": 0.0212
+          "max_ms": 0.0187
         },
         "throughput": {
-          "gflops": 49.1,
-          "bandwidth_gb_s": 58.92
+          "gflops": 54.99,
+          "bandwidth_gb_s": 65.99
         },
         "theory": {
-          "flops": 880640,
-          "bytes": 1056768,
+          "flops": 983040,
+          "bytes": 1179648,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v4_pro_mixed_num_tokens128",
+      "provider": "vllm",
+      "parameters": {
+        "N": 3072,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0182,
+          "std_ms": 0.0005,
+          "min_ms": 0.0174,
+          "max_ms": 0.0191
+        },
+        "throughput": {
+          "gflops": 107.88,
+          "bandwidth_gb_s": 129.46
+        },
+        "theory": {
+          "flops": 1966080,
+          "bytes": 2359296,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v4_pro_mixed_num_tokens256",
+      "provider": "vllm",
+      "parameters": {
+        "N": 3072,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.018,
+          "std_ms": 0.0005,
+          "min_ms": 0.0172,
+          "max_ms": 0.0189
+        },
+        "throughput": {
+          "gflops": 217.91,
+          "bandwidth_gb_s": 261.49
+        },
+        "theory": {
+          "flops": 3932160,
+          "bytes": 4718592,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v4_pro_prefill_num_tokens512",
+      "provider": "vllm",
+      "parameters": {
+        "N": 3072,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0187,
+          "std_ms": 0.0005,
+          "min_ms": 0.018,
+          "max_ms": 0.0194
+        },
+        "throughput": {
+          "gflops": 421.54,
+          "bandwidth_gb_s": 505.85
+        },
+        "theory": {
+          "flops": 7864320,
+          "bytes": 9437184,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v4_pro_prefill_num_tokens1024",
+      "provider": "vllm",
+      "parameters": {
+        "N": 3072,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0189,
+          "std_ms": 0.0003,
+          "min_ms": 0.0184,
+          "max_ms": 0.0192
+        },
+        "throughput": {
+          "gflops": 833.23,
+          "bandwidth_gb_s": 999.87
+        },
+        "theory": {
+          "flops": 15728640,
+          "bytes": 18874368,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v4_pro_prefill_num_tokens2048",
+      "provider": "vllm",
+      "parameters": {
+        "N": 3072,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0236,
+          "std_ms": 0.0003,
+          "min_ms": 0.0232,
+          "max_ms": 0.024
+        },
+        "throughput": {
+          "gflops": 1335.29,
+          "bandwidth_gb_s": 1602.35
+        },
+        "theory": {
+          "flops": 31457280,
+          "bytes": 37748736,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v4_pro_prefill_num_tokens4096",
+      "provider": "vllm",
+      "parameters": {
+        "N": 3072,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0368,
+          "std_ms": 0.0005,
+          "min_ms": 0.0362,
+          "max_ms": 0.0379
+        },
+        "throughput": {
+          "gflops": 1709.19,
+          "bandwidth_gb_s": 2051.03
+        },
+        "theory": {
+          "flops": 62914560,
+          "bytes": 75497472,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "glm_4.7_flash_decode_num_tokens1",
+      "provider": "vllm",
+      "parameters": {
+        "N": 1536,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0183,
+          "std_ms": 0.0006,
+          "min_ms": 0.0175,
+          "max_ms": 0.0192
+        },
+        "throughput": {
+          "gflops": 0.42,
+          "bandwidth_gb_s": 0.5
+        },
+        "theory": {
+          "flops": 7680,
+          "bytes": 9216,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "glm_4.7_flash_decode_num_tokens8",
+      "provider": "vllm",
+      "parameters": {
+        "N": 1536,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0181,
+          "std_ms": 0.0005,
+          "min_ms": 0.0174,
+          "max_ms": 0.019
+        },
+        "throughput": {
+          "gflops": 3.4,
+          "bandwidth_gb_s": 4.08
+        },
+        "theory": {
+          "flops": 61440,
+          "bytes": 73728,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "glm_4.7_flash_decode_num_tokens32",
+      "provider": "vllm",
+      "parameters": {
+        "N": 1536,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0181,
+          "std_ms": 0.0005,
+          "min_ms": 0.0174,
+          "max_ms": 0.0187
+        },
+        "throughput": {
+          "gflops": 13.57,
+          "bandwidth_gb_s": 16.29
+        },
+        "theory": {
+          "flops": 245760,
+          "bytes": 294912,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "glm_4.7_flash_decode_num_tokens64",
+      "provider": "vllm",
+      "parameters": {
+        "N": 1536,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.018,
+          "std_ms": 0.0003,
+          "min_ms": 0.0177,
+          "max_ms": 0.0185
+        },
+        "throughput": {
+          "gflops": 27.24,
+          "bandwidth_gb_s": 32.69
+        },
+        "theory": {
+          "flops": 491520,
+          "bytes": 589824,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "glm_4.7_flash_mixed_num_tokens128",
+      "provider": "vllm",
+      "parameters": {
+        "N": 1536,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0178,
+          "std_ms": 0.0004,
+          "min_ms": 0.0172,
+          "max_ms": 0.0183
+        },
+        "throughput": {
+          "gflops": 55.22,
+          "bandwidth_gb_s": 66.27
+        },
+        "theory": {
+          "flops": 983040,
+          "bytes": 1179648,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "glm_4.7_flash_mixed_num_tokens256",
+      "provider": "vllm",
+      "parameters": {
+        "N": 1536,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0177,
+          "std_ms": 0.0003,
+          "min_ms": 0.0172,
+          "max_ms": 0.0181
+        },
+        "throughput": {
+          "gflops": 111.18,
+          "bandwidth_gb_s": 133.42
+        },
+        "theory": {
+          "flops": 1966080,
+          "bytes": 2359296,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "glm_4.7_flash_prefill_num_tokens512",
+      "provider": "vllm",
+      "parameters": {
+        "N": 1536,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0175,
+          "std_ms": 0.0003,
+          "min_ms": 0.0171,
+          "max_ms": 0.0181
+        },
+        "throughput": {
+          "gflops": 225.3,
+          "bandwidth_gb_s": 270.36
+        },
+        "theory": {
+          "flops": 3932160,
+          "bytes": 4718592,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "glm_4.7_flash_prefill_num_tokens1024",
+      "provider": "vllm",
+      "parameters": {
+        "N": 1536,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0183,
+          "std_ms": 0.0003,
+          "min_ms": 0.0177,
+          "max_ms": 0.0188
+        },
+        "throughput": {
+          "gflops": 429.5,
+          "bandwidth_gb_s": 515.4
+        },
+        "theory": {
+          "flops": 7864320,
+          "bytes": 9437184,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "glm_4.7_flash_prefill_num_tokens2048",
+      "provider": "vllm",
+      "parameters": {
+        "N": 1536,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0196,
+          "std_ms": 0.0017,
+          "min_ms": 0.0185,
+          "max_ms": 0.0244
+        },
+        "throughput": {
+          "gflops": 800.78,
+          "bandwidth_gb_s": 960.94
+        },
+        "theory": {
+          "flops": 15728640,
+          "bytes": 18874368,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "glm_4.7_flash_prefill_num_tokens4096",
+      "provider": "vllm",
+      "parameters": {
+        "N": 1536,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0235,
+          "std_ms": 0.0003,
+          "min_ms": 0.0231,
+          "max_ms": 0.0238
+        },
+        "throughput": {
+          "gflops": 1336.92,
+          "bandwidth_gb_s": 1604.31
+        },
+        "theory": {
+          "flops": 31457280,
+          "bytes": 37748736,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.5_9b_decode_num_tokens1",
+      "provider": "vllm",
+      "parameters": {
+        "N": 6144,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0179,
+          "std_ms": 0.0005,
+          "min_ms": 0.0171,
+          "max_ms": 0.0186
+        },
+        "throughput": {
+          "gflops": 1.71,
+          "bandwidth_gb_s": 2.05
+        },
+        "theory": {
+          "flops": 30720,
+          "bytes": 36864,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.5_9b_decode_num_tokens8",
+      "provider": "vllm",
+      "parameters": {
+        "N": 6144,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0175,
+          "std_ms": 0.0002,
+          "min_ms": 0.0171,
+          "max_ms": 0.0178
+        },
+        "throughput": {
+          "gflops": 14.03,
+          "bandwidth_gb_s": 16.83
+        },
+        "theory": {
+          "flops": 245760,
+          "bytes": 294912,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.5_9b_decode_num_tokens32",
+      "provider": "vllm",
+      "parameters": {
+        "N": 6144,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0178,
+          "std_ms": 0.0004,
+          "min_ms": 0.0174,
+          "max_ms": 0.0187
+        },
+        "throughput": {
+          "gflops": 55.19,
+          "bandwidth_gb_s": 66.23
+        },
+        "theory": {
+          "flops": 983040,
+          "bytes": 1179648,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.5_9b_decode_num_tokens64",
+      "provider": "vllm",
+      "parameters": {
+        "N": 6144,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.018,
+          "std_ms": 0.0004,
+          "min_ms": 0.0175,
+          "max_ms": 0.0186
+        },
+        "throughput": {
+          "gflops": 109.13,
+          "bandwidth_gb_s": 130.96
+        },
+        "theory": {
+          "flops": 1966080,
+          "bytes": 2359296,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.5_9b_mixed_num_tokens128",
+      "provider": "vllm",
+      "parameters": {
+        "N": 6144,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0181,
+          "std_ms": 0.0004,
+          "min_ms": 0.0172,
+          "max_ms": 0.0188
+        },
+        "throughput": {
+          "gflops": 217.18,
+          "bandwidth_gb_s": 260.62
+        },
+        "theory": {
+          "flops": 3932160,
+          "bytes": 4718592,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.5_9b_mixed_num_tokens256",
+      "provider": "vllm",
+      "parameters": {
+        "N": 6144,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0184,
+          "std_ms": 0.0002,
+          "min_ms": 0.0181,
+          "max_ms": 0.0188
+        },
+        "throughput": {
+          "gflops": 426.96,
+          "bandwidth_gb_s": 512.36
+        },
+        "theory": {
+          "flops": 7864320,
+          "bytes": 9437184,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.5_9b_prefill_num_tokens512",
+      "provider": "vllm",
+      "parameters": {
+        "N": 6144,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.019,
+          "std_ms": 0.0003,
+          "min_ms": 0.0184,
+          "max_ms": 0.0193
+        },
+        "throughput": {
+          "gflops": 829.99,
+          "bandwidth_gb_s": 995.99
+        },
+        "theory": {
+          "flops": 15728640,
+          "bytes": 18874368,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.5_9b_prefill_num_tokens1024",
+      "provider": "vllm",
+      "parameters": {
+        "N": 6144,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0243,
+          "std_ms": 0.0004,
+          "min_ms": 0.024,
+          "max_ms": 0.0251
+        },
+        "throughput": {
+          "gflops": 1292.96,
+          "bandwidth_gb_s": 1551.56
+        },
+        "theory": {
+          "flops": 31457280,
+          "bytes": 37748736,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.5_9b_prefill_num_tokens2048",
+      "provider": "vllm",
+      "parameters": {
+        "N": 6144,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0412,
+          "std_ms": 0.0006,
+          "min_ms": 0.0406,
+          "max_ms": 0.0425
+        },
+        "throughput": {
+          "gflops": 1526.7,
+          "bandwidth_gb_s": 1832.04
+        },
+        "theory": {
+          "flops": 62914560,
+          "bytes": 75497472,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.5_9b_prefill_num_tokens4096",
+      "provider": "vllm",
+      "parameters": {
+        "N": 6144,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0693,
+          "std_ms": 0.0005,
+          "min_ms": 0.0685,
+          "max_ms": 0.07
+        },
+        "throughput": {
+          "gflops": 1816.74,
+          "bandwidth_gb_s": 2180.09
+        },
+        "theory": {
+          "flops": 125829120,
+          "bytes": 150994944,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_27b_decode_num_tokens1",
+      "provider": "vllm",
+      "parameters": {
+        "N": 8704,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0185,
+          "std_ms": 0.0019,
+          "min_ms": 0.0174,
+          "max_ms": 0.0236
+        },
+        "throughput": {
+          "gflops": 2.35,
+          "bandwidth_gb_s": 2.83
+        },
+        "theory": {
+          "flops": 43520,
+          "bytes": 52224,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_27b_decode_num_tokens8",
+      "provider": "vllm",
+      "parameters": {
+        "N": 8704,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0177,
+          "std_ms": 0.0006,
+          "min_ms": 0.0171,
+          "max_ms": 0.0191
+        },
+        "throughput": {
+          "gflops": 19.67,
+          "bandwidth_gb_s": 23.6
+        },
+        "theory": {
+          "flops": 348160,
+          "bytes": 417792,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_27b_decode_num_tokens32",
+      "provider": "vllm",
+      "parameters": {
+        "N": 8704,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0177,
+          "std_ms": 0.0002,
+          "min_ms": 0.0173,
+          "max_ms": 0.018
+        },
+        "throughput": {
+          "gflops": 78.9,
+          "bandwidth_gb_s": 94.68
+        },
+        "theory": {
+          "flops": 1392640,
+          "bytes": 1671168,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_27b_decode_num_tokens64",
+      "provider": "vllm",
+      "parameters": {
+        "N": 8704,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0177,
+          "std_ms": 0.0003,
+          "min_ms": 0.0174,
+          "max_ms": 0.0184
+        },
+        "throughput": {
+          "gflops": 157.62,
+          "bandwidth_gb_s": 189.15
+        },
+        "theory": {
+          "flops": 2785280,
+          "bytes": 3342336,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_27b_mixed_num_tokens128",
+      "provider": "vllm",
+      "parameters": {
+        "N": 8704,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0183,
+          "std_ms": 0.0004,
+          "min_ms": 0.0179,
+          "max_ms": 0.019
+        },
+        "throughput": {
+          "gflops": 303.96,
+          "bandwidth_gb_s": 364.76
+        },
+        "theory": {
+          "flops": 5570560,
+          "bytes": 6684672,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_27b_mixed_num_tokens256",
+      "provider": "vllm",
+      "parameters": {
+        "N": 8704,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.019,
+          "std_ms": 0.0002,
+          "min_ms": 0.0186,
+          "max_ms": 0.0194
+        },
+        "throughput": {
+          "gflops": 585.14,
+          "bandwidth_gb_s": 702.17
+        },
+        "theory": {
+          "flops": 11141120,
+          "bytes": 13369344,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_27b_prefill_num_tokens512",
+      "provider": "vllm",
+      "parameters": {
+        "N": 8704,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0227,
+          "std_ms": 0.0003,
+          "min_ms": 0.0223,
+          "max_ms": 0.0231
+        },
+        "throughput": {
+          "gflops": 980.46,
+          "bandwidth_gb_s": 1176.55
+        },
+        "theory": {
+          "flops": 22282240,
+          "bytes": 26738688,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_27b_prefill_num_tokens1024",
+      "provider": "vllm",
+      "parameters": {
+        "N": 8704,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0358,
+          "std_ms": 0.0007,
+          "min_ms": 0.0351,
+          "max_ms": 0.0376
+        },
+        "throughput": {
+          "gflops": 1245.76,
+          "bandwidth_gb_s": 1494.92
+        },
+        "theory": {
+          "flops": 44564480,
+          "bytes": 53477376,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_27b_prefill_num_tokens2048",
+      "provider": "vllm",
+      "parameters": {
+        "N": 8704,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0583,
+          "std_ms": 0.0016,
+          "min_ms": 0.0565,
+          "max_ms": 0.0619
+        },
+        "throughput": {
+          "gflops": 1528.86,
+          "bandwidth_gb_s": 1834.63
+        },
+        "theory": {
+          "flops": 89128960,
+          "bytes": 106954752,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_27b_prefill_num_tokens4096",
+      "provider": "vllm",
+      "parameters": {
+        "N": 8704,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.102,
+          "std_ms": 0.0006,
+          "min_ms": 0.1012,
+          "max_ms": 0.1034
+        },
+        "throughput": {
+          "gflops": 1747.57,
+          "bandwidth_gb_s": 2097.09
+        },
+        "theory": {
+          "flops": 178257920,
+          "bytes": 213909504,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_35b_a3b_decode_num_tokens1",
+      "provider": "vllm",
+      "parameters": {
+        "N": 512,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0185,
+          "std_ms": 0.0009,
+          "min_ms": 0.0177,
+          "max_ms": 0.0209
+        },
+        "throughput": {
+          "gflops": 0.14,
+          "bandwidth_gb_s": 0.17
+        },
+        "theory": {
+          "flops": 2560,
+          "bytes": 3072,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_35b_a3b_decode_num_tokens8",
+      "provider": "vllm",
+      "parameters": {
+        "N": 512,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.018,
+          "std_ms": 0.0005,
+          "min_ms": 0.0176,
+          "max_ms": 0.0193
+        },
+        "throughput": {
+          "gflops": 1.14,
+          "bandwidth_gb_s": 1.37
+        },
+        "theory": {
+          "flops": 20480,
+          "bytes": 24576,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_35b_a3b_decode_num_tokens32",
+      "provider": "vllm",
+      "parameters": {
+        "N": 512,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0181,
+          "std_ms": 0.0004,
+          "min_ms": 0.0176,
+          "max_ms": 0.0187
+        },
+        "throughput": {
+          "gflops": 4.54,
+          "bandwidth_gb_s": 5.44
+        },
+        "theory": {
+          "flops": 81920,
+          "bytes": 98304,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_35b_a3b_decode_num_tokens64",
+      "provider": "vllm",
+      "parameters": {
+        "N": 512,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0178,
+          "std_ms": 0.0005,
+          "min_ms": 0.0173,
+          "max_ms": 0.0186
+        },
+        "throughput": {
+          "gflops": 9.22,
+          "bandwidth_gb_s": 11.06
+        },
+        "theory": {
+          "flops": 163840,
+          "bytes": 196608,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_35b_a3b_mixed_num_tokens128",
+      "provider": "vllm",
+      "parameters": {
+        "N": 512,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0179,
+          "std_ms": 0.0003,
+          "min_ms": 0.0174,
+          "max_ms": 0.0184
+        },
+        "throughput": {
+          "gflops": 18.32,
+          "bandwidth_gb_s": 21.98
+        },
+        "theory": {
+          "flops": 327680,
+          "bytes": 393216,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_35b_a3b_mixed_num_tokens256",
+      "provider": "vllm",
+      "parameters": {
+        "N": 512,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0184,
+          "std_ms": 0.0019,
+          "min_ms": 0.0174,
+          "max_ms": 0.0238
+        },
+        "throughput": {
+          "gflops": 35.54,
+          "bandwidth_gb_s": 42.65
+        },
+        "theory": {
+          "flops": 655360,
+          "bytes": 786432,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_35b_a3b_prefill_num_tokens512",
+      "provider": "vllm",
+      "parameters": {
+        "N": 512,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0181,
+          "std_ms": 0.0004,
+          "min_ms": 0.0177,
+          "max_ms": 0.0189
+        },
+        "throughput": {
+          "gflops": 72.27,
+          "bandwidth_gb_s": 86.72
+        },
+        "theory": {
+          "flops": 1310720,
+          "bytes": 1572864,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_35b_a3b_prefill_num_tokens1024",
+      "provider": "vllm",
+      "parameters": {
+        "N": 512,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0176,
+          "std_ms": 0.0003,
+          "min_ms": 0.0172,
+          "max_ms": 0.0183
+        },
+        "throughput": {
+          "gflops": 148.73,
+          "bandwidth_gb_s": 178.47
+        },
+        "theory": {
+          "flops": 2621440,
+          "bytes": 3145728,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_35b_a3b_prefill_num_tokens2048",
+      "provider": "vllm",
+      "parameters": {
+        "N": 512,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0177,
+          "std_ms": 0.0003,
+          "min_ms": 0.0172,
+          "max_ms": 0.0179
+        },
+        "throughput": {
+          "gflops": 296.87,
+          "bandwidth_gb_s": 356.24
+        },
+        "theory": {
+          "flops": 5242880,
+          "bytes": 6291456,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.silu_and_mul (adapted)",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_35b_a3b_prefill_num_tokens4096",
+      "provider": "vllm",
+      "parameters": {
+        "N": 512,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0187,
+          "std_ms": 0.0009,
+          "min_ms": 0.018,
+          "max_ms": 0.021
+        },
+        "throughput": {
+          "gflops": 559.75,
+          "bandwidth_gb_s": 671.7
+        },
+        "theory": {
+          "flops": 10485760,
+          "bytes": 12582912,
           "arithmetic_intensity": 0.83
         }
       },

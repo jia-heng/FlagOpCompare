@@ -107,13 +107,19 @@ class VLLMProvider(BaseProvider):
             "cp_gather_indexer_k_quant_cache": (self._load_cp_gather_indexer, False),
             "fp8_fp4_paged_mqa_logits": (self._load_fp8_fp4_paged_mqa_logits, False),
 
-            # === 需要适配器（3个）===
+            # === 需要适配器（4个）===
             "swiglu": (self._load_swiglu, True),
             "silu_and_mul_with_clamp": (self._load_silu_and_mul_with_clamp, True),
             "flash_mla_with_kvcache_fp8": (self._load_flash_mla_with_kvcache_fp8, True),
+            "grouped_topk": (self._load_grouped_topk, True),
 
             # === torch 原生对应（1个）===
             "group_gemm": (self._load_group_gemm, False),
+
+            # === GDN 三方对比 (共用同一个 vLLM baseline) ===
+            "chunk_gated_delta_rule_flaggems_vllm": (self._load_chunk_gated_delta_rule, True),
+            "chunk_gated_delta_rule_flag_attn": (self._load_chunk_gated_delta_rule, True),
+            "chunk_gated_delta_rule_flag_gems": (self._load_chunk_gated_delta_rule, True),
 
             # === vLLM 无对应（1个）===
             "flash_mla": (None, False),  # Prefill MLA，vLLM无单算子等价
@@ -179,7 +185,7 @@ class VLLMProvider(BaseProvider):
             return None, {}
         return self._vllm_mhc.mhc_post, {
             "source": "vllm.model_executor.layers.mhc.mhc_post",
-            "type": "triton"
+            "type": "tilelang"
         }
 
     def _load_mhc_pre(self):
@@ -187,7 +193,7 @@ class VLLMProvider(BaseProvider):
             return None, {}
         return self._vllm_mhc.mhc_pre, {
             "source": "vllm.model_executor.layers.mhc.mhc_pre",
-            "type": "triton"
+            "type": "tilelang"
         }
 
     def _load_pack_seq_triton(self):
@@ -406,6 +412,26 @@ class VLLMProvider(BaseProvider):
             "type": "cuda"
         }
 
+    def _load_grouped_topk(self):
+        """flaggems: n_group; vllm: num_expert_group — 参数名不同"""
+        if self._vllm_ops is None:
+            return None, {}
+
+        vllm_fn = self._vllm_ops.grouped_topk
+
+        def wrapper(scores, n_group, topk_group, topk, renormalize,
+                    routed_scaling_factor, bias, scoring_func=0, **kwargs):
+            return vllm_fn(scores, num_expert_group=n_group,
+                          topk_group=topk_group, topk=topk,
+                          renormalize=renormalize,
+                          routed_scaling_factor=routed_scaling_factor,
+                          bias=bias, scoring_func=scoring_func)
+
+        return wrapper, {
+            "source": "vllm._custom_ops.grouped_topk (adapted)",
+            "type": "cuda"
+        }
+
     def _load_group_gemm(self):
         """torch._grouped_mm — 签名与 flag_gems.group_mm(A, B, offs) 一致"""
         def wrapper(A, B, offs):
@@ -414,4 +440,38 @@ class VLLMProvider(BaseProvider):
         return wrapper, {
             "source": "torch._grouped_mm (CUTLASS)",
             "type": "cutlass"
+        }
+
+    def _load_chunk_gated_delta_rule(self):
+        """Baseline: flaggems_vllm non-TLE fallback path
+
+        通过 output_final_state=False 强制走 flaggems_vllm 的 non-TLE 路径
+        (即普通 chunk_gated_delta_rule_fwd)，作为 TLE 优化前的 baseline。
+        """
+        try:
+            from flaggems_vllm.ops.chunk_gated_delta_rule import (
+                chunk_gated_delta_rule as fgv_fn,
+            )
+        except ImportError:
+            return None, {"error": "Cannot import flaggems_vllm.ops.chunk_gated_delta_rule"}
+
+        def wrapper(q, k, v, beta, g, BT=64, initial_state=None,
+                    output_final_state=True, cu_seqlens=None,
+                    head_first=False, scale=None,
+                    use_qk_l2norm_in_kernel=False, **kwargs):
+            # 强制 output_final_state=False → 绕过 TLE 路径，走 non-TLE fallback
+            return fgv_fn(
+                q=q, k=k, v=v, beta=beta, g=g,
+                BT=BT,
+                initial_state=initial_state,
+                output_final_state=False,
+                cu_seqlens=cu_seqlens,
+                head_first=head_first,
+                scale=scale,
+                use_qk_l2norm_in_kernel=use_qk_l2norm_in_kernel,
+            )
+
+        return wrapper, {
+            "source": "flaggems_vllm non-TLE fallback (output_final_state=False)",
+            "type": "triton"
         }

@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "timestamp": "2026-08-24T03:27:43.171081",
+    "timestamp": "2026-08-26T06:42:51.539620",
     "provider": "flagos",
     "num_operators": 1,
-    "num_workloads": 4
+    "num_workloads": 60
   },
   "environment": {
     "python_version": "3.12.13",
@@ -17,27 +17,27 @@
     {
       "operator": "swiglu",
       "definition": "swiglu",
-      "workload": "llama3_ffn_small_batch",
+      "workload": "deepseek_v3.2_decode_num_tokens1",
       "provider": "flagos",
       "parameters": {
-        "M": 128,
-        "N": 7168,
-        "dtype": "bfloat16"
+        "N": 2048,
+        "dtype": "bf16",
+        "num_tokens": 1
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0359,
-          "std_ms": 0.0036,
-          "min_ms": 0.0324,
-          "max_ms": 0.0584
+          "mean_ms": 0.0462,
+          "std_ms": 0.0111,
+          "min_ms": 0.0382,
+          "max_ms": 0.0733
         },
         "throughput": {
-          "gflops": 127.81,
-          "bandwidth_gb_s": 153.37
+          "gflops": 0.22,
+          "bandwidth_gb_s": 0.27
         },
         "theory": {
-          "flops": 4587520,
-          "bytes": 5505024,
+          "flops": 10240,
+          "bytes": 12288,
           "arithmetic_intensity": 0.83
         }
       },
@@ -49,27 +49,155 @@
     {
       "operator": "swiglu",
       "definition": "swiglu",
-      "workload": "llama3_ffn_large_batch",
+      "workload": "deepseek_v3.2_decode_num_tokens8",
       "provider": "flagos",
       "parameters": {
-        "M": 2048,
-        "N": 7168,
-        "dtype": "bfloat16"
+        "N": 2048,
+        "dtype": "bf16",
+        "num_tokens": 8
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0567,
+          "mean_ms": 0.0423,
+          "std_ms": 0.0044,
+          "min_ms": 0.0384,
+          "max_ms": 0.0535
+        },
+        "throughput": {
+          "gflops": 1.94,
+          "bandwidth_gb_s": 2.32
+        },
+        "theory": {
+          "flops": 81920,
+          "bytes": 98304,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v3.2_decode_num_tokens32",
+      "provider": "flagos",
+      "parameters": {
+        "N": 2048,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0395,
+          "std_ms": 0.0035,
+          "min_ms": 0.0365,
+          "max_ms": 0.0476
+        },
+        "throughput": {
+          "gflops": 8.3,
+          "bandwidth_gb_s": 9.96
+        },
+        "theory": {
+          "flops": 327680,
+          "bytes": 393216,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v3.2_decode_num_tokens64",
+      "provider": "flagos",
+      "parameters": {
+        "N": 2048,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0375,
+          "std_ms": 0.0011,
+          "min_ms": 0.0356,
+          "max_ms": 0.0398
+        },
+        "throughput": {
+          "gflops": 17.5,
+          "bandwidth_gb_s": 20.99
+        },
+        "theory": {
+          "flops": 655360,
+          "bytes": 786432,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v3.2_mixed_num_tokens128",
+      "provider": "flagos",
+      "parameters": {
+        "N": 2048,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0375,
+          "std_ms": 0.0028,
+          "min_ms": 0.0353,
+          "max_ms": 0.0445
+        },
+        "throughput": {
+          "gflops": 34.94,
+          "bandwidth_gb_s": 41.93
+        },
+        "theory": {
+          "flops": 1310720,
+          "bytes": 1572864,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v3.2_mixed_num_tokens256",
+      "provider": "flagos",
+      "parameters": {
+        "N": 2048,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0371,
           "std_ms": 0.0019,
-          "min_ms": 0.0548,
-          "max_ms": 0.0685
+          "min_ms": 0.0343,
+          "max_ms": 0.0412
         },
         "throughput": {
-          "gflops": 1293.81,
-          "bandwidth_gb_s": 1552.57
+          "gflops": 70.58,
+          "bandwidth_gb_s": 84.7
         },
         "theory": {
-          "flops": 73400320,
-          "bytes": 88080384,
+          "flops": 2621440,
+          "bytes": 3145728,
           "arithmetic_intensity": 0.83
         }
       },
@@ -81,27 +209,1627 @@
     {
       "operator": "swiglu",
       "definition": "swiglu",
-      "workload": "qwen_ffn_prefill",
+      "workload": "deepseek_v3.2_prefill_num_tokens512",
       "provider": "flagos",
       "parameters": {
-        "M": 1024,
-        "N": 5504,
-        "dtype": "bfloat16"
+        "N": 2048,
+        "dtype": "bf16",
+        "num_tokens": 512
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0349,
+          "mean_ms": 0.0355,
+          "std_ms": 0.0012,
+          "min_ms": 0.0342,
+          "max_ms": 0.038
+        },
+        "throughput": {
+          "gflops": 147.5,
+          "bandwidth_gb_s": 177.0
+        },
+        "theory": {
+          "flops": 5242880,
+          "bytes": 6291456,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v3.2_prefill_num_tokens1024",
+      "provider": "flagos",
+      "parameters": {
+        "N": 2048,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0364,
+          "std_ms": 0.0007,
+          "min_ms": 0.0351,
+          "max_ms": 0.0373
+        },
+        "throughput": {
+          "gflops": 287.77,
+          "bandwidth_gb_s": 345.32
+        },
+        "theory": {
+          "flops": 10485760,
+          "bytes": 12582912,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v3.2_prefill_num_tokens2048",
+      "provider": "flagos",
+      "parameters": {
+        "N": 2048,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0369,
+          "std_ms": 0.0012,
+          "min_ms": 0.0354,
+          "max_ms": 0.0392
+        },
+        "throughput": {
+          "gflops": 568.59,
+          "bandwidth_gb_s": 682.31
+        },
+        "theory": {
+          "flops": 20971520,
+          "bytes": 25165824,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v3.2_prefill_num_tokens4096",
+      "provider": "flagos",
+      "parameters": {
+        "N": 2048,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0451,
+          "std_ms": 0.0024,
+          "min_ms": 0.0423,
+          "max_ms": 0.0511
+        },
+        "throughput": {
+          "gflops": 929.72,
+          "bandwidth_gb_s": 1115.66
+        },
+        "theory": {
+          "flops": 41943040,
+          "bytes": 50331648,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v4_pro_decode_num_tokens1",
+      "provider": "flagos",
+      "parameters": {
+        "N": 3072,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0366,
+          "std_ms": 0.0024,
+          "min_ms": 0.0346,
+          "max_ms": 0.0428
+        },
+        "throughput": {
+          "gflops": 0.42,
+          "bandwidth_gb_s": 0.5
+        },
+        "theory": {
+          "flops": 15360,
+          "bytes": 18432,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v4_pro_decode_num_tokens8",
+      "provider": "flagos",
+      "parameters": {
+        "N": 3072,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0352,
+          "std_ms": 0.001,
+          "min_ms": 0.0342,
+          "max_ms": 0.0375
+        },
+        "throughput": {
+          "gflops": 3.5,
+          "bandwidth_gb_s": 4.19
+        },
+        "theory": {
+          "flops": 122880,
+          "bytes": 147456,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v4_pro_decode_num_tokens32",
+      "provider": "flagos",
+      "parameters": {
+        "N": 3072,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0356,
+          "std_ms": 0.0006,
+          "min_ms": 0.0347,
+          "max_ms": 0.0366
+        },
+        "throughput": {
+          "gflops": 13.81,
+          "bandwidth_gb_s": 16.57
+        },
+        "theory": {
+          "flops": 491520,
+          "bytes": 589824,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v4_pro_decode_num_tokens64",
+      "provider": "flagos",
+      "parameters": {
+        "N": 3072,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0361,
+          "std_ms": 0.0023,
+          "min_ms": 0.033,
+          "max_ms": 0.0406
+        },
+        "throughput": {
+          "gflops": 27.26,
+          "bandwidth_gb_s": 32.71
+        },
+        "theory": {
+          "flops": 983040,
+          "bytes": 1179648,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v4_pro_mixed_num_tokens128",
+      "provider": "flagos",
+      "parameters": {
+        "N": 3072,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0351,
+          "std_ms": 0.0008,
+          "min_ms": 0.0342,
+          "max_ms": 0.0369
+        },
+        "throughput": {
+          "gflops": 56.0,
+          "bandwidth_gb_s": 67.2
+        },
+        "theory": {
+          "flops": 1966080,
+          "bytes": 2359296,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v4_pro_mixed_num_tokens256",
+      "provider": "flagos",
+      "parameters": {
+        "N": 3072,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0344,
+          "std_ms": 0.001,
+          "min_ms": 0.0332,
+          "max_ms": 0.0366
+        },
+        "throughput": {
+          "gflops": 114.38,
+          "bandwidth_gb_s": 137.26
+        },
+        "theory": {
+          "flops": 3932160,
+          "bytes": 4718592,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v4_pro_prefill_num_tokens512",
+      "provider": "flagos",
+      "parameters": {
+        "N": 3072,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.035,
+          "std_ms": 0.0022,
+          "min_ms": 0.0331,
+          "max_ms": 0.0392
+        },
+        "throughput": {
+          "gflops": 224.97,
+          "bandwidth_gb_s": 269.97
+        },
+        "theory": {
+          "flops": 7864320,
+          "bytes": 9437184,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v4_pro_prefill_num_tokens1024",
+      "provider": "flagos",
+      "parameters": {
+        "N": 3072,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.034,
+          "std_ms": 0.0008,
+          "min_ms": 0.0331,
+          "max_ms": 0.0357
+        },
+        "throughput": {
+          "gflops": 462.35,
+          "bandwidth_gb_s": 554.82
+        },
+        "theory": {
+          "flops": 15728640,
+          "bytes": 18874368,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v4_pro_prefill_num_tokens2048",
+      "provider": "flagos",
+      "parameters": {
+        "N": 3072,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0361,
+          "std_ms": 0.0008,
+          "min_ms": 0.0348,
+          "max_ms": 0.0373
+        },
+        "throughput": {
+          "gflops": 872.03,
+          "bandwidth_gb_s": 1046.44
+        },
+        "theory": {
+          "flops": 31457280,
+          "bytes": 37748736,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "deepseek_v4_pro_prefill_num_tokens4096",
+      "provider": "flagos",
+      "parameters": {
+        "N": 3072,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0547,
+          "std_ms": 0.0022,
+          "min_ms": 0.0526,
+          "max_ms": 0.0598
+        },
+        "throughput": {
+          "gflops": 1149.75,
+          "bandwidth_gb_s": 1379.71
+        },
+        "theory": {
+          "flops": 62914560,
+          "bytes": 75497472,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "glm_4.7_flash_decode_num_tokens1",
+      "provider": "flagos",
+      "parameters": {
+        "N": 1536,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0357,
+          "std_ms": 0.0011,
+          "min_ms": 0.0344,
+          "max_ms": 0.038
+        },
+        "throughput": {
+          "gflops": 0.22,
+          "bandwidth_gb_s": 0.26
+        },
+        "theory": {
+          "flops": 7680,
+          "bytes": 9216,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "glm_4.7_flash_decode_num_tokens8",
+      "provider": "flagos",
+      "parameters": {
+        "N": 1536,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.037,
+          "std_ms": 0.004,
+          "min_ms": 0.0336,
+          "max_ms": 0.048
+        },
+        "throughput": {
+          "gflops": 1.66,
+          "bandwidth_gb_s": 1.99
+        },
+        "theory": {
+          "flops": 61440,
+          "bytes": 73728,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "glm_4.7_flash_decode_num_tokens32",
+      "provider": "flagos",
+      "parameters": {
+        "N": 1536,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0355,
+          "std_ms": 0.0018,
+          "min_ms": 0.0336,
+          "max_ms": 0.0395
+        },
+        "throughput": {
+          "gflops": 6.93,
+          "bandwidth_gb_s": 8.32
+        },
+        "theory": {
+          "flops": 245760,
+          "bytes": 294912,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "glm_4.7_flash_decode_num_tokens64",
+      "provider": "flagos",
+      "parameters": {
+        "N": 1536,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0351,
+          "std_ms": 0.0008,
+          "min_ms": 0.0344,
+          "max_ms": 0.0367
+        },
+        "throughput": {
+          "gflops": 13.99,
+          "bandwidth_gb_s": 16.79
+        },
+        "theory": {
+          "flops": 491520,
+          "bytes": 589824,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "glm_4.7_flash_mixed_num_tokens128",
+      "provider": "flagos",
+      "parameters": {
+        "N": 1536,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0345,
+          "std_ms": 0.0009,
+          "min_ms": 0.0332,
+          "max_ms": 0.0361
+        },
+        "throughput": {
+          "gflops": 28.49,
+          "bandwidth_gb_s": 34.19
+        },
+        "theory": {
+          "flops": 983040,
+          "bytes": 1179648,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "glm_4.7_flash_mixed_num_tokens256",
+      "provider": "flagos",
+      "parameters": {
+        "N": 1536,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0345,
+          "std_ms": 0.0013,
+          "min_ms": 0.0327,
+          "max_ms": 0.037
+        },
+        "throughput": {
+          "gflops": 56.98,
+          "bandwidth_gb_s": 68.38
+        },
+        "theory": {
+          "flops": 1966080,
+          "bytes": 2359296,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "glm_4.7_flash_prefill_num_tokens512",
+      "provider": "flagos",
+      "parameters": {
+        "N": 1536,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0357,
+          "std_ms": 0.0013,
+          "min_ms": 0.0344,
+          "max_ms": 0.0379
+        },
+        "throughput": {
+          "gflops": 110.27,
+          "bandwidth_gb_s": 132.32
+        },
+        "theory": {
+          "flops": 3932160,
+          "bytes": 4718592,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "glm_4.7_flash_prefill_num_tokens1024",
+      "provider": "flagos",
+      "parameters": {
+        "N": 1536,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0354,
+          "std_ms": 0.0023,
+          "min_ms": 0.0334,
+          "max_ms": 0.0416
+        },
+        "throughput": {
+          "gflops": 222.43,
+          "bandwidth_gb_s": 266.91
+        },
+        "theory": {
+          "flops": 7864320,
+          "bytes": 9437184,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "glm_4.7_flash_prefill_num_tokens2048",
+      "provider": "flagos",
+      "parameters": {
+        "N": 1536,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0343,
+          "std_ms": 0.002,
+          "min_ms": 0.0318,
+          "max_ms": 0.039
+        },
+        "throughput": {
+          "gflops": 458.17,
+          "bandwidth_gb_s": 549.8
+        },
+        "theory": {
+          "flops": 15728640,
+          "bytes": 18874368,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "glm_4.7_flash_prefill_num_tokens4096",
+      "provider": "flagos",
+      "parameters": {
+        "N": 1536,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0355,
+          "std_ms": 0.0009,
+          "min_ms": 0.0346,
+          "max_ms": 0.037
+        },
+        "throughput": {
+          "gflops": 884.9,
+          "bandwidth_gb_s": 1061.88
+        },
+        "theory": {
+          "flops": 31457280,
+          "bytes": 37748736,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.5_9b_decode_num_tokens1",
+      "provider": "flagos",
+      "parameters": {
+        "N": 6144,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0357,
+          "std_ms": 0.0016,
+          "min_ms": 0.0342,
+          "max_ms": 0.0394
+        },
+        "throughput": {
+          "gflops": 0.86,
+          "bandwidth_gb_s": 1.03
+        },
+        "theory": {
+          "flops": 30720,
+          "bytes": 36864,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.5_9b_decode_num_tokens8",
+      "provider": "flagos",
+      "parameters": {
+        "N": 6144,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0353,
+          "std_ms": 0.0014,
+          "min_ms": 0.0333,
+          "max_ms": 0.0383
+        },
+        "throughput": {
+          "gflops": 6.96,
+          "bandwidth_gb_s": 8.35
+        },
+        "theory": {
+          "flops": 245760,
+          "bytes": 294912,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.5_9b_decode_num_tokens32",
+      "provider": "flagos",
+      "parameters": {
+        "N": 6144,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0357,
+          "std_ms": 0.002,
+          "min_ms": 0.0337,
+          "max_ms": 0.0406
+        },
+        "throughput": {
+          "gflops": 27.54,
+          "bandwidth_gb_s": 33.04
+        },
+        "theory": {
+          "flops": 983040,
+          "bytes": 1179648,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.5_9b_decode_num_tokens64",
+      "provider": "flagos",
+      "parameters": {
+        "N": 6144,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.035,
+          "std_ms": 0.0022,
+          "min_ms": 0.033,
+          "max_ms": 0.0406
+        },
+        "throughput": {
+          "gflops": 56.22,
+          "bandwidth_gb_s": 67.46
+        },
+        "theory": {
+          "flops": 1966080,
+          "bytes": 2359296,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.5_9b_mixed_num_tokens128",
+      "provider": "flagos",
+      "parameters": {
+        "N": 6144,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0344,
+          "std_ms": 0.0014,
+          "min_ms": 0.0328,
+          "max_ms": 0.037
+        },
+        "throughput": {
+          "gflops": 114.34,
+          "bandwidth_gb_s": 137.21
+        },
+        "theory": {
+          "flops": 3932160,
+          "bytes": 4718592,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.5_9b_mixed_num_tokens256",
+      "provider": "flagos",
+      "parameters": {
+        "N": 6144,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0352,
+          "std_ms": 0.0011,
+          "min_ms": 0.0339,
+          "max_ms": 0.0377
+        },
+        "throughput": {
+          "gflops": 223.46,
+          "bandwidth_gb_s": 268.15
+        },
+        "theory": {
+          "flops": 7864320,
+          "bytes": 9437184,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.5_9b_prefill_num_tokens512",
+      "provider": "flagos",
+      "parameters": {
+        "N": 6144,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.035,
+          "std_ms": 0.0016,
+          "min_ms": 0.0331,
+          "max_ms": 0.0386
+        },
+        "throughput": {
+          "gflops": 448.75,
+          "bandwidth_gb_s": 538.5
+        },
+        "theory": {
+          "flops": 15728640,
+          "bytes": 18874368,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.5_9b_prefill_num_tokens1024",
+      "provider": "flagos",
+      "parameters": {
+        "N": 6144,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0346,
+          "std_ms": 0.0007,
+          "min_ms": 0.0335,
+          "max_ms": 0.0356
+        },
+        "throughput": {
+          "gflops": 909.97,
+          "bandwidth_gb_s": 1091.96
+        },
+        "theory": {
+          "flops": 31457280,
+          "bytes": 37748736,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.5_9b_prefill_num_tokens2048",
+      "provider": "flagos",
+      "parameters": {
+        "N": 6144,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0537,
+          "std_ms": 0.0021,
+          "min_ms": 0.0517,
+          "max_ms": 0.0589
+        },
+        "throughput": {
+          "gflops": 1170.91,
+          "bandwidth_gb_s": 1405.1
+        },
+        "theory": {
+          "flops": 62914560,
+          "bytes": 75497472,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.5_9b_prefill_num_tokens4096",
+      "provider": "flagos",
+      "parameters": {
+        "N": 6144,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0791,
+          "std_ms": 0.0018,
+          "min_ms": 0.0772,
+          "max_ms": 0.0835
+        },
+        "throughput": {
+          "gflops": 1590.55,
+          "bandwidth_gb_s": 1908.66
+        },
+        "theory": {
+          "flops": 125829120,
+          "bytes": 150994944,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_27b_decode_num_tokens1",
+      "provider": "flagos",
+      "parameters": {
+        "N": 8704,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0364,
+          "std_ms": 0.0013,
+          "min_ms": 0.0349,
+          "max_ms": 0.0389
+        },
+        "throughput": {
+          "gflops": 1.2,
+          "bandwidth_gb_s": 1.44
+        },
+        "theory": {
+          "flops": 43520,
+          "bytes": 52224,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_27b_decode_num_tokens8",
+      "provider": "flagos",
+      "parameters": {
+        "N": 8704,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.035,
+          "std_ms": 0.0012,
+          "min_ms": 0.0333,
+          "max_ms": 0.0376
+        },
+        "throughput": {
+          "gflops": 9.96,
+          "bandwidth_gb_s": 11.95
+        },
+        "theory": {
+          "flops": 348160,
+          "bytes": 417792,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_27b_decode_num_tokens32",
+      "provider": "flagos",
+      "parameters": {
+        "N": 8704,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0345,
+          "std_ms": 0.0008,
+          "min_ms": 0.033,
+          "max_ms": 0.0362
+        },
+        "throughput": {
+          "gflops": 40.31,
+          "bandwidth_gb_s": 48.37
+        },
+        "theory": {
+          "flops": 1392640,
+          "bytes": 1671168,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_27b_decode_num_tokens64",
+      "provider": "flagos",
+      "parameters": {
+        "N": 8704,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0356,
+          "std_ms": 0.0025,
+          "min_ms": 0.0335,
+          "max_ms": 0.0421
+        },
+        "throughput": {
+          "gflops": 78.17,
+          "bandwidth_gb_s": 93.8
+        },
+        "theory": {
+          "flops": 2785280,
+          "bytes": 3342336,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_27b_mixed_num_tokens128",
+      "provider": "flagos",
+      "parameters": {
+        "N": 8704,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0354,
+          "std_ms": 0.0009,
+          "min_ms": 0.0345,
+          "max_ms": 0.0375
+        },
+        "throughput": {
+          "gflops": 157.55,
+          "bandwidth_gb_s": 189.06
+        },
+        "theory": {
+          "flops": 5570560,
+          "bytes": 6684672,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_27b_mixed_num_tokens256",
+      "provider": "flagos",
+      "parameters": {
+        "N": 8704,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.035,
+          "std_ms": 0.001,
+          "min_ms": 0.0339,
+          "max_ms": 0.0369
+        },
+        "throughput": {
+          "gflops": 318.65,
+          "bandwidth_gb_s": 382.38
+        },
+        "theory": {
+          "flops": 11141120,
+          "bytes": 13369344,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_27b_prefill_num_tokens512",
+      "provider": "flagos",
+      "parameters": {
+        "N": 8704,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0355,
+          "std_ms": 0.0014,
+          "min_ms": 0.0341,
+          "max_ms": 0.0381
+        },
+        "throughput": {
+          "gflops": 627.26,
+          "bandwidth_gb_s": 752.71
+        },
+        "theory": {
+          "flops": 22282240,
+          "bytes": 26738688,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_27b_prefill_num_tokens1024",
+      "provider": "flagos",
+      "parameters": {
+        "N": 8704,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0662,
+          "std_ms": 0.0614,
+          "min_ms": 0.044,
+          "max_ms": 0.2406
+        },
+        "throughput": {
+          "gflops": 673.23,
+          "bandwidth_gb_s": 807.87
+        },
+        "theory": {
+          "flops": 44564480,
+          "bytes": 53477376,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_27b_prefill_num_tokens2048",
+      "provider": "flagos",
+      "parameters": {
+        "N": 8704,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0633,
+          "std_ms": 0.0012,
+          "min_ms": 0.0619,
+          "max_ms": 0.0652
+        },
+        "throughput": {
+          "gflops": 1408.77,
+          "bandwidth_gb_s": 1690.52
+        },
+        "theory": {
+          "flops": 89128960,
+          "bytes": 106954752,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_27b_prefill_num_tokens4096",
+      "provider": "flagos",
+      "parameters": {
+        "N": 8704,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1016,
+          "std_ms": 0.0011,
+          "min_ms": 0.1001,
+          "max_ms": 0.1038
+        },
+        "throughput": {
+          "gflops": 1755.34,
+          "bandwidth_gb_s": 2106.4
+        },
+        "theory": {
+          "flops": 178257920,
+          "bytes": 213909504,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_35b_a3b_decode_num_tokens1",
+      "provider": "flagos",
+      "parameters": {
+        "N": 512,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0356,
+          "std_ms": 0.0012,
+          "min_ms": 0.0342,
+          "max_ms": 0.0379
+        },
+        "throughput": {
+          "gflops": 0.07,
+          "bandwidth_gb_s": 0.09
+        },
+        "theory": {
+          "flops": 2560,
+          "bytes": 3072,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_35b_a3b_decode_num_tokens8",
+      "provider": "flagos",
+      "parameters": {
+        "N": 512,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0362,
+          "std_ms": 0.0017,
+          "min_ms": 0.0344,
+          "max_ms": 0.039
+        },
+        "throughput": {
+          "gflops": 0.57,
+          "bandwidth_gb_s": 0.68
+        },
+        "theory": {
+          "flops": 20480,
+          "bytes": 24576,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_35b_a3b_decode_num_tokens32",
+      "provider": "flagos",
+      "parameters": {
+        "N": 512,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0376,
+          "std_ms": 0.0034,
+          "min_ms": 0.035,
+          "max_ms": 0.0458
+        },
+        "throughput": {
+          "gflops": 2.18,
+          "bandwidth_gb_s": 2.61
+        },
+        "theory": {
+          "flops": 81920,
+          "bytes": 98304,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_35b_a3b_decode_num_tokens64",
+      "provider": "flagos",
+      "parameters": {
+        "N": 512,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0342,
+          "std_ms": 0.0009,
+          "min_ms": 0.0324,
+          "max_ms": 0.0358
+        },
+        "throughput": {
+          "gflops": 4.8,
+          "bandwidth_gb_s": 5.75
+        },
+        "theory": {
+          "flops": 163840,
+          "bytes": 196608,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_35b_a3b_mixed_num_tokens128",
+      "provider": "flagos",
+      "parameters": {
+        "N": 512,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0342,
+          "std_ms": 0.0011,
+          "min_ms": 0.0326,
+          "max_ms": 0.0361
+        },
+        "throughput": {
+          "gflops": 9.58,
+          "bandwidth_gb_s": 11.5
+        },
+        "theory": {
+          "flops": 327680,
+          "bytes": 393216,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_35b_a3b_mixed_num_tokens256",
+      "provider": "flagos",
+      "parameters": {
+        "N": 512,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0342,
+          "std_ms": 0.0013,
+          "min_ms": 0.033,
+          "max_ms": 0.0375
+        },
+        "throughput": {
+          "gflops": 19.15,
+          "bandwidth_gb_s": 22.98
+        },
+        "theory": {
+          "flops": 655360,
+          "bytes": 786432,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_35b_a3b_prefill_num_tokens512",
+      "provider": "flagos",
+      "parameters": {
+        "N": 512,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0355,
           "std_ms": 0.0015,
-          "min_ms": 0.0329,
-          "max_ms": 0.043
+          "min_ms": 0.0336,
+          "max_ms": 0.0381
         },
         "throughput": {
-          "gflops": 806.54,
-          "bandwidth_gb_s": 967.84
+          "gflops": 36.91,
+          "bandwidth_gb_s": 44.29
         },
         "theory": {
-          "flops": 28180480,
-          "bytes": 33816576,
+          "flops": 1310720,
+          "bytes": 1572864,
           "arithmetic_intensity": 0.83
         }
       },
@@ -113,27 +1841,91 @@
     {
       "operator": "swiglu",
       "definition": "swiglu",
-      "workload": "qwen_ffn_decode",
+      "workload": "qwen3.6_35b_a3b_prefill_num_tokens1024",
       "provider": "flagos",
       "parameters": {
-        "M": 32,
-        "N": 5504,
-        "dtype": "bfloat16"
+        "N": 512,
+        "dtype": "bf16",
+        "num_tokens": 1024
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0449,
-          "std_ms": 0.1022,
-          "min_ms": 0.0316,
-          "max_ms": 1.0569
+          "mean_ms": 0.0342,
+          "std_ms": 0.0011,
+          "min_ms": 0.0329,
+          "max_ms": 0.0365
         },
         "throughput": {
-          "gflops": 19.62,
-          "bandwidth_gb_s": 23.54
+          "gflops": 76.63,
+          "bandwidth_gb_s": 91.96
         },
         "theory": {
-          "flops": 880640,
-          "bytes": 1056768,
+          "flops": 2621440,
+          "bytes": 3145728,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_35b_a3b_prefill_num_tokens2048",
+      "provider": "flagos",
+      "parameters": {
+        "N": 512,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0339,
+          "std_ms": 0.0017,
+          "min_ms": 0.0326,
+          "max_ms": 0.0384
+        },
+        "throughput": {
+          "gflops": 154.54,
+          "bandwidth_gb_s": 185.44
+        },
+        "theory": {
+          "flops": 5242880,
+          "bytes": 6291456,
+          "arithmetic_intensity": 0.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.swiglu",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "swiglu",
+      "definition": "swiglu",
+      "workload": "qwen3.6_35b_a3b_prefill_num_tokens4096",
+      "provider": "flagos",
+      "parameters": {
+        "N": 512,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0342,
+          "std_ms": 0.0015,
+          "min_ms": 0.0321,
+          "max_ms": 0.0377
+        },
+        "throughput": {
+          "gflops": 306.16,
+          "bandwidth_gb_s": 367.39
+        },
+        "theory": {
+          "flops": 10485760,
+          "bytes": 12582912,
           "arithmetic_intensity": 0.83
         }
       },

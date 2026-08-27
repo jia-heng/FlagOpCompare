@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "timestamp": "2026-08-24T03:24:28.143387",
+    "timestamp": "2026-08-26T07:54:16.485743",
     "provider": "vllm",
     "num_operators": 1,
-    "num_workloads": 4
+    "num_workloads": 70
   },
   "environment": {
     "python_version": "3.12.13",
@@ -17,27 +17,99 @@
     {
       "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
       "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
-      "workload": "decode_32tokens",
+      "workload": "deepseek_v3.2_decode_num_tokens1",
       "provider": "vllm",
       "parameters": {
+        "hidden_size": 7168,
         "num_heads": 128,
-        "cache_block_size": 64,
-        "max_pos": 8192,
-        "eps": 1e-06,
-        "num_tokens": 32,
-        "num_blocks": 256,
-        "dtype": "bf16"
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 1
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0155,
-          "std_ms": 0.0018,
-          "min_ms": 0.0143,
-          "max_ms": 0.0317
+          "mean_ms": 0.0177,
+          "std_ms": 0.0063,
+          "min_ms": 0.0146,
+          "max_ms": 0.0353
         },
         "throughput": {
-          "gflops": 343.11,
-          "bandwidth_gb_s": 546.72
+          "gflops": 9.35,
+          "bandwidth_gb_s": 14.9
+        },
+        "theory": {
+          "flops": 165696,
+          "bytes": 264024,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v3.2_decode_num_tokens8",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 128,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0151,
+          "std_ms": 0.0009,
+          "min_ms": 0.0144,
+          "max_ms": 0.0175
+        },
+        "throughput": {
+          "gflops": 87.52,
+          "bandwidth_gb_s": 139.46
+        },
+        "theory": {
+          "flops": 1325568,
+          "bytes": 2112192,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v3.2_decode_num_tokens32",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 128,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0154,
+          "std_ms": 0.0004,
+          "min_ms": 0.015,
+          "max_ms": 0.0163
+        },
+        "throughput": {
+          "gflops": 344.48,
+          "bandwidth_gb_s": 548.91
         },
         "theory": {
           "flops": 5302272,
@@ -53,27 +125,63 @@
     {
       "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
       "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
-      "workload": "decode_128tokens",
+      "workload": "deepseek_v3.2_decode_num_tokens64",
       "provider": "vllm",
       "parameters": {
+        "hidden_size": 7168,
         "num_heads": 128,
-        "cache_block_size": 64,
-        "max_pos": 8192,
-        "eps": 1e-06,
-        "num_tokens": 128,
-        "num_blocks": 512,
-        "dtype": "bf16"
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 64
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.0222,
-          "std_ms": 0.0005,
-          "min_ms": 0.0208,
-          "max_ms": 0.0245
+          "mean_ms": 0.0165,
+          "std_ms": 0.0004,
+          "min_ms": 0.016,
+          "max_ms": 0.0173
         },
         "throughput": {
-          "gflops": 955.92,
-          "bandwidth_gb_s": 1523.18
+          "gflops": 641.11,
+          "bandwidth_gb_s": 1021.57
+        },
+        "theory": {
+          "flops": 10604544,
+          "bytes": 16897536,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v3.2_mixed_num_tokens128",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 128,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0221,
+          "std_ms": 0.0003,
+          "min_ms": 0.0216,
+          "max_ms": 0.0225
+        },
+        "throughput": {
+          "gflops": 960.42,
+          "bandwidth_gb_s": 1530.35
         },
         "theory": {
           "flops": 21209088,
@@ -89,27 +197,63 @@
     {
       "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
       "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
-      "workload": "prefill_512tokens",
+      "workload": "deepseek_v3.2_mixed_num_tokens256",
       "provider": "vllm",
       "parameters": {
+        "hidden_size": 7168,
         "num_heads": 128,
-        "cache_block_size": 64,
-        "max_pos": 8192,
-        "eps": 1e-06,
-        "num_tokens": 512,
-        "num_blocks": 1024,
-        "dtype": "bf16"
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0332,
+          "std_ms": 0.0003,
+          "min_ms": 0.0328,
+          "max_ms": 0.0339
+        },
+        "throughput": {
+          "gflops": 1279.51,
+          "bandwidth_gb_s": 2038.8
+        },
+        "theory": {
+          "flops": 42418176,
+          "bytes": 67590144,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v3.2_prefill_num_tokens512",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 128,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 512
       },
       "performance": {
         "device_time": {
           "mean_ms": 0.0678,
-          "std_ms": 0.001,
-          "min_ms": 0.065,
-          "max_ms": 0.0707
+          "std_ms": 0.0007,
+          "min_ms": 0.0665,
+          "max_ms": 0.0693
         },
         "throughput": {
-          "gflops": 1251.57,
-          "bandwidth_gb_s": 1994.28
+          "gflops": 1251.13,
+          "bandwidth_gb_s": 1993.57
         },
         "theory": {
           "flops": 84836352,
@@ -125,31 +269,2243 @@
     {
       "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
       "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
-      "workload": "prefill_2048tokens",
+      "workload": "deepseek_v3.2_prefill_num_tokens1024",
       "provider": "vllm",
       "parameters": {
+        "hidden_size": 7168,
         "num_heads": 128,
-        "cache_block_size": 64,
-        "max_pos": 8192,
-        "eps": 1e-06,
-        "num_tokens": 2048,
-        "num_blocks": 2048,
-        "dtype": "bf16"
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 1024
       },
       "performance": {
         "device_time": {
-          "mean_ms": 0.2361,
-          "std_ms": 0.002,
-          "min_ms": 0.226,
-          "max_ms": 0.2415
+          "mean_ms": 0.1247,
+          "std_ms": 0.0015,
+          "min_ms": 0.1225,
+          "max_ms": 0.1269
         },
         "throughput": {
-          "gflops": 1437.44,
-          "bandwidth_gb_s": 2290.46
+          "gflops": 1360.57,
+          "bandwidth_gb_s": 2167.96
+        },
+        "theory": {
+          "flops": 169672704,
+          "bytes": 270360576,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v3.2_prefill_num_tokens2048",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 128,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2358,
+          "std_ms": 0.0025,
+          "min_ms": 0.231,
+          "max_ms": 0.2388
+        },
+        "throughput": {
+          "gflops": 1439.15,
+          "bandwidth_gb_s": 2293.18
         },
         "theory": {
           "flops": 339345408,
           "bytes": 540721152,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v3.2_prefill_num_tokens4096",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 128,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4582,
+          "std_ms": 0.004,
+          "min_ms": 0.4514,
+          "max_ms": 0.4651
+        },
+        "throughput": {
+          "gflops": 1481.16,
+          "bandwidth_gb_s": 2360.12
+        },
+        "theory": {
+          "flops": 678690816,
+          "bytes": 1081442304,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v4_flash_decode_num_tokens1",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 4096,
+        "num_heads": 64,
+        "q_lora_rank": 1024,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0151,
+          "std_ms": 0.0019,
+          "min_ms": 0.0142,
+          "max_ms": 0.0205
+        },
+        "throughput": {
+          "gflops": 5.52,
+          "bandwidth_gb_s": 8.78
+        },
+        "theory": {
+          "flops": 83648,
+          "bytes": 132952,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v4_flash_decode_num_tokens8",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 4096,
+        "num_heads": 64,
+        "q_lora_rank": 1024,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0145,
+          "std_ms": 0.0004,
+          "min_ms": 0.0138,
+          "max_ms": 0.015
+        },
+        "throughput": {
+          "gflops": 46.15,
+          "bandwidth_gb_s": 73.36
+        },
+        "theory": {
+          "flops": 669184,
+          "bytes": 1063616,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v4_flash_decode_num_tokens32",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 4096,
+        "num_heads": 64,
+        "q_lora_rank": 1024,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0152,
+          "std_ms": 0.0005,
+          "min_ms": 0.0147,
+          "max_ms": 0.0165
+        },
+        "throughput": {
+          "gflops": 175.8,
+          "bandwidth_gb_s": 279.43
+        },
+        "theory": {
+          "flops": 2676736,
+          "bytes": 4254464,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v4_flash_decode_num_tokens64",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 4096,
+        "num_heads": 64,
+        "q_lora_rank": 1024,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0152,
+          "std_ms": 0.0004,
+          "min_ms": 0.0145,
+          "max_ms": 0.016
+        },
+        "throughput": {
+          "gflops": 353.09,
+          "bandwidth_gb_s": 561.22
+        },
+        "theory": {
+          "flops": 5353472,
+          "bytes": 8508928,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v4_flash_mixed_num_tokens128",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 4096,
+        "num_heads": 64,
+        "q_lora_rank": 1024,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0165,
+          "std_ms": 0.0005,
+          "min_ms": 0.016,
+          "max_ms": 0.0177
+        },
+        "throughput": {
+          "gflops": 647.56,
+          "bandwidth_gb_s": 1029.24
+        },
+        "theory": {
+          "flops": 10706944,
+          "bytes": 17017856,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v4_flash_mixed_num_tokens256",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 4096,
+        "num_heads": 64,
+        "q_lora_rank": 1024,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0228,
+          "std_ms": 0.0016,
+          "min_ms": 0.0217,
+          "max_ms": 0.0272
+        },
+        "throughput": {
+          "gflops": 940.79,
+          "bandwidth_gb_s": 1495.31
+        },
+        "theory": {
+          "flops": 21413888,
+          "bytes": 34035712,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v4_flash_prefill_num_tokens512",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 4096,
+        "num_heads": 64,
+        "q_lora_rank": 1024,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0339,
+          "std_ms": 0.0004,
+          "min_ms": 0.0331,
+          "max_ms": 0.0344
+        },
+        "throughput": {
+          "gflops": 1264.04,
+          "bandwidth_gb_s": 2009.1
+        },
+        "theory": {
+          "flops": 42827776,
+          "bytes": 68071424,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v4_flash_prefill_num_tokens1024",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 4096,
+        "num_heads": 64,
+        "q_lora_rank": 1024,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0686,
+          "std_ms": 0.0013,
+          "min_ms": 0.0655,
+          "max_ms": 0.07
+        },
+        "throughput": {
+          "gflops": 1248.19,
+          "bandwidth_gb_s": 1983.9
+        },
+        "theory": {
+          "flops": 85655552,
+          "bytes": 136142848,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v4_flash_prefill_num_tokens2048",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 4096,
+        "num_heads": 64,
+        "q_lora_rank": 1024,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1259,
+          "std_ms": 0.0011,
+          "min_ms": 0.1244,
+          "max_ms": 0.128
+        },
+        "throughput": {
+          "gflops": 1360.93,
+          "bandwidth_gb_s": 2163.09
+        },
+        "theory": {
+          "flops": 171311104,
+          "bytes": 272285696,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v4_flash_prefill_num_tokens4096",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 4096,
+        "num_heads": 64,
+        "q_lora_rank": 1024,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2408,
+          "std_ms": 0.0028,
+          "min_ms": 0.2333,
+          "max_ms": 0.244
+        },
+        "throughput": {
+          "gflops": 1423.02,
+          "bandwidth_gb_s": 2261.78
+        },
+        "theory": {
+          "flops": 342622208,
+          "bytes": 544571392,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v4_pro_decode_num_tokens1",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 128,
+        "q_lora_rank": 1536,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0146,
+          "std_ms": 0.0004,
+          "min_ms": 0.0139,
+          "max_ms": 0.0151
+        },
+        "throughput": {
+          "gflops": 11.33,
+          "bandwidth_gb_s": 18.05
+        },
+        "theory": {
+          "flops": 165696,
+          "bytes": 264024,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v4_pro_decode_num_tokens8",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 128,
+        "q_lora_rank": 1536,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0147,
+          "std_ms": 0.0011,
+          "min_ms": 0.014,
+          "max_ms": 0.0178
+        },
+        "throughput": {
+          "gflops": 90.11,
+          "bandwidth_gb_s": 143.58
+        },
+        "theory": {
+          "flops": 1325568,
+          "bytes": 2112192,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v4_pro_decode_num_tokens32",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 128,
+        "q_lora_rank": 1536,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0149,
+          "std_ms": 0.0003,
+          "min_ms": 0.0146,
+          "max_ms": 0.0154
+        },
+        "throughput": {
+          "gflops": 355.34,
+          "bandwidth_gb_s": 566.21
+        },
+        "theory": {
+          "flops": 5302272,
+          "bytes": 8448768,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v4_pro_decode_num_tokens64",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 128,
+        "q_lora_rank": 1536,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0164,
+          "std_ms": 0.0004,
+          "min_ms": 0.016,
+          "max_ms": 0.0173
+        },
+        "throughput": {
+          "gflops": 644.86,
+          "bandwidth_gb_s": 1027.53
+        },
+        "theory": {
+          "flops": 10604544,
+          "bytes": 16897536,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v4_pro_mixed_num_tokens128",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 128,
+        "q_lora_rank": 1536,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.022,
+          "std_ms": 0.0003,
+          "min_ms": 0.0216,
+          "max_ms": 0.0224
+        },
+        "throughput": {
+          "gflops": 963.07,
+          "bandwidth_gb_s": 1534.58
+        },
+        "theory": {
+          "flops": 21209088,
+          "bytes": 33795072,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v4_pro_mixed_num_tokens256",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 128,
+        "q_lora_rank": 1536,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0332,
+          "std_ms": 0.0002,
+          "min_ms": 0.0328,
+          "max_ms": 0.0335
+        },
+        "throughput": {
+          "gflops": 1278.89,
+          "bandwidth_gb_s": 2037.81
+        },
+        "theory": {
+          "flops": 42418176,
+          "bytes": 67590144,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v4_pro_prefill_num_tokens512",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 128,
+        "q_lora_rank": 1536,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0673,
+          "std_ms": 0.0007,
+          "min_ms": 0.066,
+          "max_ms": 0.0682
+        },
+        "throughput": {
+          "gflops": 1261.3,
+          "bandwidth_gb_s": 2009.79
+        },
+        "theory": {
+          "flops": 84836352,
+          "bytes": 135180288,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v4_pro_prefill_num_tokens1024",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 128,
+        "q_lora_rank": 1536,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1232,
+          "std_ms": 0.0012,
+          "min_ms": 0.1215,
+          "max_ms": 0.1251
+        },
+        "throughput": {
+          "gflops": 1376.78,
+          "bandwidth_gb_s": 2193.8
+        },
+        "theory": {
+          "flops": 169672704,
+          "bytes": 270360576,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v4_pro_prefill_num_tokens2048",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 128,
+        "q_lora_rank": 1536,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2358,
+          "std_ms": 0.0016,
+          "min_ms": 0.234,
+          "max_ms": 0.2383
+        },
+        "throughput": {
+          "gflops": 1439.25,
+          "bandwidth_gb_s": 2293.34
+        },
+        "theory": {
+          "flops": 339345408,
+          "bytes": 540721152,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "deepseek_v4_pro_prefill_num_tokens4096",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 128,
+        "q_lora_rank": 1536,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4612,
+          "std_ms": 0.0029,
+          "min_ms": 0.4579,
+          "max_ms": 0.4664
+        },
+        "throughput": {
+          "gflops": 1471.47,
+          "bandwidth_gb_s": 2344.68
+        },
+        "theory": {
+          "flops": 678690816,
+          "bytes": 1081442304,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "glm_4.7_flash_decode_num_tokens1",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 2048,
+        "num_heads": 20,
+        "q_lora_rank": 768,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0148,
+          "std_ms": 0.0004,
+          "min_ms": 0.0142,
+          "max_ms": 0.0154
+        },
+        "throughput": {
+          "gflops": 1.85,
+          "bandwidth_gb_s": 2.9
+        },
+        "theory": {
+          "flops": 27240,
+          "bytes": 42840,
+          "arithmetic_intensity": 0.64
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "glm_4.7_flash_decode_num_tokens8",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 2048,
+        "num_heads": 20,
+        "q_lora_rank": 768,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0145,
+          "std_ms": 0.0003,
+          "min_ms": 0.0141,
+          "max_ms": 0.0153
+        },
+        "throughput": {
+          "gflops": 15.0,
+          "bandwidth_gb_s": 23.6
+        },
+        "theory": {
+          "flops": 217920,
+          "bytes": 342720,
+          "arithmetic_intensity": 0.64
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "glm_4.7_flash_decode_num_tokens32",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 2048,
+        "num_heads": 20,
+        "q_lora_rank": 768,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0147,
+          "std_ms": 0.0003,
+          "min_ms": 0.0143,
+          "max_ms": 0.0152
+        },
+        "throughput": {
+          "gflops": 59.41,
+          "bandwidth_gb_s": 93.44
+        },
+        "theory": {
+          "flops": 871680,
+          "bytes": 1370880,
+          "arithmetic_intensity": 0.64
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "glm_4.7_flash_decode_num_tokens64",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 2048,
+        "num_heads": 20,
+        "q_lora_rank": 768,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0147,
+          "std_ms": 0.0003,
+          "min_ms": 0.0141,
+          "max_ms": 0.0151
+        },
+        "throughput": {
+          "gflops": 118.95,
+          "bandwidth_gb_s": 187.07
+        },
+        "theory": {
+          "flops": 1743360,
+          "bytes": 2741760,
+          "arithmetic_intensity": 0.64
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "glm_4.7_flash_mixed_num_tokens128",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 2048,
+        "num_heads": 20,
+        "q_lora_rank": 768,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.015,
+          "std_ms": 0.0003,
+          "min_ms": 0.0144,
+          "max_ms": 0.0156
+        },
+        "throughput": {
+          "gflops": 232.27,
+          "bandwidth_gb_s": 365.3
+        },
+        "theory": {
+          "flops": 3486720,
+          "bytes": 5483520,
+          "arithmetic_intensity": 0.64
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "glm_4.7_flash_mixed_num_tokens256",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 2048,
+        "num_heads": 20,
+        "q_lora_rank": 768,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0154,
+          "std_ms": 0.0016,
+          "min_ms": 0.0143,
+          "max_ms": 0.0199
+        },
+        "throughput": {
+          "gflops": 453.24,
+          "bandwidth_gb_s": 712.81
+        },
+        "theory": {
+          "flops": 6973440,
+          "bytes": 10967040,
+          "arithmetic_intensity": 0.64
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "glm_4.7_flash_prefill_num_tokens512",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 2048,
+        "num_heads": 20,
+        "q_lora_rank": 768,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0181,
+          "std_ms": 0.0003,
+          "min_ms": 0.0178,
+          "max_ms": 0.0188
+        },
+        "throughput": {
+          "gflops": 768.95,
+          "bandwidth_gb_s": 1209.32
+        },
+        "theory": {
+          "flops": 13946880,
+          "bytes": 21934080,
+          "arithmetic_intensity": 0.64
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "glm_4.7_flash_prefill_num_tokens1024",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 2048,
+        "num_heads": 20,
+        "q_lora_rank": 768,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0255,
+          "std_ms": 0.0004,
+          "min_ms": 0.0251,
+          "max_ms": 0.0261
+        },
+        "throughput": {
+          "gflops": 1093.29,
+          "bandwidth_gb_s": 1719.4
+        },
+        "theory": {
+          "flops": 27893760,
+          "bytes": 43868160,
+          "arithmetic_intensity": 0.64
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "glm_4.7_flash_prefill_num_tokens2048",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 2048,
+        "num_heads": 20,
+        "q_lora_rank": 768,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0434,
+          "std_ms": 0.0005,
+          "min_ms": 0.0426,
+          "max_ms": 0.0441
+        },
+        "throughput": {
+          "gflops": 1284.05,
+          "bandwidth_gb_s": 2019.42
+        },
+        "theory": {
+          "flops": 55787520,
+          "bytes": 87736320,
+          "arithmetic_intensity": 0.64
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "glm_4.7_flash_prefill_num_tokens4096",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 2048,
+        "num_heads": 20,
+        "q_lora_rank": 768,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0843,
+          "std_ms": 0.0009,
+          "min_ms": 0.0833,
+          "max_ms": 0.0862
+        },
+        "throughput": {
+          "gflops": 1323.59,
+          "bandwidth_gb_s": 2081.59
+        },
+        "theory": {
+          "flops": 111575040,
+          "bytes": 175472640,
+          "arithmetic_intensity": 0.64
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "glm_5.2_decode_num_tokens1",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 6144,
+        "num_heads": 64,
+        "q_lora_rank": 2048,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.016,
+          "std_ms": 0.0035,
+          "min_ms": 0.0142,
+          "max_ms": 0.0258
+        },
+        "throughput": {
+          "gflops": 5.22,
+          "bandwidth_gb_s": 8.3
+        },
+        "theory": {
+          "flops": 83648,
+          "bytes": 132952,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "glm_5.2_decode_num_tokens8",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 6144,
+        "num_heads": 64,
+        "q_lora_rank": 2048,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0146,
+          "std_ms": 0.0005,
+          "min_ms": 0.014,
+          "max_ms": 0.0154
+        },
+        "throughput": {
+          "gflops": 45.69,
+          "bandwidth_gb_s": 72.62
+        },
+        "theory": {
+          "flops": 669184,
+          "bytes": 1063616,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "glm_5.2_decode_num_tokens32",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 6144,
+        "num_heads": 64,
+        "q_lora_rank": 2048,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0154,
+          "std_ms": 0.0014,
+          "min_ms": 0.0145,
+          "max_ms": 0.0194
+        },
+        "throughput": {
+          "gflops": 174.38,
+          "bandwidth_gb_s": 277.16
+        },
+        "theory": {
+          "flops": 2676736,
+          "bytes": 4254464,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "glm_5.2_decode_num_tokens64",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 6144,
+        "num_heads": 64,
+        "q_lora_rank": 2048,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0151,
+          "std_ms": 0.0004,
+          "min_ms": 0.0145,
+          "max_ms": 0.0158
+        },
+        "throughput": {
+          "gflops": 354.74,
+          "bandwidth_gb_s": 563.83
+        },
+        "theory": {
+          "flops": 5353472,
+          "bytes": 8508928,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "glm_5.2_mixed_num_tokens128",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 6144,
+        "num_heads": 64,
+        "q_lora_rank": 2048,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0164,
+          "std_ms": 0.0002,
+          "min_ms": 0.016,
+          "max_ms": 0.0167
+        },
+        "throughput": {
+          "gflops": 652.61,
+          "bandwidth_gb_s": 1037.27
+        },
+        "theory": {
+          "flops": 10706944,
+          "bytes": 17017856,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "glm_5.2_mixed_num_tokens256",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 6144,
+        "num_heads": 64,
+        "q_lora_rank": 2048,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.022,
+          "std_ms": 0.0003,
+          "min_ms": 0.0216,
+          "max_ms": 0.0227
+        },
+        "throughput": {
+          "gflops": 971.38,
+          "bandwidth_gb_s": 1543.93
+        },
+        "theory": {
+          "flops": 21413888,
+          "bytes": 34035712,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "glm_5.2_prefill_num_tokens512",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 6144,
+        "num_heads": 64,
+        "q_lora_rank": 2048,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0335,
+          "std_ms": 0.0003,
+          "min_ms": 0.033,
+          "max_ms": 0.0339
+        },
+        "throughput": {
+          "gflops": 1276.95,
+          "bandwidth_gb_s": 2029.61
+        },
+        "theory": {
+          "flops": 42827776,
+          "bytes": 68071424,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "glm_5.2_prefill_num_tokens1024",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 6144,
+        "num_heads": 64,
+        "q_lora_rank": 2048,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0685,
+          "std_ms": 0.001,
+          "min_ms": 0.066,
+          "max_ms": 0.0695
+        },
+        "throughput": {
+          "gflops": 1250.52,
+          "bandwidth_gb_s": 1987.6
+        },
+        "theory": {
+          "flops": 85655552,
+          "bytes": 136142848,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "glm_5.2_prefill_num_tokens2048",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 6144,
+        "num_heads": 64,
+        "q_lora_rank": 2048,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1272,
+          "std_ms": 0.0012,
+          "min_ms": 0.1256,
+          "max_ms": 0.1293
+        },
+        "throughput": {
+          "gflops": 1346.75,
+          "bandwidth_gb_s": 2140.56
+        },
+        "theory": {
+          "flops": 171311104,
+          "bytes": 272285696,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "glm_5.2_prefill_num_tokens4096",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 6144,
+        "num_heads": 64,
+        "q_lora_rank": 2048,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.24,
+          "std_ms": 0.0026,
+          "min_ms": 0.2359,
+          "max_ms": 0.2436
+        },
+        "throughput": {
+          "gflops": 1427.4,
+          "bandwidth_gb_s": 2268.74
+        },
+        "theory": {
+          "flops": 342622208,
+          "bytes": 544571392,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "kimi_k2.6_decode_num_tokens1",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 64,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0148,
+          "std_ms": 0.0004,
+          "min_ms": 0.0143,
+          "max_ms": 0.0156
+        },
+        "throughput": {
+          "gflops": 5.66,
+          "bandwidth_gb_s": 9.0
+        },
+        "theory": {
+          "flops": 83648,
+          "bytes": 132952,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "kimi_k2.6_decode_num_tokens8",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 64,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0147,
+          "std_ms": 0.0003,
+          "min_ms": 0.0144,
+          "max_ms": 0.0153
+        },
+        "throughput": {
+          "gflops": 45.5,
+          "bandwidth_gb_s": 72.32
+        },
+        "theory": {
+          "flops": 669184,
+          "bytes": 1063616,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "kimi_k2.6_decode_num_tokens32",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 64,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0147,
+          "std_ms": 0.0003,
+          "min_ms": 0.0142,
+          "max_ms": 0.0151
+        },
+        "throughput": {
+          "gflops": 181.88,
+          "bandwidth_gb_s": 289.09
+        },
+        "theory": {
+          "flops": 2676736,
+          "bytes": 4254464,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "kimi_k2.6_decode_num_tokens64",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 64,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0157,
+          "std_ms": 0.0017,
+          "min_ms": 0.0147,
+          "max_ms": 0.0204
+        },
+        "throughput": {
+          "gflops": 341.98,
+          "bandwidth_gb_s": 543.55
+        },
+        "theory": {
+          "flops": 5353472,
+          "bytes": 8508928,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "kimi_k2.6_mixed_num_tokens128",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 64,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0164,
+          "std_ms": 0.0004,
+          "min_ms": 0.016,
+          "max_ms": 0.0172
+        },
+        "throughput": {
+          "gflops": 651.46,
+          "bandwidth_gb_s": 1035.45
+        },
+        "theory": {
+          "flops": 10706944,
+          "bytes": 17017856,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "kimi_k2.6_mixed_num_tokens256",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 64,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.022,
+          "std_ms": 0.0002,
+          "min_ms": 0.0216,
+          "max_ms": 0.0223
+        },
+        "throughput": {
+          "gflops": 974.35,
+          "bandwidth_gb_s": 1548.65
+        },
+        "theory": {
+          "flops": 21413888,
+          "bytes": 34035712,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "kimi_k2.6_prefill_num_tokens512",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 64,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0334,
+          "std_ms": 0.0004,
+          "min_ms": 0.0331,
+          "max_ms": 0.0341
+        },
+        "throughput": {
+          "gflops": 1280.73,
+          "bandwidth_gb_s": 2035.63
+        },
+        "theory": {
+          "flops": 42827776,
+          "bytes": 68071424,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "kimi_k2.6_prefill_num_tokens1024",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 64,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0691,
+          "std_ms": 0.0007,
+          "min_ms": 0.0676,
+          "max_ms": 0.0703
+        },
+        "throughput": {
+          "gflops": 1240.32,
+          "bandwidth_gb_s": 1971.39
+        },
+        "theory": {
+          "flops": 85655552,
+          "bytes": 136142848,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "kimi_k2.6_prefill_num_tokens2048",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 64,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1268,
+          "std_ms": 0.0009,
+          "min_ms": 0.125,
+          "max_ms": 0.1288
+        },
+        "throughput": {
+          "gflops": 1350.8,
+          "bandwidth_gb_s": 2146.98
+        },
+        "theory": {
+          "flops": 171311104,
+          "bytes": 272285696,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "kimi_k2.6_prefill_num_tokens4096",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 64,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.2412,
+          "std_ms": 0.0015,
+          "min_ms": 0.2389,
+          "max_ms": 0.2443
+        },
+        "throughput": {
+          "gflops": 1420.28,
+          "bandwidth_gb_s": 2257.43
+        },
+        "theory": {
+          "flops": 342622208,
+          "bytes": 544571392,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "kimi_k3_decode_num_tokens1",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 96,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0147,
+          "std_ms": 0.0003,
+          "min_ms": 0.0142,
+          "max_ms": 0.015
+        },
+        "throughput": {
+          "gflops": 8.51,
+          "bandwidth_gb_s": 13.55
+        },
+        "theory": {
+          "flops": 124672,
+          "bytes": 198488,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "kimi_k3_decode_num_tokens8",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 96,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0146,
+          "std_ms": 0.0003,
+          "min_ms": 0.0141,
+          "max_ms": 0.015
+        },
+        "throughput": {
+          "gflops": 68.53,
+          "bandwidth_gb_s": 109.11
+        },
+        "theory": {
+          "flops": 997376,
+          "bytes": 1587904,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "kimi_k3_decode_num_tokens32",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 96,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.015,
+          "std_ms": 0.0003,
+          "min_ms": 0.0146,
+          "max_ms": 0.0155
+        },
+        "throughput": {
+          "gflops": 265.26,
+          "bandwidth_gb_s": 422.31
+        },
+        "theory": {
+          "flops": 3989504,
+          "bytes": 6351616,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "kimi_k3_decode_num_tokens64",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 96,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0158,
+          "std_ms": 0.0003,
+          "min_ms": 0.0153,
+          "max_ms": 0.0165
+        },
+        "throughput": {
+          "gflops": 504.13,
+          "bandwidth_gb_s": 802.62
+        },
+        "theory": {
+          "flops": 7979008,
+          "bytes": 12703232,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "kimi_k3_mixed_num_tokens128",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 96,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0191,
+          "std_ms": 0.0002,
+          "min_ms": 0.0189,
+          "max_ms": 0.0195
+        },
+        "throughput": {
+          "gflops": 834.07,
+          "bandwidth_gb_s": 1327.9
+        },
+        "theory": {
+          "flops": 15958016,
+          "bytes": 25406464,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "kimi_k3_mixed_num_tokens256",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 96,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0276,
+          "std_ms": 0.0003,
+          "min_ms": 0.0273,
+          "max_ms": 0.0281
+        },
+        "throughput": {
+          "gflops": 1154.77,
+          "bandwidth_gb_s": 1838.49
+        },
+        "theory": {
+          "flops": 31916032,
+          "bytes": 50812928,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "kimi_k3_prefill_num_tokens512",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 96,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0516,
+          "std_ms": 0.001,
+          "min_ms": 0.0505,
+          "max_ms": 0.0539
+        },
+        "throughput": {
+          "gflops": 1236.44,
+          "bandwidth_gb_s": 1968.52
+        },
+        "theory": {
+          "flops": 63832064,
+          "bytes": 101625856,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "kimi_k3_prefill_num_tokens1024",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 96,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0976,
+          "std_ms": 0.0019,
+          "min_ms": 0.0957,
+          "max_ms": 0.1022
+        },
+        "throughput": {
+          "gflops": 1307.78,
+          "bandwidth_gb_s": 2082.09
+        },
+        "theory": {
+          "flops": 127664128,
+          "bytes": 203251712,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "kimi_k3_prefill_num_tokens2048",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 96,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1819,
+          "std_ms": 0.0022,
+          "min_ms": 0.1789,
+          "max_ms": 0.1848
+        },
+        "throughput": {
+          "gflops": 1403.59,
+          "bandwidth_gb_s": 2234.64
+        },
+        "theory": {
+          "flops": 255328256,
+          "bytes": 406503424,
+          "arithmetic_intensity": 0.63
+        }
+      },
+      "impl_info": {
+        "source": "torch.ops._C.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+        "type": "cuda"
+      }
+    },
+    {
+      "operator": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "definition": "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+      "workload": "kimi_k3_prefill_num_tokens4096",
+      "provider": "vllm",
+      "parameters": {
+        "hidden_size": 7168,
+        "num_heads": 96,
+        "q_lora_rank": 1536,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.3521,
+          "std_ms": 0.0033,
+          "min_ms": 0.345,
+          "max_ms": 0.3567
+        },
+        "throughput": {
+          "gflops": 1450.5,
+          "bandwidth_gb_s": 2309.32
+        },
+        "theory": {
+          "flops": 510656512,
+          "bytes": 813006848,
           "arithmetic_intensity": 0.63
         }
       },

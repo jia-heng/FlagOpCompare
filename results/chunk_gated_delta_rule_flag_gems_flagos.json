@@ -1,0 +1,378 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-26T11:25:37.095852",
+    "provider": "flagos",
+    "num_operators": 1,
+    "num_workloads": 10
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "gpu_name": "NVIDIA H20",
+    "gpu_count": 8,
+    "gpu_memory_gb": 95.1
+  },
+  "results": [
+    {
+      "operator": "chunk_gated_delta_rule_flag_gems",
+      "definition": "chunk_gated_delta_rule_flag_gems",
+      "workload": "kimi_k3_decode_num_tokens1",
+      "provider": "flagos",
+      "parameters": {
+        "num_heads": 96,
+        "num_value_heads": 96,
+        "head_dim_k": 128,
+        "head_dim_v": 128,
+        "batch_size": 1,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1867,
+          "std_ms": 0.0031,
+          "min_ms": 0.183,
+          "max_ms": 0.2061
+        },
+        "throughput": {
+          "gflops": 2173.96,
+          "bandwidth_gb_s": 33.97
+        },
+        "theory": {
+          "flops": 405798912,
+          "bytes": 6340608,
+          "arithmetic_intensity": 64.0
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.chunk_gated_delta_rule",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "chunk_gated_delta_rule_flag_gems",
+      "definition": "chunk_gated_delta_rule_flag_gems",
+      "workload": "kimi_k3_decode_num_tokens8",
+      "provider": "flagos",
+      "parameters": {
+        "num_heads": 96,
+        "num_value_heads": 96,
+        "head_dim_k": 128,
+        "head_dim_v": 128,
+        "batch_size": 1,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1862,
+          "std_ms": 0.0014,
+          "min_ms": 0.1842,
+          "max_ms": 0.194
+        },
+        "throughput": {
+          "gflops": 2179.51,
+          "bandwidth_gb_s": 34.05
+        },
+        "theory": {
+          "flops": 405798912,
+          "bytes": 6340608,
+          "arithmetic_intensity": 64.0
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.chunk_gated_delta_rule",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "chunk_gated_delta_rule_flag_gems",
+      "definition": "chunk_gated_delta_rule_flag_gems",
+      "workload": "kimi_k3_decode_num_tokens32",
+      "provider": "flagos",
+      "parameters": {
+        "num_heads": 96,
+        "num_value_heads": 96,
+        "head_dim_k": 128,
+        "head_dim_v": 128,
+        "batch_size": 1,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1861,
+          "std_ms": 0.0016,
+          "min_ms": 0.1832,
+          "max_ms": 0.1947
+        },
+        "throughput": {
+          "gflops": 2180.1,
+          "bandwidth_gb_s": 34.06
+        },
+        "theory": {
+          "flops": 405798912,
+          "bytes": 6340608,
+          "arithmetic_intensity": 64.0
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.chunk_gated_delta_rule",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "chunk_gated_delta_rule_flag_gems",
+      "definition": "chunk_gated_delta_rule_flag_gems",
+      "workload": "kimi_k3_decode_num_tokens64",
+      "provider": "flagos",
+      "parameters": {
+        "num_heads": 96,
+        "num_value_heads": 96,
+        "head_dim_k": 128,
+        "head_dim_v": 128,
+        "batch_size": 1,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1856,
+          "std_ms": 0.001,
+          "min_ms": 0.1836,
+          "max_ms": 0.1893
+        },
+        "throughput": {
+          "gflops": 2186.77,
+          "bandwidth_gb_s": 34.17
+        },
+        "theory": {
+          "flops": 405798912,
+          "bytes": 6340608,
+          "arithmetic_intensity": 64.0
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.chunk_gated_delta_rule",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "chunk_gated_delta_rule_flag_gems",
+      "definition": "chunk_gated_delta_rule_flag_gems",
+      "workload": "kimi_k3_mixed_num_tokens128",
+      "provider": "flagos",
+      "parameters": {
+        "num_heads": 96,
+        "num_value_heads": 96,
+        "head_dim_k": 128,
+        "head_dim_v": 128,
+        "batch_size": 1,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.3262,
+          "std_ms": 0.0015,
+          "min_ms": 0.3229,
+          "max_ms": 0.3332
+        },
+        "throughput": {
+          "gflops": 2488.31,
+          "bandwidth_gb_s": 38.88
+        },
+        "theory": {
+          "flops": 811597824,
+          "bytes": 12681216,
+          "arithmetic_intensity": 64.0
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.chunk_gated_delta_rule",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "chunk_gated_delta_rule_flag_gems",
+      "definition": "chunk_gated_delta_rule_flag_gems",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_tokens1",
+      "provider": "flagos",
+      "parameters": {
+        "num_heads": 16,
+        "num_value_heads": 128,
+        "head_dim_k": 128,
+        "head_dim_v": 128,
+        "batch_size": 1,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.198,
+          "std_ms": 0.0023,
+          "min_ms": 0.1939,
+          "max_ms": 0.2073
+        },
+        "throughput": {
+          "gflops": 2732.26,
+          "bandwidth_gb_s": 24.01
+        },
+        "theory": {
+          "flops": 541065216,
+          "bytes": 4755456,
+          "arithmetic_intensity": 113.78
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.chunk_gated_delta_rule",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "chunk_gated_delta_rule_flag_gems",
+      "definition": "chunk_gated_delta_rule_flag_gems",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_tokens8",
+      "provider": "flagos",
+      "parameters": {
+        "num_heads": 16,
+        "num_value_heads": 128,
+        "head_dim_k": 128,
+        "head_dim_v": 128,
+        "batch_size": 1,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1974,
+          "std_ms": 0.0021,
+          "min_ms": 0.1943,
+          "max_ms": 0.2088
+        },
+        "throughput": {
+          "gflops": 2740.48,
+          "bandwidth_gb_s": 24.09
+        },
+        "theory": {
+          "flops": 541065216,
+          "bytes": 4755456,
+          "arithmetic_intensity": 113.78
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.chunk_gated_delta_rule",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "chunk_gated_delta_rule_flag_gems",
+      "definition": "chunk_gated_delta_rule_flag_gems",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_tokens32",
+      "provider": "flagos",
+      "parameters": {
+        "num_heads": 16,
+        "num_value_heads": 128,
+        "head_dim_k": 128,
+        "head_dim_v": 128,
+        "batch_size": 1,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1975,
+          "std_ms": 0.0025,
+          "min_ms": 0.1941,
+          "max_ms": 0.2063
+        },
+        "throughput": {
+          "gflops": 2739.11,
+          "bandwidth_gb_s": 24.07
+        },
+        "theory": {
+          "flops": 541065216,
+          "bytes": 4755456,
+          "arithmetic_intensity": 113.78
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.chunk_gated_delta_rule",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "chunk_gated_delta_rule_flag_gems",
+      "definition": "chunk_gated_delta_rule_flag_gems",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_tokens64",
+      "provider": "flagos",
+      "parameters": {
+        "num_heads": 16,
+        "num_value_heads": 128,
+        "head_dim_k": 128,
+        "head_dim_v": 128,
+        "batch_size": 1,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1975,
+          "std_ms": 0.0025,
+          "min_ms": 0.1944,
+          "max_ms": 0.2066
+        },
+        "throughput": {
+          "gflops": 2740.05,
+          "bandwidth_gb_s": 24.08
+        },
+        "theory": {
+          "flops": 541065216,
+          "bytes": 4755456,
+          "arithmetic_intensity": 113.78
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.chunk_gated_delta_rule",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "chunk_gated_delta_rule_flag_gems",
+      "definition": "chunk_gated_delta_rule_flag_gems",
+      "workload": "qwen3.8-2.4t-a95b_mixed_num_tokens128",
+      "provider": "flagos",
+      "parameters": {
+        "num_heads": 16,
+        "num_value_heads": 128,
+        "head_dim_k": 128,
+        "head_dim_v": 128,
+        "batch_size": 1,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.3491,
+          "std_ms": 0.0025,
+          "min_ms": 0.3438,
+          "max_ms": 0.359
+        },
+        "throughput": {
+          "gflops": 3099.96,
+          "bandwidth_gb_s": 27.25
+        },
+        "theory": {
+          "flops": 1082130432,
+          "bytes": 9510912,
+          "arithmetic_intensity": 113.78
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.chunk_gated_delta_rule",
+        "type": "triton"
+      }
+    }
+  ]
+}

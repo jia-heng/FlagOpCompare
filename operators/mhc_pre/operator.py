@@ -48,7 +48,7 @@ class MHCPreOperator(BaseOperator):
         """准备输入
 
         Args:
-            N: token数（batch * seq_len）
+            N/num_tokens: token数（batch * seq_len）
             H: hidden_size
             hc: head cache数（通常为4）
             rms_eps: RMS归一化的epsilon
@@ -58,8 +58,8 @@ class MHCPreOperator(BaseOperator):
             sinkhorn_repeat: sinkhorn迭代次数
             dtype: residual的数据类型（必须为bfloat16）
         """
-        N = params["N"]
-        H = params["H"]
+        N = params.get("N") or params.get("num_tokens")
+        H = params.get("H") or params.get("hidden_size")
         hc = params.get("hc", 4)
         rms_eps = params.get("rms_eps", 1e-5)
         hc_pre_eps = params.get("hc_pre_eps", 1e-3)
@@ -103,8 +103,8 @@ class MHCPreOperator(BaseOperator):
              - Sinkhorn: N * hc * hc * sinkhorn_repeat * 4
              - Weighted sum: N * hc * H
         """
-        N = params["N"]
-        H = params["H"]
+        N = params.get("N") or params.get("num_tokens")
+        H = params.get("H") or params.get("hidden_size")
         hc = params.get("hc", 4)
         sinkhorn_repeat = params.get("sinkhorn_repeat", 5)
 
@@ -136,8 +136,8 @@ class MHCPreOperator(BaseOperator):
           comb_mix: N * hc * hc (float32)
           layer_input: N * H (bfloat16)
         """
-        N = params["N"]
-        H = params["H"]
+        N = params.get("N") or params.get("num_tokens")
+        H = params.get("H") or params.get("hidden_size")
         hc = params.get("hc", 4)
 
         hc_mult3 = hc * 2 + hc * hc

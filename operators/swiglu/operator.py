@@ -24,11 +24,11 @@ class SwiGLUOperator(BaseOperator):
         """准备输入
 
         Args:
-            M: batch size / seq_len
+            M/num_tokens: batch size / seq_len
             N: hidden_dim
             dtype: 数据类型
         """
-        M = params["M"]
+        M = params.get("M") or params.get("num_tokens")
         N = params["N"]
         dtype = self.get_dtype(params.get("dtype", "bfloat16"))
 
@@ -42,7 +42,7 @@ class SwiGLUOperator(BaseOperator):
         multiply: 1 op per element
         total: ~5 ops per output element
         """
-        M = params["M"]
+        M = params.get("M") or params.get("num_tokens")
         N = params["N"]
         return M * N * 5
 
@@ -52,7 +52,7 @@ class SwiGLUOperator(BaseOperator):
         input: M * N * 2 elements
         output: M * N elements
         """
-        M = params["M"]
+        M = params.get("M") or params.get("num_tokens")
         N = params["N"]
         dtype_bytes = self.dtype_bytes(params.get("dtype", "bfloat16"))
         return (M * N * 2 + M * N) * dtype_bytes

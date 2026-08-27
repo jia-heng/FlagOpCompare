@@ -1,0 +1,1818 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-26T07:28:25.122160",
+    "provider": "flagos",
+    "num_operators": 1,
+    "num_workloads": 50
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "gpu_name": "NVIDIA H20",
+    "gpu_count": 8,
+    "gpu_memory_gb": 95.1
+  },
+  "results": [
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "deepseek_v3.2_decode_num_tokens1",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 256,
+        "n_group": 8,
+        "topk_group": 4,
+        "topk": 8,
+        "routed_scaling_factor": 2.5,
+        "scoring_func": 1,
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0874,
+          "std_ms": 0.0114,
+          "min_ms": 0.0774,
+          "max_ms": 0.114
+        },
+        "throughput": {
+          "gflops": 0.02,
+          "bandwidth_gb_s": 0.02
+        },
+        "theory": {
+          "flops": 2048,
+          "bytes": 2112,
+          "arithmetic_intensity": 0.97
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "deepseek_v3.2_decode_num_tokens8",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 256,
+        "n_group": 8,
+        "topk_group": 4,
+        "topk": 8,
+        "routed_scaling_factor": 2.5,
+        "scoring_func": 1,
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0821,
+          "std_ms": 0.0102,
+          "min_ms": 0.076,
+          "max_ms": 0.1088
+        },
+        "throughput": {
+          "gflops": 0.2,
+          "bandwidth_gb_s": 0.12
+        },
+        "theory": {
+          "flops": 16384,
+          "bytes": 9728,
+          "arithmetic_intensity": 1.68
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "deepseek_v3.2_decode_num_tokens32",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 256,
+        "n_group": 8,
+        "topk_group": 4,
+        "topk": 8,
+        "routed_scaling_factor": 2.5,
+        "scoring_func": 1,
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0825,
+          "std_ms": 0.0107,
+          "min_ms": 0.0752,
+          "max_ms": 0.1113
+        },
+        "throughput": {
+          "gflops": 0.79,
+          "bandwidth_gb_s": 0.43
+        },
+        "theory": {
+          "flops": 65536,
+          "bytes": 35840,
+          "arithmetic_intensity": 1.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "deepseek_v3.2_decode_num_tokens64",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 256,
+        "n_group": 8,
+        "topk_group": 4,
+        "topk": 8,
+        "routed_scaling_factor": 2.5,
+        "scoring_func": 1,
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0751,
+          "std_ms": 0.0011,
+          "min_ms": 0.0737,
+          "max_ms": 0.0771
+        },
+        "throughput": {
+          "gflops": 1.74,
+          "bandwidth_gb_s": 0.94
+        },
+        "theory": {
+          "flops": 131072,
+          "bytes": 70656,
+          "arithmetic_intensity": 1.86
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "deepseek_v3.2_mixed_num_tokens128",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 256,
+        "n_group": 8,
+        "topk_group": 4,
+        "topk": 8,
+        "routed_scaling_factor": 2.5,
+        "scoring_func": 1,
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0769,
+          "std_ms": 0.0027,
+          "min_ms": 0.0738,
+          "max_ms": 0.0827
+        },
+        "throughput": {
+          "gflops": 3.41,
+          "bandwidth_gb_s": 1.83
+        },
+        "theory": {
+          "flops": 262144,
+          "bytes": 140288,
+          "arithmetic_intensity": 1.87
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "deepseek_v3.2_mixed_num_tokens256",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 256,
+        "n_group": 8,
+        "topk_group": 4,
+        "topk": 8,
+        "routed_scaling_factor": 2.5,
+        "scoring_func": 1,
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.075,
+          "std_ms": 0.0012,
+          "min_ms": 0.0731,
+          "max_ms": 0.0775
+        },
+        "throughput": {
+          "gflops": 6.99,
+          "bandwidth_gb_s": 3.73
+        },
+        "theory": {
+          "flops": 524288,
+          "bytes": 279552,
+          "arithmetic_intensity": 1.88
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "deepseek_v3.2_prefill_num_tokens512",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 256,
+        "n_group": 8,
+        "topk_group": 4,
+        "topk": 8,
+        "routed_scaling_factor": 2.5,
+        "scoring_func": 1,
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0738,
+          "std_ms": 0.0012,
+          "min_ms": 0.0719,
+          "max_ms": 0.0755
+        },
+        "throughput": {
+          "gflops": 14.22,
+          "bandwidth_gb_s": 7.57
+        },
+        "theory": {
+          "flops": 1048576,
+          "bytes": 558080,
+          "arithmetic_intensity": 1.88
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "deepseek_v3.2_prefill_num_tokens1024",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 256,
+        "n_group": 8,
+        "topk_group": 4,
+        "topk": 8,
+        "routed_scaling_factor": 2.5,
+        "scoring_func": 1,
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0792,
+          "std_ms": 0.0018,
+          "min_ms": 0.0772,
+          "max_ms": 0.0827
+        },
+        "throughput": {
+          "gflops": 26.48,
+          "bandwidth_gb_s": 14.08
+        },
+        "theory": {
+          "flops": 2097152,
+          "bytes": 1115136,
+          "arithmetic_intensity": 1.88
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "deepseek_v3.2_prefill_num_tokens2048",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 256,
+        "n_group": 8,
+        "topk_group": 4,
+        "topk": 8,
+        "routed_scaling_factor": 2.5,
+        "scoring_func": 1,
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0866,
+          "std_ms": 0.0018,
+          "min_ms": 0.0842,
+          "max_ms": 0.0895
+        },
+        "throughput": {
+          "gflops": 48.43,
+          "bandwidth_gb_s": 25.74
+        },
+        "theory": {
+          "flops": 4194304,
+          "bytes": 2229248,
+          "arithmetic_intensity": 1.88
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "deepseek_v3.2_prefill_num_tokens4096",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 256,
+        "n_group": 8,
+        "topk_group": 4,
+        "topk": 8,
+        "routed_scaling_factor": 2.5,
+        "scoring_func": 1,
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1075,
+          "std_ms": 0.0023,
+          "min_ms": 0.1053,
+          "max_ms": 0.1137
+        },
+        "throughput": {
+          "gflops": 78.04,
+          "bandwidth_gb_s": 41.47
+        },
+        "theory": {
+          "flops": 8388608,
+          "bytes": 4457472,
+          "arithmetic_intensity": 1.88
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "glm_4.7_flash_decode_num_tokens1",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 64,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 4,
+        "routed_scaling_factor": 1.8,
+        "scoring_func": 0,
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0696,
+          "std_ms": 0.0076,
+          "min_ms": 0.0634,
+          "max_ms": 0.0885
+        },
+        "throughput": {
+          "gflops": 0.01,
+          "bandwidth_gb_s": 0.01
+        },
+        "theory": {
+          "flops": 384,
+          "bytes": 544,
+          "arithmetic_intensity": 0.71
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "glm_4.7_flash_decode_num_tokens8",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 64,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 4,
+        "routed_scaling_factor": 1.8,
+        "scoring_func": 0,
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0675,
+          "std_ms": 0.0064,
+          "min_ms": 0.0629,
+          "max_ms": 0.0838
+        },
+        "throughput": {
+          "gflops": 0.05,
+          "bandwidth_gb_s": 0.04
+        },
+        "theory": {
+          "flops": 3072,
+          "bytes": 2560,
+          "arithmetic_intensity": 1.2
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "glm_4.7_flash_decode_num_tokens32",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 64,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 4,
+        "routed_scaling_factor": 1.8,
+        "scoring_func": 0,
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0699,
+          "std_ms": 0.0088,
+          "min_ms": 0.0647,
+          "max_ms": 0.0932
+        },
+        "throughput": {
+          "gflops": 0.18,
+          "bandwidth_gb_s": 0.14
+        },
+        "theory": {
+          "flops": 12288,
+          "bytes": 9472,
+          "arithmetic_intensity": 1.3
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "glm_4.7_flash_decode_num_tokens64",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 64,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 4,
+        "routed_scaling_factor": 1.8,
+        "scoring_func": 0,
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0647,
+          "std_ms": 0.0021,
+          "min_ms": 0.0623,
+          "max_ms": 0.0685
+        },
+        "throughput": {
+          "gflops": 0.38,
+          "bandwidth_gb_s": 0.29
+        },
+        "theory": {
+          "flops": 24576,
+          "bytes": 18688,
+          "arithmetic_intensity": 1.32
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "glm_4.7_flash_mixed_num_tokens128",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 64,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 4,
+        "routed_scaling_factor": 1.8,
+        "scoring_func": 0,
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0642,
+          "std_ms": 0.0021,
+          "min_ms": 0.0614,
+          "max_ms": 0.0684
+        },
+        "throughput": {
+          "gflops": 0.77,
+          "bandwidth_gb_s": 0.58
+        },
+        "theory": {
+          "flops": 49152,
+          "bytes": 37120,
+          "arithmetic_intensity": 1.32
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "glm_4.7_flash_mixed_num_tokens256",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 64,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 4,
+        "routed_scaling_factor": 1.8,
+        "scoring_func": 0,
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0608,
+          "std_ms": 0.0014,
+          "min_ms": 0.0586,
+          "max_ms": 0.0631
+        },
+        "throughput": {
+          "gflops": 1.62,
+          "bandwidth_gb_s": 1.22
+        },
+        "theory": {
+          "flops": 98304,
+          "bytes": 73984,
+          "arithmetic_intensity": 1.33
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "glm_4.7_flash_prefill_num_tokens512",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 64,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 4,
+        "routed_scaling_factor": 1.8,
+        "scoring_func": 0,
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0627,
+          "std_ms": 0.0013,
+          "min_ms": 0.0613,
+          "max_ms": 0.0652
+        },
+        "throughput": {
+          "gflops": 3.13,
+          "bandwidth_gb_s": 2.35
+        },
+        "theory": {
+          "flops": 196608,
+          "bytes": 147712,
+          "arithmetic_intensity": 1.33
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "glm_4.7_flash_prefill_num_tokens1024",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 64,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 4,
+        "routed_scaling_factor": 1.8,
+        "scoring_func": 0,
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.063,
+          "std_ms": 0.0013,
+          "min_ms": 0.0607,
+          "max_ms": 0.0649
+        },
+        "throughput": {
+          "gflops": 6.24,
+          "bandwidth_gb_s": 4.68
+        },
+        "theory": {
+          "flops": 393216,
+          "bytes": 295168,
+          "arithmetic_intensity": 1.33
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "glm_4.7_flash_prefill_num_tokens2048",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 64,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 4,
+        "routed_scaling_factor": 1.8,
+        "scoring_func": 0,
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0639,
+          "std_ms": 0.0013,
+          "min_ms": 0.0617,
+          "max_ms": 0.0653
+        },
+        "throughput": {
+          "gflops": 12.31,
+          "bandwidth_gb_s": 9.23
+        },
+        "theory": {
+          "flops": 786432,
+          "bytes": 590080,
+          "arithmetic_intensity": 1.33
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "glm_4.7_flash_prefill_num_tokens4096",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 64,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 4,
+        "routed_scaling_factor": 1.8,
+        "scoring_func": 0,
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0682,
+          "std_ms": 0.0014,
+          "min_ms": 0.0666,
+          "max_ms": 0.0716
+        },
+        "throughput": {
+          "gflops": 23.07,
+          "bandwidth_gb_s": 17.3
+        },
+        "theory": {
+          "flops": 1572864,
+          "bytes": 1179904,
+          "arithmetic_intensity": 1.33
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "glm_5.2_decode_num_tokens1",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 256,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 8,
+        "routed_scaling_factor": 2.5,
+        "scoring_func": 1,
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0808,
+          "std_ms": 0.0121,
+          "min_ms": 0.0727,
+          "max_ms": 0.1113
+        },
+        "throughput": {
+          "gflops": 0.03,
+          "bandwidth_gb_s": 0.03
+        },
+        "theory": {
+          "flops": 2048,
+          "bytes": 2112,
+          "arithmetic_intensity": 0.97
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "glm_5.2_decode_num_tokens8",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 256,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 8,
+        "routed_scaling_factor": 2.5,
+        "scoring_func": 1,
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0798,
+          "std_ms": 0.0093,
+          "min_ms": 0.0732,
+          "max_ms": 0.104
+        },
+        "throughput": {
+          "gflops": 0.21,
+          "bandwidth_gb_s": 0.12
+        },
+        "theory": {
+          "flops": 16384,
+          "bytes": 9728,
+          "arithmetic_intensity": 1.68
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "glm_5.2_decode_num_tokens32",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 256,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 8,
+        "routed_scaling_factor": 2.5,
+        "scoring_func": 1,
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0828,
+          "std_ms": 0.0123,
+          "min_ms": 0.0737,
+          "max_ms": 0.1057
+        },
+        "throughput": {
+          "gflops": 0.79,
+          "bandwidth_gb_s": 0.43
+        },
+        "theory": {
+          "flops": 65536,
+          "bytes": 35840,
+          "arithmetic_intensity": 1.83
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "glm_5.2_decode_num_tokens64",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 256,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 8,
+        "routed_scaling_factor": 2.5,
+        "scoring_func": 1,
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0745,
+          "std_ms": 0.001,
+          "min_ms": 0.0731,
+          "max_ms": 0.0761
+        },
+        "throughput": {
+          "gflops": 1.76,
+          "bandwidth_gb_s": 0.95
+        },
+        "theory": {
+          "flops": 131072,
+          "bytes": 70656,
+          "arithmetic_intensity": 1.86
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "glm_5.2_mixed_num_tokens128",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 256,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 8,
+        "routed_scaling_factor": 2.5,
+        "scoring_func": 1,
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0748,
+          "std_ms": 0.0018,
+          "min_ms": 0.0723,
+          "max_ms": 0.0774
+        },
+        "throughput": {
+          "gflops": 3.51,
+          "bandwidth_gb_s": 1.88
+        },
+        "theory": {
+          "flops": 262144,
+          "bytes": 140288,
+          "arithmetic_intensity": 1.87
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "glm_5.2_mixed_num_tokens256",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 256,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 8,
+        "routed_scaling_factor": 2.5,
+        "scoring_func": 1,
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0746,
+          "std_ms": 0.0026,
+          "min_ms": 0.0717,
+          "max_ms": 0.0801
+        },
+        "throughput": {
+          "gflops": 7.03,
+          "bandwidth_gb_s": 3.75
+        },
+        "theory": {
+          "flops": 524288,
+          "bytes": 279552,
+          "arithmetic_intensity": 1.88
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "glm_5.2_prefill_num_tokens512",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 256,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 8,
+        "routed_scaling_factor": 2.5,
+        "scoring_func": 1,
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0763,
+          "std_ms": 0.002,
+          "min_ms": 0.0732,
+          "max_ms": 0.079
+        },
+        "throughput": {
+          "gflops": 13.73,
+          "bandwidth_gb_s": 7.31
+        },
+        "theory": {
+          "flops": 1048576,
+          "bytes": 558080,
+          "arithmetic_intensity": 1.88
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "glm_5.2_prefill_num_tokens1024",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 256,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 8,
+        "routed_scaling_factor": 2.5,
+        "scoring_func": 1,
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0757,
+          "std_ms": 0.0017,
+          "min_ms": 0.0732,
+          "max_ms": 0.0788
+        },
+        "throughput": {
+          "gflops": 27.72,
+          "bandwidth_gb_s": 14.74
+        },
+        "theory": {
+          "flops": 2097152,
+          "bytes": 1115136,
+          "arithmetic_intensity": 1.88
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "glm_5.2_prefill_num_tokens2048",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 256,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 8,
+        "routed_scaling_factor": 2.5,
+        "scoring_func": 1,
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0789,
+          "std_ms": 0.0013,
+          "min_ms": 0.0769,
+          "max_ms": 0.0812
+        },
+        "throughput": {
+          "gflops": 53.18,
+          "bandwidth_gb_s": 28.27
+        },
+        "theory": {
+          "flops": 4194304,
+          "bytes": 2229248,
+          "arithmetic_intensity": 1.88
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "glm_5.2_prefill_num_tokens4096",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 256,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 8,
+        "routed_scaling_factor": 2.5,
+        "scoring_func": 1,
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.091,
+          "std_ms": 0.0009,
+          "min_ms": 0.0896,
+          "max_ms": 0.0928
+        },
+        "throughput": {
+          "gflops": 92.21,
+          "bandwidth_gb_s": 49.0
+        },
+        "theory": {
+          "flops": 8388608,
+          "bytes": 4457472,
+          "arithmetic_intensity": 1.88
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "kimi_k2.6_decode_num_tokens1",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 384,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 8,
+        "routed_scaling_factor": 2.827,
+        "scoring_func": 1,
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0854,
+          "std_ms": 0.011,
+          "min_ms": 0.077,
+          "max_ms": 0.1087
+        },
+        "throughput": {
+          "gflops": 0.04,
+          "bandwidth_gb_s": 0.04
+        },
+        "theory": {
+          "flops": 3296,
+          "bytes": 3136,
+          "arithmetic_intensity": 1.05
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "kimi_k2.6_decode_num_tokens8",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 384,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 8,
+        "routed_scaling_factor": 2.827,
+        "scoring_func": 1,
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0829,
+          "std_ms": 0.0118,
+          "min_ms": 0.0744,
+          "max_ms": 0.1128
+        },
+        "throughput": {
+          "gflops": 0.32,
+          "bandwidth_gb_s": 0.17
+        },
+        "theory": {
+          "flops": 26373,
+          "bytes": 14336,
+          "arithmetic_intensity": 1.84
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "kimi_k2.6_decode_num_tokens32",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 384,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 8,
+        "routed_scaling_factor": 2.827,
+        "scoring_func": 1,
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.086,
+          "std_ms": 0.0101,
+          "min_ms": 0.0767,
+          "max_ms": 0.1064
+        },
+        "throughput": {
+          "gflops": 1.23,
+          "bandwidth_gb_s": 0.61
+        },
+        "theory": {
+          "flops": 105492,
+          "bytes": 52736,
+          "arithmetic_intensity": 2.0
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "kimi_k2.6_decode_num_tokens64",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 384,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 8,
+        "routed_scaling_factor": 2.827,
+        "scoring_func": 1,
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0775,
+          "std_ms": 0.0038,
+          "min_ms": 0.0734,
+          "max_ms": 0.0861
+        },
+        "throughput": {
+          "gflops": 2.72,
+          "bandwidth_gb_s": 1.34
+        },
+        "theory": {
+          "flops": 210984,
+          "bytes": 103936,
+          "arithmetic_intensity": 2.03
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "kimi_k2.6_mixed_num_tokens128",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 384,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 8,
+        "routed_scaling_factor": 2.827,
+        "scoring_func": 1,
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0783,
+          "std_ms": 0.0033,
+          "min_ms": 0.0759,
+          "max_ms": 0.0864
+        },
+        "throughput": {
+          "gflops": 5.39,
+          "bandwidth_gb_s": 2.64
+        },
+        "theory": {
+          "flops": 421968,
+          "bytes": 206336,
+          "arithmetic_intensity": 2.05
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "kimi_k2.6_mixed_num_tokens256",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 384,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 8,
+        "routed_scaling_factor": 2.827,
+        "scoring_func": 1,
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0765,
+          "std_ms": 0.0013,
+          "min_ms": 0.0746,
+          "max_ms": 0.0784
+        },
+        "throughput": {
+          "gflops": 11.03,
+          "bandwidth_gb_s": 5.38
+        },
+        "theory": {
+          "flops": 843936,
+          "bytes": 411136,
+          "arithmetic_intensity": 2.05
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "kimi_k2.6_prefill_num_tokens512",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 384,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 8,
+        "routed_scaling_factor": 2.827,
+        "scoring_func": 1,
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0766,
+          "std_ms": 0.0021,
+          "min_ms": 0.0745,
+          "max_ms": 0.0813
+        },
+        "throughput": {
+          "gflops": 22.04,
+          "bandwidth_gb_s": 10.72
+        },
+        "theory": {
+          "flops": 1687872,
+          "bytes": 820736,
+          "arithmetic_intensity": 2.06
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "kimi_k2.6_prefill_num_tokens1024",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 384,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 8,
+        "routed_scaling_factor": 2.827,
+        "scoring_func": 1,
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0783,
+          "std_ms": 0.0021,
+          "min_ms": 0.0769,
+          "max_ms": 0.0833
+        },
+        "throughput": {
+          "gflops": 43.12,
+          "bandwidth_gb_s": 20.95
+        },
+        "theory": {
+          "flops": 3375744,
+          "bytes": 1639936,
+          "arithmetic_intensity": 2.06
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "kimi_k2.6_prefill_num_tokens2048",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 384,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 8,
+        "routed_scaling_factor": 2.827,
+        "scoring_func": 1,
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0833,
+          "std_ms": 0.0021,
+          "min_ms": 0.0819,
+          "max_ms": 0.0883
+        },
+        "throughput": {
+          "gflops": 81.03,
+          "bandwidth_gb_s": 39.34
+        },
+        "theory": {
+          "flops": 6751489,
+          "bytes": 3278336,
+          "arithmetic_intensity": 2.06
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "kimi_k2.6_prefill_num_tokens4096",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 384,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 8,
+        "routed_scaling_factor": 2.827,
+        "scoring_func": 1,
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0953,
+          "std_ms": 0.0015,
+          "min_ms": 0.0937,
+          "max_ms": 0.098
+        },
+        "throughput": {
+          "gflops": 141.76,
+          "bandwidth_gb_s": 68.82
+        },
+        "theory": {
+          "flops": 13502978,
+          "bytes": 6555136,
+          "arithmetic_intensity": 2.06
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "kimi_k3_decode_num_tokens1",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 896,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 16,
+        "routed_scaling_factor": 1.0,
+        "scoring_func": 1,
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0823,
+          "std_ms": 0.0077,
+          "min_ms": 0.0763,
+          "max_ms": 0.1009
+        },
+        "throughput": {
+          "gflops": 0.11,
+          "bandwidth_gb_s": 0.09
+        },
+        "theory": {
+          "flops": 8787,
+          "bytes": 7296,
+          "arithmetic_intensity": 1.2
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "kimi_k3_decode_num_tokens8",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 896,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 16,
+        "routed_scaling_factor": 1.0,
+        "scoring_func": 1,
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0818,
+          "std_ms": 0.0073,
+          "min_ms": 0.0764,
+          "max_ms": 0.0998
+        },
+        "throughput": {
+          "gflops": 0.86,
+          "bandwidth_gb_s": 0.41
+        },
+        "theory": {
+          "flops": 70299,
+          "bytes": 33280,
+          "arithmetic_intensity": 2.11
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "kimi_k3_decode_num_tokens32",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 896,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 16,
+        "routed_scaling_factor": 1.0,
+        "scoring_func": 1,
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0812,
+          "std_ms": 0.007,
+          "min_ms": 0.0751,
+          "max_ms": 0.0987
+        },
+        "throughput": {
+          "gflops": 3.46,
+          "bandwidth_gb_s": 1.51
+        },
+        "theory": {
+          "flops": 281196,
+          "bytes": 122368,
+          "arithmetic_intensity": 2.3
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "kimi_k3_decode_num_tokens64",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 896,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 16,
+        "routed_scaling_factor": 1.0,
+        "scoring_func": 1,
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0775,
+          "std_ms": 0.0013,
+          "min_ms": 0.0751,
+          "max_ms": 0.0796
+        },
+        "throughput": {
+          "gflops": 7.25,
+          "bandwidth_gb_s": 3.11
+        },
+        "theory": {
+          "flops": 562392,
+          "bytes": 241152,
+          "arithmetic_intensity": 2.33
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "kimi_k3_mixed_num_tokens128",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 896,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 16,
+        "routed_scaling_factor": 1.0,
+        "scoring_func": 1,
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0781,
+          "std_ms": 0.0029,
+          "min_ms": 0.0754,
+          "max_ms": 0.0841
+        },
+        "throughput": {
+          "gflops": 14.41,
+          "bandwidth_gb_s": 6.13
+        },
+        "theory": {
+          "flops": 1124785,
+          "bytes": 478720,
+          "arithmetic_intensity": 2.35
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "kimi_k3_mixed_num_tokens256",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 896,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 16,
+        "routed_scaling_factor": 1.0,
+        "scoring_func": 1,
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0833,
+          "std_ms": 0.0165,
+          "min_ms": 0.0754,
+          "max_ms": 0.1298
+        },
+        "throughput": {
+          "gflops": 26.99,
+          "bandwidth_gb_s": 11.45
+        },
+        "theory": {
+          "flops": 2249571,
+          "bytes": 953856,
+          "arithmetic_intensity": 2.36
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "kimi_k3_prefill_num_tokens512",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 896,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 16,
+        "routed_scaling_factor": 1.0,
+        "scoring_func": 1,
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.0789,
+          "std_ms": 0.001,
+          "min_ms": 0.0773,
+          "max_ms": 0.0802
+        },
+        "throughput": {
+          "gflops": 57.01,
+          "bandwidth_gb_s": 24.13
+        },
+        "theory": {
+          "flops": 4499143,
+          "bytes": 1904128,
+          "arithmetic_intensity": 2.36
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "kimi_k3_prefill_num_tokens1024",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 896,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 16,
+        "routed_scaling_factor": 1.0,
+        "scoring_func": 1,
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.089,
+          "std_ms": 0.003,
+          "min_ms": 0.0858,
+          "max_ms": 0.0967
+        },
+        "throughput": {
+          "gflops": 101.06,
+          "bandwidth_gb_s": 42.73
+        },
+        "theory": {
+          "flops": 8998287,
+          "bytes": 3804672,
+          "arithmetic_intensity": 2.37
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "kimi_k3_prefill_num_tokens2048",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 896,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 16,
+        "routed_scaling_factor": 1.0,
+        "scoring_func": 1,
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1071,
+          "std_ms": 0.0013,
+          "min_ms": 0.1046,
+          "max_ms": 0.1093
+        },
+        "throughput": {
+          "gflops": 168.09,
+          "bandwidth_gb_s": 71.04
+        },
+        "theory": {
+          "flops": 17996574,
+          "bytes": 7605760,
+          "arithmetic_intensity": 2.37
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "grouped_topk",
+      "definition": "grouped_topk",
+      "workload": "kimi_k3_prefill_num_tokens4096",
+      "provider": "flagos",
+      "parameters": {
+        "num_experts": 896,
+        "n_group": 1,
+        "topk_group": 1,
+        "topk": 16,
+        "routed_scaling_factor": 1.0,
+        "scoring_func": 1,
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1418,
+          "std_ms": 0.0009,
+          "min_ms": 0.1407,
+          "max_ms": 0.1431
+        },
+        "throughput": {
+          "gflops": 253.91,
+          "bandwidth_gb_s": 107.28
+        },
+        "theory": {
+          "flops": 35993149,
+          "bytes": 15207936,
+          "arithmetic_intensity": 2.37
+        }
+      },
+      "impl_info": {
+        "source": "flag_gems.grouped_topk",
+        "type": "triton"
+      }
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "timestamp": "2026-08-24T03:24:43.010861",
+    "timestamp": "2026-08-26T06:57:22.509023",
     "provider": "flagos",
     "num_operators": 1,
-    "num_workloads": 4
+    "num_workloads": 58
   },
   "environment": {
     "python_version": "3.12.13",
@@ -17,7 +17,77 @@
     {
       "operator": "fused_moe",
       "definition": "fused_moe",
-      "workload": "decode_32tokens",
+      "workload": "deepseek_v3.2_decode_num_tokens1",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 7168,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4521,
+          "std_ms": 0.0267,
+          "min_ms": 0.4236,
+          "max_ms": 0.5104
+        },
+        "throughput": {
+          "gflops": 1558.66,
+          "bandwidth_gb_s": 1558.72
+        },
+        "theory": {
+          "flops": 704643072,
+          "bytes": 704671808,
+          "arithmetic_intensity": 1.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "deepseek_v3.2_decode_num_tokens8",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 7168,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.6545,
+          "std_ms": 0.0056,
+          "min_ms": 1.6452,
+          "max_ms": 1.6622
+        },
+        "throughput": {
+          "gflops": 3407.25,
+          "bandwidth_gb_s": 3407.39
+        },
+        "theory": {
+          "flops": 5637144576,
+          "bytes": 5637374464,
+          "arithmetic_intensity": 1.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "deepseek_v3.2_decode_num_tokens32",
       "provider": "flagos",
       "parameters": {
         "hidden_size": 7168,
@@ -29,14 +99,14 @@
       },
       "performance": {
         "device_time": {
-          "mean_ms": 4.0775,
-          "std_ms": 0.0897,
-          "min_ms": 3.9831,
-          "max_ms": 4.7383
+          "mean_ms": 4.0707,
+          "std_ms": 0.1483,
+          "min_ms": 4.0105,
+          "max_ms": 4.4916
         },
         "throughput": {
-          "gflops": 5529.97,
-          "bandwidth_gb_s": 5530.2
+          "gflops": 5539.29,
+          "bandwidth_gb_s": 5539.51
         },
         "theory": {
           "flops": 22548578304,
@@ -52,7 +122,42 @@
     {
       "operator": "fused_moe",
       "definition": "fused_moe",
-      "workload": "decode_128tokens",
+      "workload": "deepseek_v3.2_decode_num_tokens64",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 7168,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 5.2731,
+          "std_ms": 0.0181,
+          "min_ms": 5.2431,
+          "max_ms": 5.2988
+        },
+        "throughput": {
+          "gflops": 8552.23,
+          "bandwidth_gb_s": 4276.46
+        },
+        "theory": {
+          "flops": 45097156608,
+          "bytes": 22550417408,
+          "arithmetic_intensity": 2.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "deepseek_v3.2_mixed_num_tokens128",
       "provider": "flagos",
       "parameters": {
         "hidden_size": 7168,
@@ -64,14 +169,14 @@
       },
       "performance": {
         "device_time": {
-          "mean_ms": 6.7201,
-          "std_ms": 0.3303,
-          "min_ms": 6.4059,
-          "max_ms": 7.6738
+          "mean_ms": 8.3116,
+          "std_ms": 2.3888,
+          "min_ms": 6.3439,
+          "max_ms": 11.0977
         },
         "throughput": {
-          "gflops": 13421.49,
-          "bandwidth_gb_s": 3355.92
+          "gflops": 10851.59,
+          "bandwidth_gb_s": 2713.34
         },
         "theory": {
           "flops": 90194313216,
@@ -87,7 +192,42 @@
     {
       "operator": "fused_moe",
       "definition": "fused_moe",
-      "workload": "prefill_512tokens",
+      "workload": "deepseek_v3.2_mixed_num_tokens256",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 7168,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 6.7462,
+          "std_ms": 0.0446,
+          "min_ms": 6.688,
+          "max_ms": 6.8103
+        },
+        "throughput": {
+          "gflops": 26739.16,
+          "bandwidth_gb_s": 3343.49
+        },
+        "theory": {
+          "flops": 180388626432,
+          "bytes": 22555934720,
+          "arithmetic_intensity": 8.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "deepseek_v3.2_prefill_num_tokens512",
       "provider": "flagos",
       "parameters": {
         "hidden_size": 7168,
@@ -99,14 +239,14 @@
       },
       "performance": {
         "device_time": {
-          "mean_ms": 8.8768,
-          "std_ms": 0.3588,
-          "min_ms": 8.3222,
-          "max_ms": 9.6764
+          "mean_ms": 8.1965,
+          "std_ms": 0.2276,
+          "min_ms": 7.9207,
+          "max_ms": 8.7773
         },
         "throughput": {
-          "gflops": 40642.57,
-          "bandwidth_gb_s": 2541.82
+          "gflops": 44015.83,
+          "bandwidth_gb_s": 2752.78
         },
         "theory": {
           "flops": 360777252864,
@@ -122,7 +262,42 @@
     {
       "operator": "fused_moe",
       "definition": "fused_moe",
-      "workload": "prefill_2048tokens",
+      "workload": "deepseek_v3.2_prefill_num_tokens1024",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 7168,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 11.7843,
+          "std_ms": 0.019,
+          "min_ms": 11.7493,
+          "max_ms": 11.8145
+        },
+        "throughput": {
+          "gflops": 61230.22,
+          "bandwidth_gb_s": 1915.94
+        },
+        "theory": {
+          "flops": 721554505728,
+          "bytes": 22578003968,
+          "arithmetic_intensity": 31.96
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "deepseek_v3.2_prefill_num_tokens2048",
       "provider": "flagos",
       "parameters": {
         "hidden_size": 7168,
@@ -134,19 +309,1734 @@
       },
       "performance": {
         "device_time": {
-          "mean_ms": 16.9782,
-          "std_ms": 0.0359,
-          "min_ms": 16.9191,
-          "max_ms": 17.2342
+          "mean_ms": 25.0687,
+          "std_ms": 9.8485,
+          "min_ms": 16.9551,
+          "max_ms": 36.5621
         },
         "throughput": {
-          "gflops": 84997.97,
-          "bandwidth_gb_s": 1331.56
+          "gflops": 57566.12,
+          "bandwidth_gb_s": 901.82
         },
         "theory": {
           "flops": 1443109011456,
           "bytes": 22607429632,
           "arithmetic_intensity": 63.83
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "deepseek_v4_flash_decode_num_tokens1",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 4096,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 6,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4541,
+          "std_ms": 0.0239,
+          "min_ms": 0.4263,
+          "max_ms": 0.5031
+        },
+        "throughput": {
+          "gflops": 664.96,
+          "bandwidth_gb_s": 665.0
+        },
+        "theory": {
+          "flops": 301989888,
+          "bytes": 302006320,
+          "arithmetic_intensity": 1.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "deepseek_v4_flash_decode_num_tokens8",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 4096,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 6,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.813,
+          "std_ms": 0.0043,
+          "min_ms": 0.8071,
+          "max_ms": 0.8201
+        },
+        "throughput": {
+          "gflops": 2971.53,
+          "bandwidth_gb_s": 2971.7
+        },
+        "theory": {
+          "flops": 2415919104,
+          "bytes": 2416050560,
+          "arithmetic_intensity": 1.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "deepseek_v4_flash_decode_num_tokens32",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 4096,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 6,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 2.0273,
+          "std_ms": 0.017,
+          "min_ms": 2.0114,
+          "max_ms": 2.0663
+        },
+        "throughput": {
+          "gflops": 4766.71,
+          "bandwidth_gb_s": 4766.97
+        },
+        "theory": {
+          "flops": 9663676416,
+          "bytes": 9664202240,
+          "arithmetic_intensity": 1.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "deepseek_v4_flash_decode_num_tokens64",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 4096,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 6,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 2.9372,
+          "std_ms": 0.0154,
+          "min_ms": 2.9186,
+          "max_ms": 2.9656
+        },
+        "throughput": {
+          "gflops": 6580.16,
+          "bandwidth_gb_s": 4387.13
+        },
+        "theory": {
+          "flops": 19327352832,
+          "bytes": 12885953536,
+          "arithmetic_intensity": 1.5
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "deepseek_v4_flash_mixed_num_tokens128",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 4096,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 6,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 3.5351,
+          "std_ms": 0.015,
+          "min_ms": 3.5138,
+          "max_ms": 3.5615
+        },
+        "throughput": {
+          "gflops": 10934.59,
+          "bandwidth_gb_s": 3645.46
+        },
+        "theory": {
+          "flops": 38654705664,
+          "bytes": 12887005184,
+          "arithmetic_intensity": 3.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "deepseek_v4_flash_mixed_num_tokens256",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 4096,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 6,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 3.8354,
+          "std_ms": 0.0129,
+          "min_ms": 3.82,
+          "max_ms": 3.862
+        },
+        "throughput": {
+          "gflops": 20156.8,
+          "bandwidth_gb_s": 3360.56
+        },
+        "theory": {
+          "flops": 77309411328,
+          "bytes": 12889108480,
+          "arithmetic_intensity": 6.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "deepseek_v4_flash_prefill_num_tokens512",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 4096,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 6,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 3.9798,
+          "std_ms": 0.017,
+          "min_ms": 3.9577,
+          "max_ms": 4.0102
+        },
+        "throughput": {
+          "gflops": 38851.01,
+          "bandwidth_gb_s": 3239.7
+        },
+        "theory": {
+          "flops": 154618822656,
+          "bytes": 12893315072,
+          "arithmetic_intensity": 11.99
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "deepseek_v4_flash_prefill_num_tokens1024",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 4096,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 6,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 6.885,
+          "std_ms": 0.0171,
+          "min_ms": 6.8602,
+          "max_ms": 6.9144
+        },
+        "throughput": {
+          "gflops": 44914.85,
+          "bandwidth_gb_s": 1873.9
+        },
+        "theory": {
+          "flops": 309237645312,
+          "bytes": 12901728256,
+          "arithmetic_intensity": 23.97
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "deepseek_v4_flash_prefill_num_tokens2048",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 4096,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 6,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 6.9245,
+          "std_ms": 0.0127,
+          "min_ms": 6.9059,
+          "max_ms": 6.9538
+        },
+        "throughput": {
+          "gflops": 89316.48,
+          "bandwidth_gb_s": 1865.62
+        },
+        "theory": {
+          "flops": 618475290624,
+          "bytes": 12918554624,
+          "arithmetic_intensity": 47.87
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "deepseek_v4_pro_decode_num_tokens1",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 7168,
+        "intermediate_size": 3072,
+        "num_experts": 384,
+        "topk": 6,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4403,
+          "std_ms": 0.0181,
+          "min_ms": 0.4166,
+          "max_ms": 0.465
+        },
+        "throughput": {
+          "gflops": 1800.36,
+          "bandwidth_gb_s": 1800.43
+        },
+        "theory": {
+          "flops": 792723456,
+          "bytes": 792752176,
+          "arithmetic_intensity": 1.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "glm_4.7_flash_decode_num_tokens1",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 1536,
+        "num_experts": 64,
+        "topk": 4,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4374,
+          "std_ms": 0.0158,
+          "min_ms": 0.4076,
+          "max_ms": 0.4601
+        },
+        "throughput": {
+          "gflops": 172.62,
+          "bandwidth_gb_s": 172.64
+        },
+        "theory": {
+          "flops": 75497472,
+          "bytes": 75505696,
+          "arithmetic_intensity": 1.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "glm_4.7_flash_decode_num_tokens8",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 1536,
+        "num_experts": 64,
+        "topk": 4,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.392,
+          "std_ms": 0.0174,
+          "min_ms": 0.3747,
+          "max_ms": 0.4217
+        },
+        "throughput": {
+          "gflops": 1540.63,
+          "bandwidth_gb_s": 1540.79
+        },
+        "theory": {
+          "flops": 603979776,
+          "bytes": 604045568,
+          "arithmetic_intensity": 1.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "glm_4.7_flash_decode_num_tokens32",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 1536,
+        "num_experts": 64,
+        "topk": 4,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.555,
+          "std_ms": 0.0152,
+          "min_ms": 0.5379,
+          "max_ms": 0.5892
+        },
+        "throughput": {
+          "gflops": 4353.12,
+          "bandwidth_gb_s": 2177.03
+        },
+        "theory": {
+          "flops": 2415919104,
+          "bytes": 1208222720,
+          "arithmetic_intensity": 2.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "glm_4.7_flash_decode_num_tokens64",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 1536,
+        "num_experts": 64,
+        "topk": 4,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.5756,
+          "std_ms": 0.0177,
+          "min_ms": 0.5574,
+          "max_ms": 0.6109
+        },
+        "throughput": {
+          "gflops": 8394.86,
+          "bandwidth_gb_s": 2099.63
+        },
+        "theory": {
+          "flops": 4831838208,
+          "bytes": 1208485888,
+          "arithmetic_intensity": 4.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "glm_4.7_flash_mixed_num_tokens128",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 1536,
+        "num_experts": 64,
+        "topk": 4,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.6083,
+          "std_ms": 0.0134,
+          "min_ms": 0.5945,
+          "max_ms": 0.6331
+        },
+        "throughput": {
+          "gflops": 15886.76,
+          "bandwidth_gb_s": 1987.58
+        },
+        "theory": {
+          "flops": 9663676416,
+          "bytes": 1209012224,
+          "arithmetic_intensity": 7.99
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "glm_4.7_flash_mixed_num_tokens256",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 1536,
+        "num_experts": 64,
+        "topk": 4,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.6693,
+          "std_ms": 0.0103,
+          "min_ms": 0.6565,
+          "max_ms": 0.6852
+        },
+        "throughput": {
+          "gflops": 28879.07,
+          "bandwidth_gb_s": 1808.09
+        },
+        "theory": {
+          "flops": 19327352832,
+          "bytes": 1210064896,
+          "arithmetic_intensity": 15.97
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "glm_4.7_flash_prefill_num_tokens512",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 1536,
+        "num_experts": 64,
+        "topk": 4,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.897,
+          "std_ms": 0.0141,
+          "min_ms": 0.8809,
+          "max_ms": 0.9226
+        },
+        "throughput": {
+          "gflops": 43091.09,
+          "bandwidth_gb_s": 1351.29
+        },
+        "theory": {
+          "flops": 38654705664,
+          "bytes": 1212170240,
+          "arithmetic_intensity": 31.89
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "glm_4.7_flash_prefill_num_tokens1024",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 1536,
+        "num_experts": 64,
+        "topk": 4,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.1433,
+          "std_ms": 0.0091,
+          "min_ms": 1.129,
+          "max_ms": 1.1573
+        },
+        "throughput": {
+          "gflops": 67621.85,
+          "bandwidth_gb_s": 1063.96
+        },
+        "theory": {
+          "flops": 77309411328,
+          "bytes": 1216380928,
+          "arithmetic_intensity": 63.56
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "glm_4.7_flash_prefill_num_tokens2048",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 1536,
+        "num_experts": 64,
+        "topk": 4,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 2.187,
+          "std_ms": 0.0228,
+          "min_ms": 2.1623,
+          "max_ms": 2.233
+        },
+        "throughput": {
+          "gflops": 70697.55,
+          "bandwidth_gb_s": 560.03
+        },
+        "theory": {
+          "flops": 154618822656,
+          "bytes": 1224802304,
+          "arithmetic_intensity": 126.24
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "glm_4.7_flash_prefill_num_tokens4096",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 1536,
+        "num_experts": 64,
+        "topk": 4,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 3.4883,
+          "std_ms": 0.0257,
+          "min_ms": 3.4702,
+          "max_ms": 3.5567
+        },
+        "throughput": {
+          "gflops": 88649.45,
+          "bandwidth_gb_s": 355.94
+        },
+        "theory": {
+          "flops": 309237645312,
+          "bytes": 1241645056,
+          "arithmetic_intensity": 249.05
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "glm_5.2_decode_num_tokens1",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 6144,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4447,
+          "std_ms": 0.0178,
+          "min_ms": 0.4159,
+          "max_ms": 0.4731
+        },
+        "throughput": {
+          "gflops": 1358.31,
+          "bandwidth_gb_s": 1358.36
+        },
+        "theory": {
+          "flops": 603979776,
+          "bytes": 604004416,
+          "arithmetic_intensity": 1.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "glm_5.2_decode_num_tokens8",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 6144,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.4424,
+          "std_ms": 0.0079,
+          "min_ms": 1.4328,
+          "max_ms": 1.4537
+        },
+        "throughput": {
+          "gflops": 3349.76,
+          "bandwidth_gb_s": 3349.9
+        },
+        "theory": {
+          "flops": 4831838208,
+          "bytes": 4832035328,
+          "arithmetic_intensity": 1.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "glm_5.2_decode_num_tokens32",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 6144,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 3.6863,
+          "std_ms": 0.0139,
+          "min_ms": 3.6676,
+          "max_ms": 3.7106
+        },
+        "throughput": {
+          "gflops": 5243.04,
+          "bandwidth_gb_s": 5243.25
+        },
+        "theory": {
+          "flops": 19327352832,
+          "bytes": 19328141312,
+          "arithmetic_intensity": 1.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "glm_5.2_decode_num_tokens64",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 6144,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 4.7302,
+          "std_ms": 0.0088,
+          "min_ms": 4.7167,
+          "max_ms": 4.7405
+        },
+        "throughput": {
+          "gflops": 8171.93,
+          "bandwidth_gb_s": 4086.3
+        },
+        "theory": {
+          "flops": 38654705664,
+          "bytes": 19328929792,
+          "arithmetic_intensity": 2.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "glm_5.2_mixed_num_tokens128",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 6144,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 5.4807,
+          "std_ms": 0.0206,
+          "min_ms": 5.4484,
+          "max_ms": 5.517
+        },
+        "throughput": {
+          "gflops": 14105.84,
+          "bandwidth_gb_s": 3527.03
+        },
+        "theory": {
+          "flops": 77309411328,
+          "bytes": 19330506752,
+          "arithmetic_intensity": 4.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "glm_5.2_mixed_num_tokens256",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 6144,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 5.7984,
+          "std_ms": 0.0516,
+          "min_ms": 5.7393,
+          "max_ms": 5.8873
+        },
+        "throughput": {
+          "gflops": 26665.66,
+          "bandwidth_gb_s": 3334.29
+        },
+        "theory": {
+          "flops": 154618822656,
+          "bytes": 19333660672,
+          "arithmetic_intensity": 8.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "glm_5.2_prefill_num_tokens512",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 6144,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 7.1997,
+          "std_ms": 0.2988,
+          "min_ms": 6.8063,
+          "max_ms": 7.5507
+        },
+        "throughput": {
+          "gflops": 42951.74,
+          "bandwidth_gb_s": 2686.24
+        },
+        "theory": {
+          "flops": 309237645312,
+          "bytes": 19339968512,
+          "arithmetic_intensity": 15.99
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "glm_5.2_prefill_num_tokens1024",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 6144,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 10.4444,
+          "std_ms": 0.6401,
+          "min_ms": 9.9769,
+          "max_ms": 11.6789
+        },
+        "throughput": {
+          "gflops": 59215.97,
+          "bandwidth_gb_s": 1852.91
+        },
+        "theory": {
+          "flops": 618475290624,
+          "bytes": 19352584192,
+          "arithmetic_intensity": 31.96
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "glm_5.2_prefill_num_tokens2048",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 6144,
+        "intermediate_size": 2048,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 15.0815,
+          "std_ms": 0.0298,
+          "min_ms": 15.037,
+          "max_ms": 15.1258
+        },
+        "throughput": {
+          "gflops": 82017.86,
+          "bandwidth_gb_s": 1284.88
+        },
+        "theory": {
+          "flops": 1236950581248,
+          "bytes": 19377815552,
+          "arithmetic_intensity": 63.83
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "kimi_k2.6_decode_num_tokens1",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 7168,
+        "intermediate_size": 2048,
+        "num_experts": 384,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4362,
+          "std_ms": 0.0213,
+          "min_ms": 0.4116,
+          "max_ms": 0.4684
+        },
+        "throughput": {
+          "gflops": 1615.38,
+          "bandwidth_gb_s": 1615.45
+        },
+        "theory": {
+          "flops": 704643072,
+          "bytes": 704671808,
+          "arithmetic_intensity": 1.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "kimi_k2.6_decode_num_tokens8",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 7168,
+        "intermediate_size": 2048,
+        "num_experts": 384,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.6575,
+          "std_ms": 0.0131,
+          "min_ms": 1.6429,
+          "max_ms": 1.6876
+        },
+        "throughput": {
+          "gflops": 3400.97,
+          "bandwidth_gb_s": 3401.11
+        },
+        "theory": {
+          "flops": 5637144576,
+          "bytes": 5637374464,
+          "arithmetic_intensity": 1.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "kimi_k2.6_decode_num_tokens32",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 7168,
+        "intermediate_size": 2048,
+        "num_experts": 384,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 4.4847,
+          "std_ms": 0.0171,
+          "min_ms": 4.4645,
+          "max_ms": 4.5106
+        },
+        "throughput": {
+          "gflops": 5027.93,
+          "bandwidth_gb_s": 5028.13
+        },
+        "theory": {
+          "flops": 22548578304,
+          "bytes": 22549497856,
+          "arithmetic_intensity": 1.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "kimi_k2.6_decode_num_tokens64",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 7168,
+        "intermediate_size": 2048,
+        "num_experts": 384,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 6.7387,
+          "std_ms": 0.0633,
+          "min_ms": 6.6695,
+          "max_ms": 6.8381
+        },
+        "throughput": {
+          "gflops": 6692.28,
+          "bandwidth_gb_s": 5019.48
+        },
+        "theory": {
+          "flops": 45097156608,
+          "bytes": 33824706560,
+          "arithmetic_intensity": 1.33
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "kimi_k2.6_mixed_num_tokens128",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 7168,
+        "intermediate_size": 2048,
+        "num_experts": 384,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 8.8581,
+          "std_ms": 0.0685,
+          "min_ms": 8.7587,
+          "max_ms": 8.9218
+        },
+        "throughput": {
+          "gflops": 10182.18,
+          "bandwidth_gb_s": 3818.73
+        },
+        "theory": {
+          "flops": 90194313216,
+          "bytes": 33826545664,
+          "arithmetic_intensity": 2.67
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "kimi_k2.6_mixed_num_tokens256",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 7168,
+        "intermediate_size": 2048,
+        "num_experts": 384,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 9.9722,
+          "std_ms": 0.0945,
+          "min_ms": 9.7961,
+          "max_ms": 10.0645
+        },
+        "throughput": {
+          "gflops": 18089.22,
+          "bandwidth_gb_s": 3392.47
+        },
+        "theory": {
+          "flops": 180388626432,
+          "bytes": 33830223872,
+          "arithmetic_intensity": 5.33
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "kimi_k2.6_prefill_num_tokens512",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 7168,
+        "intermediate_size": 2048,
+        "num_experts": 384,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 19.5058,
+          "std_ms": 0.1208,
+          "min_ms": 19.1638,
+          "max_ms": 19.5637
+        },
+        "throughput": {
+          "gflops": 18495.88,
+          "bandwidth_gb_s": 1734.74
+        },
+        "theory": {
+          "flops": 360777252864,
+          "bytes": 33837580288,
+          "arithmetic_intensity": 10.66
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "kimi_k2.6_prefill_num_tokens1024",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 7168,
+        "intermediate_size": 2048,
+        "num_experts": 384,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 30.7373,
+          "std_ms": 9.2316,
+          "min_ms": 17.3573,
+          "max_ms": 36.8092
+        },
+        "throughput": {
+          "gflops": 23474.9,
+          "bandwidth_gb_s": 1101.34
+        },
+        "theory": {
+          "flops": 721554505728,
+          "bytes": 33852293120,
+          "arithmetic_intensity": 21.31
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "kimi_k2.6_prefill_num_tokens2048",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 7168,
+        "intermediate_size": 2048,
+        "num_experts": 384,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 31.1027,
+          "std_ms": 9.4886,
+          "min_ms": 17.4041,
+          "max_ms": 39.2391
+        },
+        "throughput": {
+          "gflops": 46398.15,
+          "bandwidth_gb_s": 1089.35
+        },
+        "theory": {
+          "flops": 1443109011456,
+          "bytes": 33881718784,
+          "arithmetic_intensity": 42.59
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "qwen3.6_35b_a3b_decode_num_tokens1",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 512,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4361,
+          "std_ms": 0.0186,
+          "min_ms": 0.4063,
+          "max_ms": 0.4642
+        },
+        "throughput": {
+          "gflops": 115.42,
+          "bandwidth_gb_s": 115.44
+        },
+        "theory": {
+          "flops": 50331648,
+          "bytes": 50339904,
+          "arithmetic_intensity": 1.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "qwen3.6_35b_a3b_decode_num_tokens8",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 512,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 8
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.1385,
+          "std_ms": 0.0006,
+          "min_ms": 0.1375,
+          "max_ms": 0.1395
+        },
+        "throughput": {
+          "gflops": 2908.0,
+          "bandwidth_gb_s": 2908.48
+        },
+        "theory": {
+          "flops": 402653184,
+          "bytes": 402719232,
+          "arithmetic_intensity": 1.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "qwen3.6_35b_a3b_decode_num_tokens32",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 512,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 32
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.3258,
+          "std_ms": 0.0009,
+          "min_ms": 0.3246,
+          "max_ms": 0.3273
+        },
+        "throughput": {
+          "gflops": 4943.98,
+          "bandwidth_gb_s": 4944.79
+        },
+        "theory": {
+          "flops": 1610612736,
+          "bytes": 1610876928,
+          "arithmetic_intensity": 1.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "qwen3.6_35b_a3b_decode_num_tokens64",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 512,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 64
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4092,
+          "std_ms": 0.0011,
+          "min_ms": 0.4077,
+          "max_ms": 0.4116
+        },
+        "throughput": {
+          "gflops": 7871.82,
+          "bandwidth_gb_s": 3937.2
+        },
+        "theory": {
+          "flops": 3221225472,
+          "bytes": 1611141120,
+          "arithmetic_intensity": 2.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "qwen3.6_35b_a3b_mixed_num_tokens128",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 512,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 128
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4879,
+          "std_ms": 0.0057,
+          "min_ms": 0.4788,
+          "max_ms": 0.4935
+        },
+        "throughput": {
+          "gflops": 13204.77,
+          "bandwidth_gb_s": 3303.36
+        },
+        "theory": {
+          "flops": 6442450944,
+          "bytes": 1611669504,
+          "arithmetic_intensity": 4.0
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "qwen3.6_35b_a3b_mixed_num_tokens256",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 512,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 256
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.7271,
+          "std_ms": 0.0124,
+          "min_ms": 0.7096,
+          "max_ms": 0.7452
+        },
+        "throughput": {
+          "gflops": 17720.77,
+          "bandwidth_gb_s": 2218.0
+        },
+        "theory": {
+          "flops": 12884901888,
+          "bytes": 1612726272,
+          "arithmetic_intensity": 7.99
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "qwen3.6_35b_a3b_prefill_num_tokens512",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 512,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 512
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.959,
+          "std_ms": 0.7201,
+          "min_ms": 0.6125,
+          "max_ms": 2.9851
+        },
+        "throughput": {
+          "gflops": 26870.15,
+          "bandwidth_gb_s": 1683.79
+        },
+        "theory": {
+          "flops": 25769803776,
+          "bytes": 1614839808,
+          "arithmetic_intensity": 15.96
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "qwen3.6_35b_a3b_prefill_num_tokens1024",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 512,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 1024
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.1201,
+          "std_ms": 0.0157,
+          "min_ms": 1.0998,
+          "max_ms": 1.1512
+        },
+        "throughput": {
+          "gflops": 46015.4,
+          "bandwidth_gb_s": 1445.53
+        },
+        "theory": {
+          "flops": 51539607552,
+          "bytes": 1619066880,
+          "arithmetic_intensity": 31.83
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "qwen3.6_35b_a3b_prefill_num_tokens2048",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 512,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 2048
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 1.5215,
+          "std_ms": 0.0134,
+          "min_ms": 1.5065,
+          "max_ms": 1.5535
+        },
+        "throughput": {
+          "gflops": 67750.52,
+          "bandwidth_gb_s": 1069.72
+        },
+        "theory": {
+          "flops": 103079215104,
+          "bytes": 1627521024,
+          "arithmetic_intensity": 63.34
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "qwen3.6_35b_a3b_prefill_num_tokens4096",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 2048,
+        "intermediate_size": 512,
+        "num_experts": 256,
+        "topk": 8,
+        "dtype": "bf16",
+        "num_tokens": 4096
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 4.9318,
+          "std_ms": 0.5965,
+          "min_ms": 3.234,
+          "max_ms": 5.1236
+        },
+        "throughput": {
+          "gflops": 41801.61,
+          "bandwidth_gb_s": 333.43
+        },
+        "theory": {
+          "flops": 206158430208,
+          "bytes": 1644429312,
+          "arithmetic_intensity": 125.37
+        }
+      },
+      "impl_info": {
+        "source": "flaggems_vllm.outplace_fused_experts",
+        "type": "triton"
+      }
+    },
+    {
+      "operator": "fused_moe",
+      "definition": "fused_moe",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_tokens1",
+      "provider": "flagos",
+      "parameters": {
+        "hidden_size": 8192,
+        "intermediate_size": 2048,
+        "num_experts": 512,
+        "topk": 10,
+        "dtype": "bf16",
+        "num_tokens": 1
+      },
+      "performance": {
+        "device_time": {
+          "mean_ms": 0.4705,
+          "std_ms": 0.0178,
+          "min_ms": 0.4528,
+          "max_ms": 0.5027
+        },
+        "throughput": {
+          "gflops": 2139.66,
+          "bandwidth_gb_s": 2139.73
+        },
+        "theory": {
+          "flops": 1006632960,
+          "bytes": 1006665808,
+          "arithmetic_intensity": 1.0
         }
       },
       "impl_info": {

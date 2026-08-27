@@ -1,0 +1,92 @@
+{
+  "baseline": "vllm",
+  "target": "flagos",
+  "num_workloads": 10,
+  "summary": {
+    "faster": 0,
+    "slower": 0,
+    "par": 10
+  },
+  "comparisons": [
+    {
+      "operator": "chunk_gated_delta_rule_flag_gems",
+      "workload": "kimi_k3_decode_num_tokens1",
+      "flagos_ms": 0.1867,
+      "vllm_ms": 0.1868,
+      "speedup": 1.001,
+      "status": "par"
+    },
+    {
+      "operator": "chunk_gated_delta_rule_flag_gems",
+      "workload": "kimi_k3_decode_num_tokens8",
+      "flagos_ms": 0.1862,
+      "vllm_ms": 0.1861,
+      "speedup": 0.999,
+      "status": "par"
+    },
+    {
+      "operator": "chunk_gated_delta_rule_flag_gems",
+      "workload": "kimi_k3_decode_num_tokens32",
+      "flagos_ms": 0.1861,
+      "vllm_ms": 0.186,
+      "speedup": 0.999,
+      "status": "par"
+    },
+    {
+      "operator": "chunk_gated_delta_rule_flag_gems",
+      "workload": "kimi_k3_decode_num_tokens64",
+      "flagos_ms": 0.1856,
+      "vllm_ms": 0.1856,
+      "speedup": 1.0,
+      "status": "par"
+    },
+    {
+      "operator": "chunk_gated_delta_rule_flag_gems",
+      "workload": "kimi_k3_mixed_num_tokens128",
+      "flagos_ms": 0.3262,
+      "vllm_ms": 0.3259,
+      "speedup": 0.999,
+      "status": "par"
+    },
+    {
+      "operator": "chunk_gated_delta_rule_flag_gems",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_tokens1",
+      "flagos_ms": 0.198,
+      "vllm_ms": 0.1985,
+      "speedup": 1.003,
+      "status": "par"
+    },
+    {
+      "operator": "chunk_gated_delta_rule_flag_gems",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_tokens8",
+      "flagos_ms": 0.1974,
+      "vllm_ms": 0.1985,
+      "speedup": 1.006,
+      "status": "par"
+    },
+    {
+      "operator": "chunk_gated_delta_rule_flag_gems",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_tokens32",
+      "flagos_ms": 0.1975,
+      "vllm_ms": 0.1977,
+      "speedup": 1.001,
+      "status": "par"
+    },
+    {
+      "operator": "chunk_gated_delta_rule_flag_gems",
+      "workload": "qwen3.8-2.4t-a95b_decode_num_tokens64",
+      "flagos_ms": 0.1975,
+      "vllm_ms": 0.198,
+      "speedup": 1.003,
+      "status": "par"
+    },
+    {
+      "operator": "chunk_gated_delta_rule_flag_gems",
+      "workload": "qwen3.8-2.4t-a95b_mixed_num_tokens128",
+      "flagos_ms": 0.3491,
+      "vllm_ms": 0.3488,
+      "speedup": 0.999,
+      "status": "par"
+    }
+  ]
+}
