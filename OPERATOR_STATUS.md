@@ -2,22 +2,24 @@
 
 ## 算子 Benchmark 进展总览
 
-23 个 case 文件，覆盖 25 个算子实现（含 causal_conv1d 两阶段）。
+27 个算子实现，12 个 merged case 文件，24 个双边对比完成。
 
 | 状态 | 数量 | 说明 |
 |------|------|------|
-| ✅ 双边完成 | 20 | FlagOS + vLLM 均已跑通，可直接对比 |
+| ✅ 双边完成 | 24 | FlagOS + vLLM 均已跑通，可直接对比 |
 | 🟡 仅 FlagOS | 3 | vLLM 无等价实现或接口不兼容 |
-| 📦 额外 FlagOS | 2 | causal_conv1d (无 case 文件，仅有旧 result) |
 
 ---
 
-## ✅ 双边对比完成（20 个）
+## ✅ 双边对比完成（24 个）
 
 | # | 算子 | FlagOS 结果 | vLLM 结果 | 状态 |
 |---|------|------------|-----------|------|
-| 1 | combine_topk_swa_indices | ✅ | ✅ | 可对比 |
-| 2 | compute_global_topk_indices_and_lens | ✅ | ✅ | 可对比 |
+| 1 | chunk_gated_delta_rule_flag_attn | ✅ | ✅ | 可对比 |
+| 2 | chunk_gated_delta_rule_flag_gems | ✅ | ✅ | 可对比（仅 T≤128） |
+| 3 | chunk_gated_delta_rule_flaggems_vllm | ✅ | ✅ | 可对比 |
+| 4 | combine_topk_swa_indices | ✅ | ✅ | 可对比 |
+| 5 | compute_global_topk_indices_and_lens | ✅ | ✅ | 可对比 |
 | 3 | cp_gather_indexer_k_quant_cache | ✅ | ✅ | 可对比 |
 | 4 | flash_attn_varlen_func | ✅ | ✅ | 可对比 |
 | 5 | flash_mla_with_kvcache | ✅ | ✅ | 可对比 |
@@ -53,13 +55,17 @@
 
 以下为各算子代表性 workload 的实测延迟（单位 ms）：
 
-### Attention 类
+### Attention / Linear Attention 类
 
 | 算子 | Workload | FlagOS (ms) | vLLM (ms) | 胜出 |
 |------|----------|-------------|-----------|------|
 | flash_attn_varlen_func | prefill_seq2048 | 0.2468 | 0.2059 | vLLM |
 | flash_mla_with_kvcache | b16_seq16384 | 1.4928 | 0.6503 | vLLM |
 | flash_mla | decode_batch32_seq2048 | 0.2866 | — | FlagOS only |
+| chunk_gated_delta_rule_flaggems_vllm | kimi_k3_prefill_4096 | 1.4228 | 1.6026 | FlagOS (1.13x) |
+| chunk_gated_delta_rule_flaggems_vllm | qwen3.8_prefill_4096 | 1.6500 | 2.0271 | FlagOS (1.23x) |
+| chunk_gated_delta_rule_flag_attn | kimi_k3_prefill_4096 | 1.5417 | 1.6321 | FlagOS (1.06x) |
+| chunk_gated_delta_rule_flag_gems | kimi_k3_decode_64 | 0.1856 | 0.1856 | 持平 |
 
 ### MoE 类
 
@@ -119,21 +125,23 @@
 ## 总结
 
 ### FlagOS 优势算子（显著快于 vLLM）
-- **fused_moe** — 1.8x 加速（decode 场景）
-- **group_gemm** — 1.5-1.8x 加速（MoE grouped matmul）
-- **silu_and_mul_with_clamp** — 1.2x 加速
-- **fused_q_kv_rmsnorm** — 1.1x 加速
-- **fused_deepseek_v4_qnorm_rope** — 1.1x 加速
-- **pack/unpack_seq_triton** — 1.1-1.2x 加速
+- **group_gemm** — 1.45x 加速（MoE grouped matmul）
+- **fused_moe** — 1.14x 加速（decode 场景最多 1.8x）
+- **pack_seq_triton** — 1.27x 加速
+- **chunk_gated_delta_rule_flaggems_vllm** — prefill T≥256 快 10-24%（TLE 优化）
+- **unpack_seq_triton** — 1.05x 加速
 
 ### vLLM 优势算子
-- **flash_mla_with_kvcache** — vLLM (FlashMLA CUDA) 2-3x 快于 FlagOS (Triton)
-- **cp_gather / indexer_k_quant_and_cache** — vLLM (CUDA) 3x 快于 FlagOS (Triton)
-- **compute_global_topk_indices_and_lens** — vLLM (CUDA) 5-8x 快
-- **flash_attn_varlen_func** — vLLM (FlashAttention CUDA) ~1.2x 快
+- **grouped_topk** — vLLM (CUDA) 3.5x 快
+- **flash_mla_with_kvcache** — vLLM (FlashMLA CUDA) 1.8x 快
+- **cp_gather / indexer_k_quant_and_cache** — vLLM (CUDA) 3x 快
+- **compute_global_topk_indices_and_lens** — vLLM (CUDA) 1.7x 快
+- **silu_and_mul_with_clamp** — vLLM (CUDA) 4x 快
+- **swiglu** — vLLM (CUDA) 1.8x 快
+- **flash_attn_varlen_func** — vLLM (FlashAttention CUDA) 1.2x 快
 
 ### 持平
-- mhc_pre / mhc_post / top_k_per_row / combine_topk_swa_indices
+- mhc_pre / mhc_post / fused_q_kv_rmsnorm / chunk_gated_delta_rule_flag_gems
 
 ---
 
